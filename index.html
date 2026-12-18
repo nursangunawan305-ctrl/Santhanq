@@ -267,6 +267,15 @@ section{padding:78px 0}
   background:var(--teal-light);padding:5px 9px;border-radius:999px;
 }
 
+.emergency-service{border-color:#f1caca;background:#fffafa}
+.emergency-service .service-icon{background:#fff0f0;border-color:#f4d1d1}
+.emergency-service .service-tag{color:#a52f2f;background:#fde8e8;text-decoration:none;letter-spacing:.3px}
+.emergency-service .emergency-link{transition:transform .2s,background .2s;}
+.emergency-service .emergency-link:hover{transform:translateY(-2px);background:#fbdada}
+.emergency-notice{margin-top:22px;padding:18px 20px;border:1px solid #f0cccc;border-left:4px solid #c74343;border-radius:14px;background:#fff8f8;color:#713333}
+.emergency-notice strong{display:block;font-size:13px;margin-bottom:6px}
+.emergency-notice p{font-size:12px;line-height:1.7;color:#754747}
+
 /* STEPS */
 .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .step-card{
@@ -773,6 +782,12 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
   .reveal{opacity:1;transform:none}
 }
 
+
+.admin-login{max-width:520px;margin:24px auto}
+.hidden{display:none!important}
+#adminLoginForm .btn-submit{width:100%;margin-top:8px}
+#adminLoginAlert.show{display:block}
+
 </style>
 </head>
 
@@ -916,6 +931,18 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
         <p>Tensi, nadi, pernapasan, suhu, oksigen, asam urat, gula darah, dan kolesterol.</p>
         <span class="service-tag">Pemeriksaan</span>
       </article>
+
+      <article class="service-card reveal emergency-service">
+        <div class="service-icon">🚑</div>
+        <h3>Layanan Gawat Darurat — Home Visit On Call</h3>
+        <p>Permintaan kunjungan perawat untuk kondisi mendesak, berdasarkan konfirmasi ketersediaan tenaga, jarak, dan jenis kebutuhan pasien.</p>
+        <a class="service-tag emergency-link" href="https://wa.me/6289518375141?text=Halo%20Nursan%20Care%2C%20saya%20membutuhkan%20layanan%20Home%20Visit%20On%20Call.%20Mohon%20informasi%20ketersediaan%20dan%20arahan%20selanjutnya." target="_blank" rel="noopener">Hubungi On Call via WhatsApp →</a>
+      </article>
+    </div>
+
+    <div class="emergency-notice reveal" role="note">
+      <strong>⚠️ Perhatian untuk kondisi yang mengancam nyawa</strong>
+      <p>Layanan Home Visit On Call bukan pengganti ambulans atau Instalasi Gawat Darurat (IGD). Jika pasien mengalami sesak napas berat, nyeri dada hebat, penurunan kesadaran, perdarahan banyak, kejang berkepanjangan, atau kondisi yang mengancam nyawa, segera menuju IGD atau hubungi layanan darurat medis 119. Jangan menunggu konfirmasi home visit.</p>
     </div>
   </div>
 </section>
@@ -1089,45 +1116,57 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
   <div class="container">
     <div class="admin-head">
       <div>
-        <div class="eyebrow">Dashboard Pemilik</div>
-        <h2>Kelola Pendaftaran Pasien</h2>
+        <div class="eyebrow">Area Terbatas</div>
+        <h2>Dashboard Nursan Care</h2>
       </div>
-      <div class="admin-tools" style="margin:0">
+      <button type="button" id="adminLogout" class="hidden">Keluar</button>
+    </div>
+
+    <div class="admin-warning" id="adminConfigNotice">
+      Hubungkan proyek Supabase dan jalankan SQL keamanan sebelum website digunakan.
+      Jangan masukkan service-role key ke file ini.
+    </div>
+
+    <div class="booking-card admin-login" id="adminLoginPanel">
+      <h3>Login Admin</h3>
+      <p class="sub">Masuk menggunakan akun admin yang telah dibuat oleh pengelola.</p>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label class="form-label" for="adminEmail">Email admin</label>
+          <input type="email" id="adminEmail" autocomplete="username" required placeholder="admin@domain.com">
+        </div>
+        <div class="field">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" autocomplete="current-password" required placeholder="Password admin">
+        </div>
+        <div class="form-alert" id="adminLoginAlert" role="alert"></div>
+        <button class="btn-submit" type="submit" id="adminLoginButton">Masuk ke Dashboard</button>
+      </form>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <div class="admin-tools">
         <button type="button" onclick="downloadCSV()">Unduh CSV</button>
-        <button type="button" onclick="clearDemo()">Reset Demo</button>
+        <button type="button" id="refreshAdmin">Muat ulang data</button>
       </div>
-    </div>
-
-    <div class="admin-warning">
-      Mode demo lokal: data tersimpan di browser ini saja. Untuk digunakan dengan pasien nyata,
-      pasang autentikasi admin, server basis data, HTTPS, dan kontrol akses.
-    </div>
-
-    <div class="stats">
-      <div class="stat"><small>Total Pendaftaran</small><strong id="statTotal">0</strong></div>
-      <div class="stat"><small>Menunggu</small><strong id="statWait">0</strong></div>
-      <div class="stat"><small>Dikonfirmasi</small><strong id="statConfirm">0</strong></div>
-      <div class="stat"><small>Selesai</small><strong id="statDone">0</strong></div>
-    </div>
-
-    <div class="admin-tools">
-      <input type="search" id="adminSearch" placeholder="Cari nama, kode, atau layanan...">
-    </div>
-
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Kode</th>
-            <th>Pasien</th>
-            <th>Layanan</th>
-            <th>Jadwal</th>
-            <th>Kontak</th>
-            <th>Status</th>
-          </tr>
-        </thead>
-        <tbody id="adminTable"></tbody>
-      </table>
+      <div class="stats">
+        <div class="stat"><small>Total Pendaftaran</small><strong id="statTotal">0</strong></div>
+        <div class="stat"><small>Menunggu</small><strong id="statWait">0</strong></div>
+        <div class="stat"><small>Dikonfirmasi</small><strong id="statConfirm">0</strong></div>
+        <div class="stat"><small>Selesai</small><strong id="statDone">0</strong></div>
+      </div>
+      <div class="admin-tools">
+        <input type="search" id="adminSearch" placeholder="Cari nama, kode, atau layanan...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Kode</th><th>Pasien</th><th>Layanan</th><th>Jadwal</th><th>Kontak</th><th>Status</th>
+          </tr></thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+      </div>
+      <p class="sub" style="margin-top:14px">Data hanya ditampilkan kepada akun dengan peran admin yang sah.</p>
     </div>
   </div>
 </section>
@@ -1175,6 +1214,7 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
   </div>
 </div>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 /* ==============================
    DATA LAYANAN
@@ -1186,17 +1226,29 @@ const services = [
   { id:"kateter", icon:"💧", name:"Pemasangan / Pelepasan Kateter", desc:"Kateter urine sesuai prosedur" },
   { id:"ngt", icon:"🫁", name:"Pemasangan / Pelepasan NGT", desc:"Selang tube / NGT" },
   { id:"vital", icon:"❤️", name:"Pemeriksaan Tanda Vital", desc:"Tensi, nadi, pernapasan, suhu, oksigen" },
-  { id:"lab", icon:"🧪", name:"Cek Laboratorium", desc:"Asam urat, gula darah, kolesterol" }
+  { id:"lab", icon:"🧪", name:"Cek Laboratorium", desc:"Asam urat, gula darah, kolesterol" },
+  { id:"oncall", icon:"🚑", name:"Gawat Darurat — Home Visit On Call", desc:"Permintaan kunjungan segera; wajib konfirmasi ketersediaan melalui WhatsApp" }
 ];
 
 const times = ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"];
-const STORAGE_KEY = "nursan_bookings_v1";
+// Isi dua nilai ini dari Supabase > Project Settings > API.
+// Gunakan Project URL dan publishable/anon key saja. JANGAN gunakan service_role key.
+const SUPABASE_URL = "ISI_PROJECT_URL_SUPABASE";
+const SUPABASE_ANON_KEY = "ISI_PUBLISHABLE_ATAU_ANON_KEY";
+const supabaseReady = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("ISI_") && !SUPABASE_ANON_KEY.includes("ISI_");
+const supabaseClient = supabaseReady
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    })
+  : null;
 
 /* ==============================
    STATE
 ============================== */
-let bookings = loadBookings();
+let bookings = [];
 let currentStep = 1;
+let currentAdminSession = null;
 
 /* ==============================
    ELEMENT
@@ -1343,94 +1395,82 @@ prevBtn.addEventListener("click", () => {
 });
 
 /* ==============================
-   SUBMIT
+   SUBMIT — DATABASE SUPABASE
 ============================== */
-form.addEventListener("submit", (e) => {
+form.addEventListener("submit", async (e) => {
   e.preventDefault();
 
-  if(!validateStep(1)){
-    currentStep = 1;
-    updateStepUI();
-    return;
+  for (let step = 1; step <= 3; step++) {
+    if (!validateStep(step)) {
+      currentStep = step;
+      updateStepUI();
+      return;
+    }
   }
-  if(!validateStep(2)){
-    currentStep = 2;
-    updateStepUI();
-    return;
-  }
-  if(!validateStep(3)){
-    currentStep = 3;
-    updateStepUI();
+
+  if (!supabaseReady || !supabaseClient) {
+    showAlert("Pendaftaran online belum terhubung ke server. Silakan hubungi Nursan Care melalui WhatsApp.");
     return;
   }
 
   const serviceId = document.querySelector('input[name="service"]:checked').value;
   const service = services.find(s => s.id === serviceId);
-  const date = document.getElementById("visitDate").value;
-  const time = document.querySelector('input[name="time"]:checked').value;
-  const visit = document.querySelector('input[name="visitType"]:checked').value;
-
-  const duplicate = bookings.some(b =>
-    b.date === date && b.time === time && b.status !== "Batal"
-  );
-
-  if(duplicate){
-    currentStep = 2;
-    updateStepUI();
-    showAlert("Jadwal tersebut sudah terisi. Silakan pilih jam lain.");
-    return;
-  }
-
-  const code = createBookingCode(date);
-  const queue = bookings.filter(b => b.date === date).length + 1;
-
-  const booking = {
-    code,
-    queue,
-    serviceId,
-    service: service.name,
-    date,
-    time,
-    visit,
-    name: document.getElementById("patientName").value.trim(),
-    age: document.getElementById("patientAge").value.trim(),
-    phone: document.getElementById("patientPhone").value.trim(),
-    address: document.getElementById("patientAddress").value.trim(),
-    complaint: document.getElementById("complaint").value.trim(),
-    payment: document.getElementById("paymentMethod").value,
-    status: "Menunggu",
-    createdAt: new Date().toISOString()
+  const payload = {
+    p_service_id: serviceId,
+    p_service_name: service.name,
+    p_appointment_date: document.getElementById("visitDate").value,
+    p_time_slot: document.querySelector('input[name="time"]:checked').value,
+    p_visit_type: document.querySelector('input[name="visitType"]:checked').value,
+    p_patient_name: document.getElementById("patientName").value.trim(),
+    p_patient_age: document.getElementById("patientAge").value
+      ? Number(document.getElementById("patientAge").value) : null,
+    p_phone: document.getElementById("patientPhone").value.trim(),
+    p_address: document.getElementById("patientAddress").value.trim(),
+    p_complaint: document.getElementById("complaint").value.trim(),
+    p_payment_method: document.getElementById("paymentMethod").value
   };
 
-  bookings.unshift(booking);
-  saveBookings();
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim...";
+  try {
+    const { data, error } = await supabaseClient.rpc("buat_pendaftaran_pasien", payload);
+    if (error) throw error;
 
-  openSuccess(booking);
+    const booking = {
+      code: data.kode_pendaftaran,
+      queue: data.nomor_antrean,
+      serviceId,
+      service: service.name,
+      date: payload.p_appointment_date,
+      time: payload.p_time_slot,
+      visit: payload.p_visit_type,
+      name: payload.p_patient_name,
+      age: payload.p_patient_age ?? "",
+      phone: payload.p_phone,
+      address: payload.p_address,
+      complaint: payload.p_complaint,
+      payment: payload.p_payment_method,
+      status: "Menunggu",
+      createdAt: new Date().toISOString()
+    };
 
-  form.reset();
-  const today = new Date();
-  const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000)
-    .toISOString().split("T")[0];
-  document.getElementById("visitDate").value = localToday;
-
-  currentStep = 1;
-  clearAlert();
-  updateStepUI();
-  renderAdmin();
+    openSuccess(booking);
+    form.reset();
+    const now = new Date();
+    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString().split("T")[0];
+    document.getElementById("visitDate").value = localToday;
+    currentStep = 1;
+    clearAlert();
+    updateStepUI();
+  } catch (error) {
+    console.error("Pendaftaran gagal:", error);
+    showAlert("Pendaftaran belum berhasil disimpan. Periksa koneksi atau hubungi Nursan Care melalui WhatsApp.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Konfirmasi Pendaftaran";
+  }
 });
-
-/* ==============================
-   CREATE CODE
-============================== */
-function createBookingCode(date){
-  const compact = date.replaceAll("-", "").slice(2);
-  let code;
-  do{
-    const random = Math.floor(Math.random() * 900) + 100;
-    code = `HC-${compact}-${random}`;
-  }while(bookings.some(b => b.code === code));
-  return code;
-}
 
 /* ==============================
    SUCCESS MODAL
@@ -1478,152 +1518,221 @@ document.addEventListener("keydown", (e) => {
 });
 
 /* ==============================
-   STORAGE
-============================== */
-function loadBookings(){
-  try{
-    const raw = localStorage.getItem(STORAGE_KEY);
-    return raw ? JSON.parse(raw) : [];
-  }catch(error){
-    return [];
-  }
-}
-
-function saveBookings(){
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(bookings));
-}
-
-/* ==============================
    FORMAT
 ============================== */
 function formatDate(dateStr){
   return new Date(dateStr + "T00:00:00").toLocaleDateString("id-ID", {
-    weekday:"long",
-    day:"numeric",
-    month:"long",
-    year:"numeric"
+    weekday:"long", day:"numeric", month:"long", year:"numeric"
   });
 }
-
 function escapeHtml(value){
   return String(value ?? "").replace(/[&<>"']/g, (char) => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#039;"
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
   }[char]));
 }
 
 /* ==============================
-   ADMIN
+   ADMIN AUTH + DATABASE
 ============================== */
-function toggleAdmin(){
+function showAdminLoginMessage(message){
+  const box = document.getElementById("adminLoginAlert");
+  box.textContent = message;
+  box.classList.add("show");
+}
+function clearAdminLoginMessage(){
+  const box = document.getElementById("adminLoginAlert");
+  box.textContent = "";
+  box.classList.remove("show");
+}
+
+async function toggleAdmin(){
   const section = document.getElementById("admin");
   const isAdmin = location.hash === "#admin";
   section.classList.toggle("open", isAdmin);
+  if (!isAdmin) return;
 
-  if(isAdmin){
-    renderAdmin();
-    setTimeout(() => section.scrollIntoView({ behavior:"smooth" }), 80);
+  setTimeout(() => section.scrollIntoView({ behavior:"smooth" }), 80);
+  if (!supabaseReady || !supabaseClient) {
+    document.getElementById("adminConfigNotice").classList.remove("hidden");
+    document.getElementById("adminLoginPanel").classList.remove("hidden");
+    document.getElementById("adminDashboard").classList.add("hidden");
+    return;
   }
+  document.getElementById("adminConfigNotice").classList.add("hidden");
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  currentAdminSession = session;
+  await updateAdminView();
+}
+
+function hasAdminRole(session){
+  return session?.user?.app_metadata?.role === "admin";
+}
+
+async function updateAdminView(){
+  const loggedIn = hasAdminRole(currentAdminSession);
+  document.getElementById("adminLoginPanel").classList.toggle("hidden", loggedIn);
+  document.getElementById("adminDashboard").classList.toggle("hidden", !loggedIn);
+  document.getElementById("adminLogout").classList.toggle("hidden", !loggedIn);
+  if (currentAdminSession && !loggedIn){
+    currentAdminSession = null;
+    bookings = [];
+    showAdminLoginMessage("Akun berhasil masuk, tetapi belum memiliki peran admin. Hubungi pemilik Nursan Care.");
+    await supabaseClient.auth.signOut();
+    return;
+  }
+  if (loggedIn) await loadAdminBookings();
+}
+
+document.getElementById("adminLoginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) {
+    showAdminLoginMessage("Konfigurasi Supabase belum diisi.");
+    return;
+  }
+  clearAdminLoginMessage();
+  const button = document.getElementById("adminLoginButton");
+  button.disabled = true;
+  button.textContent = "Memeriksa...";
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!hasAdminRole(data.session)){
+      await supabaseClient.auth.signOut();
+      throw new Error("Akun ini belum memiliki peran admin.");
+    }
+    currentAdminSession = data.session;
+    await updateAdminView();
+  } catch (error) {
+    showAdminLoginMessage("Login gagal. Periksa email, password, atau hak akses admin.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Masuk ke Dashboard";
+  }
+});
+
+document.getElementById("adminLogout").addEventListener("click", async () => {
+  if (!supabaseClient) return;
+  await supabaseClient.auth.signOut();
+  currentAdminSession = null;
+  bookings = [];
+  await updateAdminView();
+});
+
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    currentAdminSession = session;
+    if (location.hash === "#admin") updateAdminView();
+  });
 }
 
 window.addEventListener("hashchange", toggleAdmin);
-
 document.getElementById("adminSearch").addEventListener("input", renderAdmin);
+document.getElementById("refreshAdmin").addEventListener("click", loadAdminBookings);
+
+async function loadAdminBookings(){
+  if (!currentAdminSession || !supabaseClient) return;
+  const tbody = document.getElementById("adminTable");
+  tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Memuat data...</td></tr>`;
+  const { data, error } = await supabaseClient
+    .from("pendaftaran_pasien")
+    .select("*")
+    .order("created_at", { ascending:false })
+    .limit(500);
+  if (error) {
+    console.error(error);
+    tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Tidak dapat memuat data. Periksa peran admin dan kebijakan database.</td></tr>`;
+    return;
+  }
+  bookings = (data || []).map(row => ({
+    id: row.id,
+    code: row.kode_pendaftaran,
+    queue: row.nomor_antrean,
+    service: row.nama_layanan,
+    serviceId: row.service_id,
+    date: row.tanggal_kunjungan,
+    time: row.jam_kunjungan,
+    visit: row.jenis_kunjungan,
+    name: row.nama_pasien,
+    age: row.usia,
+    phone: row.nomor_whatsapp,
+    address: row.alamat,
+    complaint: row.keluhan,
+    payment: row.metode_pembayaran,
+    status: row.status,
+    createdAt: row.created_at
+  }));
+  renderAdmin();
+}
 
 function renderAdmin(){
   const total = bookings.length;
-  const wait = bookings.filter(b => b.status === "Menunggu").length;
-  const confirm = bookings.filter(b => b.status === "Dikonfirmasi").length;
-  const done = bookings.filter(b => b.status === "Selesai").length;
-
   document.getElementById("statTotal").textContent = total;
-  document.getElementById("statWait").textContent = wait;
-  document.getElementById("statConfirm").textContent = confirm;
-  document.getElementById("statDone").textContent = done;
+  document.getElementById("statWait").textContent = bookings.filter(b => b.status === "Menunggu").length;
+  document.getElementById("statConfirm").textContent = bookings.filter(b => b.status === "Dikonfirmasi").length;
+  document.getElementById("statDone").textContent = bookings.filter(b => b.status === "Selesai").length;
 
   const keyword = document.getElementById("adminSearch").value.toLowerCase().trim();
-
-  const filtered = bookings.filter(b => {
-    if(!keyword) return true;
-    return [b.code, b.name, b.service, b.phone].join(" ").toLowerCase().includes(keyword);
-  });
-
+  const filtered = bookings.filter(b =>
+    !keyword || [b.code,b.name,b.service,b.phone].join(" ").toLowerCase().includes(keyword)
+  );
   const tbody = document.getElementById("adminTable");
-
-  if(!filtered.length){
+  if (!filtered.length) {
     tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Belum ada pendaftaran.</td></tr>`;
     return;
   }
-
   tbody.innerHTML = filtered.map(b => {
-    const badgeClass =
-      b.status === "Menunggu" ? "wait" :
+    const badgeClass = b.status === "Menunggu" ? "wait" :
       b.status === "Dikonfirmasi" ? "confirm" :
       b.status === "Selesai" ? "done" : "cancel";
-
-    return `
-      <tr>
-        <td><strong>${escapeHtml(b.code)}</strong><br><small>#${String(b.queue).padStart(3,"0")}</small></td>
-        <td><strong>${escapeHtml(b.name)}</strong><br><small>${escapeHtml(b.age || "-")} th</small></td>
-        <td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit)}</small></td>
-        <td>${formatDate(b.date)}<br><small>${escapeHtml(b.time)}</small></td>
-        <td>${escapeHtml(b.phone)}<br><small>${escapeHtml(b.payment)}</small></td>
-        <td>
-          <span class="badge ${badgeClass}">${escapeHtml(b.status)}</span>
-          <br><br>
-          <select class="status-select" onchange="changeStatus('${b.code}', this.value)">
-            ${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(status =>
-              `<option value="${status}" ${status === b.status ? "selected" : ""}>${status}</option>`
-            ).join("")}
-          </select>
-        </td>
-      </tr>
-    `;
+    return `<tr>
+      <td><strong>${escapeHtml(b.code)}</strong><br><small>#${String(b.queue).padStart(3,"0")}</small></td>
+      <td><strong>${escapeHtml(b.name)}</strong><br><small>${escapeHtml(b.age || "-")} th</small></td>
+      <td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit)}</small></td>
+      <td>${formatDate(b.date)}<br><small>${escapeHtml(b.time)}</small></td>
+      <td>${escapeHtml(b.phone)}<br><small>${escapeHtml(b.payment)}</small></td>
+      <td><span class="badge ${badgeClass}">${escapeHtml(b.status)}</span><br><br>
+        <select class="status-select" onchange="changeStatus('${b.id}', this.value)">
+          ${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(s =>
+            `<option value="${s}" ${s === b.status ? "selected" : ""}>${s}</option>`).join("")}
+        </select>
+      </td></tr>`;
   }).join("");
 }
 
-window.changeStatus = function(code, status){
-  const booking = bookings.find(b => b.code === code);
-  if(!booking) return;
-  booking.status = status;
-  saveBookings();
+window.changeStatus = async function(id, status){
+  if (!currentAdminSession || !supabaseClient) return;
+  if (!["Menunggu","Dikonfirmasi","Selesai","Batal"].includes(status)) return;
+  const { error } = await supabaseClient.from("pendaftaran_pasien")
+    .update({ status }).eq("id", id);
+  if (error) {
+    alert("Status tidak dapat diperbarui. Periksa hak akses admin.");
+    await loadAdminBookings();
+    return;
+  }
+  const item = bookings.find(b => b.id === id);
+  if (item) item.status = status;
   renderAdmin();
 };
 
 window.downloadCSV = function(){
-  if(!bookings.length){
-    alert("Belum ada data untuk diunduh.");
+  if (!currentAdminSession || !bookings.length) {
+    alert("Tidak ada data atau sesi admin tidak aktif.");
     return;
   }
-
   const headers = ["Kode","Antrean","Nama","Usia","WhatsApp","Alamat","Layanan","Tanggal","Jam","Kunjungan","Keluhan","Pembayaran","Status"];
-
-  const rows = bookings.map(b => [
-    b.code, String(b.queue).padStart(3,"0"), b.name, b.age, b.phone, b.address,
-    b.service, b.date, b.time, b.visit, b.complaint, b.payment, b.status
-  ]);
-
-  const csv = [headers, ...rows]
-    .map(row => row.map(cell => `"${String(cell ?? "").replace(/"/g, '""')}"`).join(","))
-    .join("\n");
-
-  const blob = new Blob(["\uFEFF" + csv], { type:"text/csv;charset=utf-8;" });
+  const rows = bookings.map(b => [b.code,b.queue,b.name,b.age,b.phone,b.address,b.service,b.date,b.time,b.visit,b.complaint,b.payment,b.status]);
+  const csv = [headers,...rows].map(row => row.map(cell =>
+    `"${String(cell ?? "").replace(/"/g,'""')}"`
+  ).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"});
   const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
   a.href = url;
   a.download = `pendaftaran-nursan-${new Date().toISOString().slice(0,10)}.csv`;
   a.click();
   URL.revokeObjectURL(url);
-};
-
-window.clearDemo = function(){
-  if(!confirm("Hapus semua data demo di browser ini?")) return;
-  bookings = [];
-  saveBookings();
-  renderAdmin();
 };
 
 /* ==============================
