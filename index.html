@@ -1715,19 +1715,20 @@ function renderAdmin(){
   }).join("");
 }
 
-window.changeStatus = async function(id, status){
+window.changeStatus = async function(id, status) {
   if (!currentAdminSession || !supabaseClient) return;
   if (!["Menunggu","Dikonfirmasi","Selesai","Batal"].includes(status)) return;
-  const { error } = await supabaseClient.from("bookings")
-    .update({ status }).eq("id", id);
-  if (error) {
-    alert("ERROR STATUS: " + (error ? error.message : "tidak ada error") + " | KODE: " + (error ? error.code : "-"));
-    await loadAdminBookings();
-    return;
-  }
   const item = bookings.find(b => b.id === id);
+  const oldStatus = item ? item.status : '';
   if (item) item.status = status;
   renderAdmin();
+  const { error } = await supabaseClient.from("bookings").update({ status }).eq("id", id);
+  if (error) {
+    if (item) item.status = oldStatus;
+    renderAdmin();
+    alert("ERROR STATUS: " + error.message);
+    return;
+  }
 };
 // REALTIME - Dashboard dengarkan perubahan bookings
 function startRealtimeAdmin() {
