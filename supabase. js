@@ -1,6 +1,6 @@
 import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm'
 
-const SUPABASE_URL = 'murnvhgqonmjffazoipf';
-const SUPABASE_ANON_KEY = 'eu-central-1';
+const SUPABASE_URL = 'https://murnvhgqonmjffazoipf.co';
+const SUPABASE_ANON_KEY = 'sb_publishable_ma0E9qOyYQkRIk0lXyD87Q_gXxqAafM';
 
 export const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
