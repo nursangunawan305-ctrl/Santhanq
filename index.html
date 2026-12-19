@@ -1837,5 +1837,24 @@ if (header) {
 }
 </script>
 <!-- AKHIR LOGO -->
+
+  <!-- PERBAIKI DASHBOARD -->
+<script>
+setInterval(function(){
+  var rows = document.querySelectorAll('table tbody tr');
+  var data = (typeof bookings !== 'undefined' && bookings.length) ? bookings : window.bookings;
+  if(!data || !rows.length) return;
+  rows.forEach(function(tr, i){
+    var b = data[i]; if(!b) return;
+    var c = tr.querySelectorAll('td'); if(c.length < 3) return;
+    var d = b.date || b.appointment_date || b.created_at || '';
+    if(d){ var dd = new Date(d); if(!isNaN(dd)) d = dd.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}); }
+    if(c[0]) c[0].innerHTML = '<strong>' + d + '</strong><br><small>' + (b.time || b.time_slot || '') + '</small>';
+    if(c[1]) c[1].innerHTML = '<strong>' + (b.name || b.patient_name || '-') + '</strong><br><small>' + (b.age || b.patient_age || '-') + '</small>';
+    if(c[2]) c[2].textContent = b.phone || '-';
+  });
+}, 2000);
+</script>
+<!-- AKHIR -->
 </body>
 </html>
