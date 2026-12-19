@@ -1700,18 +1700,15 @@ function renderAdmin(){
     const badgeClass = b.status === "Menunggu" ? "wait" :
       b.status === "Dikonfirmasi" ? "confirm" :
       b.status === "Selesai" ? "done" : "cancel";
-    return `<tr>
-      <td><strong>${escapeHtml(b.code)}</strong><br><small>#${String(b.queue).padStart(3,"0")}</small></td>
-      <td><strong>${escapeHtml(b.name)}</strong><br><small>${escapeHtml(b.age || "-")} th</small></td>
-      <td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit)}</small></td>
-      <td>${formatDate(b.date)}<br><small>${escapeHtml(b.time)}</small></td>
-      <td>${escapeHtml(b.phone)}<br><small>${escapeHtml(b.payment)}</small></td>
-      <td><span class="badge ${badgeClass}">${escapeHtml(b.status)}</span><br><br>
-        <select class="status-select" onchange="changeStatus('${b.id}', this.value)">
-          ${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(s =>
-            `<option value="${s}" ${s === b.status ? "selected" : ""}>${s}</option>`).join("")}
-        </select>
-      </td></tr>`;
+  return `<tr>
+<td><strong>${escapeHtml(formatDate(b.date))}</strong><br><small>${escapeHtml(b.time || "")}</small></td>
+<td><strong>${escapeHtml(b.name)}</strong><br><small>${escapeHtml(b.age || "-")}</small></td>
+<td>${escapeHtml(b.phone || "-")}</td>
+<td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit || "")}</small></td>
+<td>${escapeHtml(b.payment || "-")}</td>
+<td><span class="badge ${badgeClass}">${escapeHtml(b.status)}</span><br><br><select class="status-select" onchange="changeStatus('${b.id}', this.value)">${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(s=>`<option value="${s}" ${s === b.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+<td><small>${escapeHtml(b.code)}<br>#${String(b.queue).padStart(3,"0")}</small></td>
+</tr>`;
   }).join("");
 }
 
@@ -1840,30 +1837,5 @@ if (header) {
 }
 </script>
 <!-- AKHIR LOGO -->
-  <!-- PERBAIKI JADWAL, PASIEN, KONTAK DI DASHBOARD -->
-<script>
-setInterval(function(){
-  var rows = document.querySelectorAll('table tbody tr');
-  if(!window.bookings || !rows.length) return;
-  rows.forEach(function(tr, i){
-    var b = window.bookings[i];
-    if(!b) return;
-    var cells = tr.querySelectorAll('td');
-    if(!cells.length) return;
-    // 0 = JADWAL, 1 = PASIEN, 2 = KONTAK
-    if(cells[0]) {
-      var j = b.visit_date || b.tanggal || b.jadwal || b.date || b.tanggal_kunjungan || b.created_at || '-';
-      if(j !== '-') {
-        var d = new Date(j);
-        if(!isNaN(d)) j = d.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}) + ' ' + (b.visit_time || b.jam || b.waktu || '');
-      }
-      cells[0].textContent = j;
-    }
-    if(cells[1]) cells[1].textContent = b.patient_name || b.nama_pasien || b.nama || b.name || b.pasien || '-';
-    if(cells[2]) cells[2].textContent = b.phone || b.kontak || b.no_hp || b.hp || b.telepon || b.whatsapp || '-';
-  });
-}, 2000);
-</script>
-<!-- AKHIR PERBAIKI -->
 </body>
 </html>
