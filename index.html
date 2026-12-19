@@ -1465,7 +1465,7 @@ form.addEventListener("submit", async (e) => {
     updateStepUI();
   } catch (error) {
     console.error("Pendaftaran gagal:", error);
-    showAlert("Pendaftaran belum berhasil disimpan. Periksa koneksi atau hubungi Nursan Care melalui WhatsApp.");
+    showAlert("ERROR ASLI: " + (error ? error.message : "tidak ada error") + " | KODE: " + (error ? error.code : "-"))
   } finally {
     submitBtn.disabled = false;
     submitBtn.textContent = "Konfirmasi Pendaftaran";
