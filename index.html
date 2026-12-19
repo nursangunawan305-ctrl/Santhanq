@@ -1721,7 +1721,7 @@ window.changeStatus = async function(id, status){
   const { error } = await supabaseClient.from("bookings")
     .update({ status }).eq("id", id);
   if (error) {
-    alert("Status tidak dapat diperbarui. Periksa hak akses admin.");
+    alert("ERROR STATUS: " + (error ? error.message : "tidak ada error") + " | KODE: " + (error ? error.code : "-"));
     await loadAdminBookings();
     return;
   }
@@ -1732,7 +1732,7 @@ window.changeStatus = async function(id, status){
 
 window.downloadCSV = function(){
   if (!currentAdminSession || !bookings.length) {
-    showAlert("ERROR STATUS: " + (error ? error.message : "tidak ada error") + " | KODE: " + (error ? error.code : "-"));
+    showAlert("Tidak ada data untuk diunduh.");
     return;
   }
   const headers = ["Kode","Antrean","Nama","Usia","WhatsApp","Alamat","Layanan","Tanggal","Jam","Kunjungan","Keluhan","Pembayaran","Status"];
