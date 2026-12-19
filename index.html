@@ -1732,7 +1732,7 @@ window.changeStatus = async function(id, status){
 
 window.downloadCSV = function(){
   if (!currentAdminSession || !bookings.length) {
-    alert("Tidak ada data atau sesi admin tidak aktif.");
+    showAlert("ERROR STATUS: " + (error ? error.message : "tidak ada error") + " | KODE: " + (error ? error.code : "-"));
     return;
   }
   const headers = ["Kode","Antrean","Nama","Usia","WhatsApp","Alamat","Layanan","Tanggal","Jam","Kunjungan","Keluhan","Pembayaran","Status"];
