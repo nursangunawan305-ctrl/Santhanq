@@ -1233,10 +1233,10 @@ const services = [
 const times = ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"];
 // Isi dua nilai ini dari Supabase > Project Settings > API.
 // Gunakan Project URL dan publishable/anon key saja. JANGAN gunakan service_role key.
-const SUPABASE_URL = "ISI_PROJECT_URL_SUPABASE";
-const SUPABASE_ANON_KEY = "ISI_PUBLISHABLE_ATAU_ANON_KEY";
-const supabaseReady = SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("ISI_") && !SUPABASE_ANON_KEY.includes("ISI_");
+const SUPABASE_URL = "https://murnvhgqonmjffazoipf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ma0E9qOyYQkRIk0lXyD87Q_gXxqAafM";
+const supabaseReady = SUPABASE_URL.startsWith("https://https://murnvhgqonmjffazoipf.supabase.co") &&
+  !SUPABASE_URL.includes("https://murnvhgqonmjffazoipf.supabase.co") && !SUPABASE_ANON_KEY.includes("sb_publishable_ma0E9qOyYQkRIk0lXyD87Q_gXxqAafM");
 const supabaseClient = supabaseReady
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
