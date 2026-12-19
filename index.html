@@ -1640,7 +1640,7 @@ async function loadAdminBookings(){
   const tbody = document.getElementById("adminTable");
   tbody.innerHTML = `<tr><td colspan="6" class="empty-row">Memuat data...</td></tr>`;
   const { data, error } = await supabaseClient
-    .from("pendaftaran_pasien")
+    .from("bookings")
     .select("*")
     .order("created_at", { ascending:false })
     .limit(500);
@@ -1651,9 +1651,19 @@ async function loadAdminBookings(){
   }
   bookings = (data || []).map(row => ({
     id: row.id,
-    code: row.kode_pendaftaran,
-    queue: row.nomor_antrean,
-    service: row.nama_layanan,
+      code: row.booking_code || row.kode_pendaftaran || row.id,
+  queue: row.nomor_antrean || row.booking_code || "-",
+  service: row.service_name || row.nama_layanan,
+  serviceId: row.service_id,
+  date: row.appointment_date || row.tanggal_kunjungan,
+  time: row.time_slot || row.jam_kunjungan,
+  visit: row.visit_type || row.jenis_kunjungan,
+  name: row.patient_name || row.nama_pasien,
+  age: row.patient_age || row.usia,
+  phone: row.phone || row.nomor_whatsapp || row.no_hp,
+  address: row.address || row.alamat_kunjungan || row.alamat,
+  complaint: row.complaint || row.keluhan,
+  payment: row.payment_method || row.metode_pembayaran,
     serviceId: row.service_id,
     date: row.tanggal_kunjungan,
     time: row.jam_kunjungan,
