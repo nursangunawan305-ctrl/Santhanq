@@ -1433,12 +1433,12 @@ form.addEventListener("submit", async (e) => {
   submitBtn.disabled = true;
   submitBtn.textContent = "Mengirim...";
   try {
-    const { data, error } = await supabaseClient.rpc("buat_pendaftaran_pasien", payload);
+    const { data, error } = await supabaseClient.from("bookings").insert([{ service_id: payload.p_service_id, service_name: payload.p_service_name, appointment_date: payload.p_appointment_date, time_slot: payload.p_time_slot, visit_type: payload.p_visit_type, patient_name: payload.p_patient_name, patient_age: payload.p_patient_age, phone: payload.p_phone, address: payload.p_address, complaint: payload.p_complaint, payment_method: payload.p_payment_method, status: "Menunggu" }]).select().single();
     if (error) throw error;
 
     const booking = {
-      code: data.kode_pendaftaran,
-      queue: data.nomor_antrean,
+      code: "NC-" + String(data.id).padStart(4, "0"),
+      queue: data.id,
       serviceId,
       service: service.name,
       date: payload.p_appointment_date,
