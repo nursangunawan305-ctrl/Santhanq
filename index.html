@@ -1729,7 +1729,20 @@ window.changeStatus = async function(id, status){
   if (item) item.status = status;
   renderAdmin();
 };
-
+// REALTIME - Dashboard dengarkan perubahan bookings
+function startRealtimeAdmin() {
+  if (!supabaseClient) return;
+  supabaseClient
+    .channel('bookings-realtime')
+    .on('postgres_changes',
+      { event: '*', schema: 'public', table: 'bookings' },
+      () => {
+        loadAdminBookings();
+      }
+    )
+    .subscribe();
+}
+  startRealtimeAdmin();
 window.downloadCSV = function(){
   if (!currentAdminSession || !bookings.length) {
     showAlert("Tidak ada data untuk diunduh.");
