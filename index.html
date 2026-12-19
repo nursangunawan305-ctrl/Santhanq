@@ -1826,5 +1826,19 @@ v.innerHTML = '<div style="position:relative;width:100%;height:85vh;overflow:hid
 document.body.prepend(v);
 </script>
 <!-- AKHIR VIDEO -->
+  <!-- LOGO EMBLEM -->
+<script>
+var logoImg = document.createElement('img');
+logoImg.src = 'logo.png';
+logoImg.style.cssText = 'width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;';
+var header = document.querySelector('header');
+if (header) {
+  header.insertBefore(logoImg, header.firstChild);
+  header.style.display = 'flex';
+  header.style.alignItems = 'center';
+  header.style.gap = '10px';
+}
+</script>
+<!-- AKHIR LOGO -->
 </body>
 </html>
