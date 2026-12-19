@@ -1712,23 +1712,15 @@ function renderAdmin(){
     const badgeClass = b.status === "Menunggu" ? "wait" :
       b.status === "Dikonfirmasi" ? "confirm" :
       b.status === "Selesai" ? "done" : "cancel";
-return `
-      <tr>
-        <td><strong>${escapeHtml(b.code)}</strong><br><small>#${String(b.queue).padStart(3,"0")}</small></td>
-        <td><strong>${escapeHtml(b.name)}</strong><br><small>${escapeHtml(b.age || "-")} th</small></td>
-        <td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit)}</small></td>
-        <td>${formatDate(b.date)}<br><small>${escapeHtml(b.time)}</small></td>
-        <td>${escapeHtml(b.phone)}<br><small>${escapeHtml(b.payment)}</small></td>
-        <td>
-          <span class="badge ${badgeClass}">${escapeHtml(b.status)}</span>
-          <br><br>
-          <select class="status-select" onchange="changeStatus('${b.code}', this.value)">
-            ${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(status =>
-              `<option value="${status}" ${status === b.status ? "selected" : ""}>${status}</option>`
-            ).join("")}
-          </select>
-        </td>
-      </tr>
+return `<tr>
+<td><strong>${escapeHtml(formatDate(b.date || b.appointment_date))}</strong><br><small>${escapeHtml(b.time || b.time_slot || "")}</small></td>
+<td><strong>${escapeHtml(b.name || b.patient_name)}</strong><br><small>${escapeHtml(b.age || b.patient_age || "-")}</small></td>
+<td>${escapeHtml(b.phone || "-")}</td>
+<td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit || b.visit_type || "")}</small></td>
+<td>${escapeHtml(b.payment || b.payment_method || "-")}</td>
+<td><span class="badge ${badgeClass}">${escapeHtml(b.status)}</span><br><br><select class="status-select" onchange="changeStatus('${b.id}', this.value)">${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(s=>`<option value="${s}" ${s === b.status ? "selected" : ""}>${s}</option>`).join("")}</select></td>
+<td><small>${escapeHtml(b.code)}<br>#${String(b.queue).padStart(3,"0")}</small></td>
+</tr>`;
   }).join("");
 }
 
