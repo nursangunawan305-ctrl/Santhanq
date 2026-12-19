@@ -1718,7 +1718,7 @@ function renderAdmin(){
 window.changeStatus = async function(id, status){
   if (!currentAdminSession || !supabaseClient) return;
   if (!["Menunggu","Dikonfirmasi","Selesai","Batal"].includes(status)) return;
-  const { error } = await supabaseClient.from("pendaftaran_pasien")
+  const { error } = await supabaseClient.from("bookings")
     .update({ status }).eq("id", id);
   if (error) {
     alert("Status tidak dapat diperbarui. Periksa hak akses admin.");
