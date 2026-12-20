@@ -1892,37 +1892,29 @@ var pilih = null;
 document.querySelectorAll('select').forEach(function(s){ if(s.textContent.includes('QRIS')) pilih = s; });
 if(pilih){
   var kotak = document.createElement('div');
-  kotak.id = 'kotak-bayar';
+  kotak.id = 'kotak-bayar-final';
   pilih.parentNode.insertBefore(kotak, pilih.nextSibling);
-
   function tampil(){
     var v = pilih.value.toLowerCase();
     if(v.includes('qris')){
-      kotak.innerHTML = '<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #e2e8f0;text-align:center;"><b>Scan QRIS Untuk Bayar</b><br><img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;border-radius:10px;margin-top:10px;"><p style="font-size:13px;color:#666;">Atas Nama: Nursan Care</p><p style="font-size:13px;color:#333;">Silakan scan QRIS di atas untuk membayar</p></div>';
+      kotak.innerHTML = '<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #e2e8f0;text-align:center;"><b>Scan QRIS Untuk Bayar</b><br><img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;border-radius:10px;margin-top:10px;"><p style="font-size:13px;color:#666;">Atas Nama: Nursan Care</p></div>';
     } else if(v.includes('transfer')){
-      kotak.innerHTML = '<div style="background:#fffbe6;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #f59e0b;text-align:left;"><b>Transfer Bank BNI</b><br>Nama: <b>Nursan Gunawan</b><br>No Rek: <b>1930705427</b><br><p style="font-size:13px;color:#333;margin-top:8px;">Silakan transfer ke rekening di atas</p></div>';
+      kotak.innerHTML = '<div style="background:#fffbe6;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #f59e0b;text-align:left;"><b>Transfer Bank BNI</b><br>Nama: <b>Nursan Gunawan</b><br>No Rek: <b>1930705427</b></div>';
     } else {
       kotak.innerHTML = '';
     }
   }
   pilih.addEventListener('change', tampil);
   tampil();
-
   var tombol = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Konfirmasi'));
   if(tombol){
     tombol.addEventListener('click', function(){
-      var v = pilih.value.toLowerCase();
-      var metode = pilih.value;
-      var pesan = 'Halo Nursan Care, saya ';
-      if(v.includes('qris')) pesan = 'Halo Nursan Care, saya ';
-      if(v.includes('transfer')) pesan = 'Halo Nursan Care, saya ';
       setTimeout(function(){
         if(document.getElementById('ke-wa-final')) return;
         var nama = document.getElementById('nama') ? document.getElementById('nama').value : '';
-        var isi = 'Halo Nursan Care, saya ' + nama + ' sudah bayar via ' + metode + ', mau konfirmasi pendaftaran';
         var a = document.createElement('a');
         a.id = 'ke-wa-final';
-        a.href = 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent(isi);
+        a.href = 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent('Halo Nursan Care, saya ' + nama + ' sudah bayar via ' + pilih.value + ', mau konfirmasi pendaftaran');
         a.target = '_blank';
         a.textContent = 'Lanjut ke WA';
         a.style.cssText = 'display:block;text-align:center;margin-top:15px;padding:14px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;font-weight:bold;';
@@ -1934,5 +1926,6 @@ if(pilih){
   }
 }
 </script>
+  
 </body>
 </html>
