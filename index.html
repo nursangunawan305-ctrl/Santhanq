@@ -1894,7 +1894,7 @@ s.forEach(function(x){if(x.textContent.includes('QRIS'))p=x});
 if(p){p.addEventListener('change',function(){
 var v=p.value.toLowerCase();var d=document.getElementById('info-bayar');
 if(v.includes('bank')){d.innerHTML='<div style="background:#fffbe6;padding:15px;border-radius:12px;">BNI - Nursan Gunawan<br>No Rek: <b>1930705427</b></div>';}
-else if(v.includes('qris')){d.innerHTML='<img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;">';}
+else if(v.includes('qris')){d.innerHTML='<img src="Qris%20Nursan%20Care.jpeg">style="width:100%;max-width:280px;">';}
 else{d.innerHTML='';}
 });}
 </script>
