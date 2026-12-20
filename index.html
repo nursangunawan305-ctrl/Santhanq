@@ -1887,12 +1887,31 @@ document.querySelectorAll('*').forEach(function(el){
   }
 });
 <script>
-setTimeout(function(){
-  var selects = document.querySelectorAll('select').length;
-  var teks = document.body.innerText.includes('Metode Pembayaran') ? 'Ada tulisan Metode Pembayaran' : 'TIDAK ada tulisan Metode Pembayaran';
-  var adaQRIS = document.body.innerText.includes('QRIS') ? 'Ada QRIS' : 'Tidak ada QRIS';
-  alert('CEK: Select=' + selects + ' | ' + teks + ' | ' + adaQRIS);
-}, 3000);
+function pasangFinal(){
+  var label = Array.from(document.querySelectorAll('label, p, div, span')).find(e => e.textContent.trim().toLowerCase() === 'metode pembayaran');
+  if(!label || document.getElementById('kotak-bayar-betul')) return true;
+  var kotak = document.createElement('div');
+  kotak.id = 'kotak-bayar-betul';
+  label.parentNode.parentNode.appendChild(kotak);
+  function cek(){
+    var s = document.querySelector('select');
+    var t = '';
+    if(s) t = (s.value + ' ' + s.options[s.selectedIndex].text).toLowerCase();
+    if(t.includes('transfer')){
+      kotak.innerHTML = '<div style="background:#fffbe6;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #f59e0b;text-align:left;"><b>Transfer Bank BNI</b><br>Nama: <b>Nursan Gunawan</b><br>No Rek: <b>1930705427</b></div>';
+    } else if(t.includes('qris')){
+      kotak.innerHTML = '<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #e2e8f0;text-align:center;"><b>Scan QRIS Untuk Bayar</b><br><img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;border-radius:10px;margin-top:10px;"><p style="font-size:13px;color:#666;">Atas Nama: Nursan Care</p></div>';
+    } else {
+      kotak.innerHTML = '';
+    }
+  }
+  document.addEventListener('change', cek);
+  document.addEventListener('click', function(){ setTimeout(cek, 200); });
+  setInterval(cek, 500);
+  cek();
+  return true;
+}
+var cobaFinal = setInterval(function(){ if(pasangFinal()) clearInterval(cobaFinal); }, 1000);
 </script>
 </body>
 </html>
