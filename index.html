@@ -1888,9 +1888,12 @@ document.querySelectorAll('*').forEach(function(el){
 });
 <script>
 var NOMOR_WA = '6289518375141';
-var pilih = null;
-document.querySelectorAll('select').forEach(function(s){ if(s.textContent.includes('QRIS')) pilih = s; });
-if(pilih){
+function pasangBayar(){
+  var pilih = null;
+  document.querySelectorAll('select').forEach(function(s){
+    if(s.textContent.includes('QRIS') || s.textContent.includes('Transfer')) pilih = s;
+  });
+  if(!pilih || document.getElementById('kotak-bayar-final')) return false;
   var kotak = document.createElement('div');
   kotak.id = 'kotak-bayar-final';
   pilih.parentNode.insertBefore(kotak, pilih.nextSibling);
@@ -1924,8 +1927,10 @@ if(pilih){
       }, 800);
     }, true);
   }
+  return true;
 }
+// Coba terus setiap 1 detik sampai formulirnya muncul, baru pasang
+var coba = setInterval(function(){ if(pasangBayar()) clearInterval(coba); }, 1000);
 </script>
-  
 </body>
 </html>
