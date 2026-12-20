@@ -1887,50 +1887,16 @@ document.querySelectorAll('*').forEach(function(el){
   }
 });
 </script>
-  <!-- LOGIKA PEMBAYARAN 3 METODE -->
-<div id="box-bank" style="display:none;text-align:left;margin-top:15px;background:#fffbe6;padding:15px;border-radius:15px;border:1px solid #f59e0b;">
-  <p style="font-weight:bold;margin:0;">Transfer Bank BNI</p>
-  <p style="margin:8px 0 0;font-size:14px;">Nama: <b>Nursan Gunawan</b><br>No. Rek: <b>1930705427</b><br>Bank: <b>BNI</b></p>
-  <button onclick="navigator.clipboard.writeText('1930705427');alert('No Rek disalin')" style="margin-top:10px;background:#0f766e;color:#fff;border:none;padding:8px 16px;border-radius:999px;">Salin No Rekening</button>
-  <label style="display:flex;gap:8px;margin-top:12px;font-size:14px;cursor:pointer;"><input type="checkbox" id="cek-bank"> Saya sudah transfer ke BNI</label>
-</div>
-
-<div id="box-qris" style="display:none;text-align:center;margin-top:15px;background:#fff;padding:15px;border-radius:15px;border:1px solid #e2e8f0;">
-  <p style="font-weight:bold;margin:0 0 10px;">Scan QRIS Untuk Pembayaran</p>
-  <img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;border-radius:10px;">
-  <p style="font-size:13px;color:#666;margin:10px 0 0;">Atas Nama: Nursan Care</p>
-  <label style="display:flex;gap:8px;margin-top:12px;font-size:14px;text-align:left;cursor:pointer;"><input type="checkbox" id="cek-qris"> Saya sudah bayar via QRIS</label>
-</div>
-
+<div id="info-bayar"></div>
 <script>
-var pilih = document.querySelector('select');
-var tombol = Array.from(document.querySelectorAll('button, a')).find(b => b.textContent.includes('Konfirmasi'));
-function aturPembayaran(){
-  if(!pilih || !tombol) return;
-  var v = pilih.value.toLowerCase();
-  var boxBank = document.getElementById('box-bank');
-  var boxQris = document.getElementById('box-qris');
-  boxBank.style.display = 'none';
-  boxQris.style.display = 'none';
-  if(v.includes('bank')){
-    boxBank.style.display = 'block';
-    var cek = document.getElementById('cek-bank');
-    tombol.style.opacity = cek.checked ? '1' : '0.4';
-    tombol.style.pointerEvents = cek.checked ? 'auto' : 'none';
-    cek.onchange = aturPembayaran;
-  } else if(v.includes('qris')){
-    boxQris.style.display = 'block';
-    var cek2 = document.getElementById('cek-qris');
-    tombol.style.opacity = cek2.checked ? '1' : '0.4';
-    tombol.style.pointerEvents = cek2.checked ? 'auto' : 'none';
-    cek2.onchange = aturPembayaran;
-  } else {
-    tombol.style.opacity = '1';
-    tombol.style.pointerEvents = 'auto';
-  }
-}
-if(pilih){ pilih.addEventListener('change', aturPembayaran); aturPembayaran(); }
+var s=document.querySelectorAll('select');var p=null;
+s.forEach(function(x){if(x.textContent.includes('QRIS'))p=x});
+if(p){p.addEventListener('change',function(){
+var v=p.value.toLowerCase();var d=document.getElementById('info-bayar');
+if(v.includes('bank')){d.innerHTML='<div style="background:#fffbe6;padding:15px;border-radius:12px;">BNI - Nursan Gunawan<br>No Rek: <b>1930705427</b></div>';}
+else if(v.includes('qris')){d.innerHTML='<img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;">';}
+else{d.innerHTML='';}
+});}
 </script>
-<!-- AKHIR LOGIKA PEMBAYARAN -->
 </body>
 </html>
