@@ -1876,5 +1876,16 @@ setInterval(function(){
 }, 2000);
 </script>
 <!-- AKHIR -->
+  <script>
+// Hapus kotak hijau N, sisakan emblem saja
+document.querySelectorAll('*').forEach(function(el){
+  if(el.textContent.trim() === 'N' && el.children.length === 0){
+    // Cek kalau kotak ini warnanya hijau / dekat tulisan Nursan Care
+    if(el.offsetWidth < 70 && el.offsetHeight < 70){
+      el.style.display = 'none';
+    }
+  }
+});
+</script>
 </body>
 </html>
