@@ -1895,9 +1895,13 @@ function pasangFinal(){
   kotak.id = 'kotak-bayar-betul';
   label.parentNode.parentNode.appendChild(kotak);
   function cek(){
-    var s = document.querySelector('select');
-    var t = '';
-    if(s) t = (s.value + ' ' + s.options[s.selectedIndex].text).toLowerCase();
+    // CARI DROPDOWN YANG ISINYA ADA QRIS, BUKAN DROPDOWN PERTAMA
+    var s = null;
+    document.querySelectorAll('select').forEach(function(x){
+      if(x.textContent.toLowerCase().includes('qris')) s = x;
+    });
+    if(!s) return;
+    var t = (s.value + ' ' + s.options[s.selectedIndex].text).toLowerCase();
     if(t.includes('transfer')){
       kotak.innerHTML = '<div style="background:#fffbe6;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #f59e0b;text-align:left;"><b>Transfer Bank BNI</b><br>Nama: <b>Nursan Gunawan</b><br>No Rek: <b>1930705427</b></div>';
     } else if(t.includes('qris')){
