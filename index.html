@@ -1889,15 +1889,42 @@ document.querySelectorAll('*').forEach(function(el){
 </script>
 <div id="info-bayar"></div>
 <script>
-var s=document.querySelectorAll('select');var p=null;
-s.forEach(function(x){if(x.textContent.includes('QRIS'))p=x});
-if(p){p.addEventListener('change',function(){
-var v=p.value.toLowerCase();var d=document.getElementById('info-bayar');
-if(v.includes('bank')){d.innerHTML='<div style="background:#fffbe6;padding:15px;border-radius:12px;">BNI - Nursan Gunawan<br>No Rek: <b>1930705427</b></div>';}
-else if(v.includes('qris')){d.innerHTML='<img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;border-radius:10px;" onerror="this.style.display='none';document.getElementById('qris-error').style.display='block';">
-<p id="qris-error" style="display:none;color:red;">Foto QRIS tidak ketemu, cek nama file di GitHub</p> style="width:100%;max-width:280px;">';}
-else{d.innerHTML='';}
-});}
+var NOMOR_WA = '6289518375141';
+var pilih = null;
+document.querySelectorAll('select').forEach(function(s){ if(s.textContent.includes('QRIS')) pilih = s; });
+if(pilih){
+  var kotak = document.createElement('div');
+  pilih.parentNode.insertBefore(kotak, pilih.nextSibling);
+  function tampil(){
+    if(pilih.value.toLowerCase().includes('qris')){
+      kotak.innerHTML = '<div style="background:#fff;padding:14px;border-radius:12px;margin-top:10px;border:1px solid #e2e8f0;text-align:center;"><b>Scan QRIS Untuk Bayar</b><br><img src="Qris%20Nursan%20Care.jpeg" style="width:100%;max-width:280px;border-radius:10px;margin-top:10px;"><p style="font-size:13px;color:#666;">Atas Nama: Nursan Care</p><p style="font-size:13px;color:#333;">Silakan scan QRIS di atas untuk membayar</p></div>';
+    } else { kotak.innerHTML=''; }
+  }
+  pilih.addEventListener('change', tampil);
+  tampil();
+
+  // Tambahkan tombol WA setelah Pendaftaran berhasil
+  var tombol = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Konfirmasi'));
+  if(tombol){
+    tombol.addEventListener('click', function(){
+      if(pilih.value.toLowerCase().includes('qris')){
+        setTimeout(function(){
+          if(document.getElementById('ke-wa-qris')) return;
+          var nama = document.getElementById('nama') ? document.getElementById('nama').value : '';
+          var a = document.createElement('a');
+          a.id = 'ke-wa-qris';
+          a.href = 'https://wa.me/' + NOMOR_WA + '?text=' + encodeURIComponent('Halo Nursan Care, saya ' + nama + ' sudah bayar QRIS, mau konfirmasi pendaftaran');
+          a.target = '_blank';
+          a.textContent = 'Lanjut ke WA';
+          a.style.cssText = 'display:block;text-align:center;margin-top:15px;padding:14px;background:#25D366;color:#fff;text-decoration:none;border-radius:999px;font-weight:bold;';
+          var tutup = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Tutup'));
+          if(tutup) tutup.parentNode.insertBefore(a, tutup);
+          else document.body.appendChild(a);
+        }, 800);
+      }
+    }, true);
+  }
+}
 </script>
 </body>
 </html>
