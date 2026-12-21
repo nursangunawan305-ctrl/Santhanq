@@ -2265,27 +2265,25 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 }
 </style>
 <script>
-// TAMPILKAN PERENCANAAN DI BAWAH EVALUASI, HANYA KALAU SUDAH LOGIN ADMIN
+// PERENCANAAN DI BAWAH DASHBOARD, DI ATAS SOAP
 (function(){
   var sec = document.getElementById('rencana');
   if(!sec) return;
   function cariEvaluasi(){
-    var semua = document.querySelectorAll('section, div');
-    for(var i=0;i<semua.length;i++){
-      if(semua[i].textContent.indexOf('Evaluasi Keperawatan') !== -1 && semua[i].querySelector('textarea')){
-        return semua[i];
-      }
-    }
-    return null;
+    var judul = Array.from(document.querySelectorAll('h2,h3,h4')).find(function(el){
+      return el.textContent.indexOf('Evaluasi Keperawatan') !== -1;
+    });
+    if(!judul) return null;
+    var s = judul.closest('section');
+    if(s && s.querySelector('textarea')) return s;
+    return judul.closest('div');
   }
   function cek(){
     var ev = cariEvaluasi();
     if(ev && ev.offsetHeight > 0){
       if(ev.parentNode) ev.parentNode.insertBefore(sec, ev);
-      sec.classList.add('tampil-admin');
       sec.style.display = 'block';
     } else {
-      sec.classList.remove('tampil-admin');
       sec.style.display = 'none';
     }
   }
