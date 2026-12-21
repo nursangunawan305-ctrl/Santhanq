@@ -2265,39 +2265,32 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 }
 </style>
 <script>
-// PINDAH PAKSA KE DALAM ADMIN
+// TAMPILKAN PERENCANAAN DI BAWAH EVALUASI, HANYA KALAU SUDAH LOGIN ADMIN
 (function(){
   var sec = document.getElementById('rencana');
   if(!sec) return;
-  function cariAdminBox(){
-    return document.getElementById('adminDashboard')
-      || document.getElementById('dashboardAdmin')
-      || document.getElementById('adminPanel')
-      || document.getElementById('dashboard')
-      || document.getElementById('adminArea')
-      || document.querySelector('[id*="admin"]');
-  }
-  document.addEventListener('click', function(){
-    setTimeout(function(){
-      var box = cariAdminBox();
-      var adminTerbuka = false;
-      if(box && box.offsetHeight > 0 && box.style.display !== 'none') adminTerbuka = true;
-      if(sessionStorage.getItem('isAdmin')==='1' || localStorage.getItem('isAdmin')==='1' || sessionStorage.getItem('adminLoggedIn')==='1') adminTerbuka = true;
-      if(adminTerbuka){
-        if(box && sec.parentNode !== box) box.appendChild(sec);
-        sec.classList.add('tampil-admin');
-      } else {
-        sec.classList.remove('tampil-admin');
+  function cariEvaluasi(){
+    var semua = document.querySelectorAll('section, div');
+    for(var i=0;i<semua.length;i++){
+      if(semua[i].textContent.indexOf('Evaluasi Keperawatan') !== -1 && semua[i].querySelector('textarea')){
+        return semua[i];
       }
-    }, 300);
-  });
-  setInterval(function(){
-    var box = cariAdminBox();
-    if(box && box.offsetHeight > 0 && box.style.display !== 'none'){
-      if(sec.parentNode !== box) box.appendChild(sec);
-      sec.classList.add('tampil-admin');
     }
-  }, 1000);
+    return null;
+  }
+  function cek(){
+    var ev = cariEvaluasi();
+    if(ev && ev.offsetHeight > 0){
+      if(ev.parentNode) ev.parentNode.insertBefore(sec, ev.nextSibling);
+      sec.classList.add('tampil-admin');
+      sec.style.display = 'block';
+    } else {
+      sec.classList.remove('tampil-admin');
+      sec.style.display = 'none';
+    }
+  }
+  setInterval(cek, 1000);
+  cek();
 })();
 </script>
 </body>
