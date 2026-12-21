@@ -1442,6 +1442,32 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
   #rencana div[style*="grid-template-columns"]{grid-template-columns:1fr !important}
 }
 </style>
+    <script>
+ // PERENCANAAN DI DALAM ADMIN, DI ATAS EVALUASI SOAP
+(function(){
+  var sec = document.getElementById('rencana');
+  if(!sec) return;
+  function cek(){
+    // Cari tombol Keluar yang BENAR-BENAR kelihatan, bukan yang tersembunyi
+    var keluar = Array.from(document.querySelectorAll('button, a')).find(function(el){
+      return el.textContent.trim() === 'Keluar' && el.offsetParent !== null;
+    });
+    if(keluar){
+      // PINDAH ke atas Evaluasi SOAP
+      var target = document.getElementById('evaluasi') || document.getElementById('soap') || document.getElementById('cpptPanel');
+      if(target && target.parentNode && sec.nextElementSibling !== target){
+        target.parentNode.insertBefore(sec, target);
+      }
+      sec.style.setProperty('display','block','important');
+      sec.style.setProperty('pointer-events','auto','important');
+    } else {
+      sec.style.setProperty('display','none','important');
+    }
+  }
+  setInterval(cek, 1000);
+  cek();
+})();
+</script>
     
       <section class="booking-card" id="cpptPanel" style="margin-top:24px">
         <h3>Evaluasi Keperawatan(SOAP)</h3>
