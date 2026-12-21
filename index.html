@@ -2201,37 +2201,24 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 #rencana table td{vertical-align:top;word-wrap:break-word}
 </style>
 <script>
+<script>
+// PERENCANAAN - ANTI KEDIP
 (function(){
   var sec = document.getElementById('rencana');
   if(!sec) return;
+  var terakhir = null;
   function cek(){
-    var isAdmin = window.location.hash.indexOf('admin') !== -1;
-    var adaDashboard = Array.from(document.querySelectorAll('h1,h2,h3')).some(function(el){
-      return el.textContent.indexOf('Dashboard Nursan Care') !== -1 && el.offsetHeight > 0;
+    var keluar = Array.from(document.querySelectorAll('button, a')).find(function(el){
+      return el.textContent.trim() === 'Keluar';
     });
-    if(isAdmin || adaDashboard){ sec.style.display = 'block'; }
-    else { sec.style.display = 'none'; }
+    var harusTampil = !!keluar;
+    if(harusTampil === terakhir) return;
+    terakhir = harusTampil;
+    if(harusTampil) sec.style.setProperty('display','block','important');
+    else sec.style.setProperty('display','none','important');
   }
   setInterval(cek, 1000);
   cek();
-})();
-</script>
-<script>
-// Sembunyikan Perencanaan dari halaman depan, pindah ke Admin
-(function(){
-  var sec = document.getElementById('rencana');
-  if(!sec) return;
-  sec.style.display = 'none'; // sembunyi dulu
-  // Cari tombol / link Admin di halaman kamu, kalau diklik baru muncul
-  // Cara tes cepat: tambahkan ?admin=1 di belakang link web kamu
-  // Contoh: https://nursangunawan305-ctrl.github.io/Santhanq/?admin=1
-  if(location.search.includes('admin=1') || location.hash.includes('admin')){
-    sec.style.display = 'block';
-    sec.scrollIntoView();
-  }
-  // Tambah tombol kecil di dashboard admin kalau ada
-  var adminBtn = document.querySelector('[id*="admin"], [class*="admin"]');
-  if(adminBtn){ adminBtn.addEventListener('click', function(){ sec.style.display='block'; sec.scrollIntoView(); }); }
 })();
 </script>
   <script>
