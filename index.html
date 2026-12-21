@@ -2276,19 +2276,19 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 }
 </style>
 <script>
-// PERENCANAAN MUNCUL KALAU DASHBOARD ADMIN KELIHATAN
+// PERENCANAAN MASUK KE DALAM ADMIN - PATOKAN TOMBOL KELUAR
 (function(){
   var sec = document.getElementById('rencana');
   if(!sec) return;
   function cek(){
-    var isAdmin = window.location.hash.indexOf('admin') !== -1;
-    var adaDashboard = Array.from(document.querySelectorAll('h1,h2,h3')).some(function(el){
-      return el.textContent.indexOf('Dashboard Nursan Care') !== -1 && el.offsetHeight > 0;
+    var keluar = Array.from(document.querySelectorAll('button, a')).find(function(el){
+      return el.textContent.trim() === 'Keluar';
     });
-    if(isAdmin || adaDashboard){
-      sec.style.display = 'block';
+    if(keluar){
+      sec.style.setProperty('display','block','important');
+      sec.style.setProperty('pointer-events','auto','important');
     } else {
-      sec.style.display = 'none';
+      sec.style.setProperty('display','none','important');
     }
   }
   setInterval(cek, 1000);
