@@ -1119,7 +1119,7 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
         <div class="eyebrow">Area Terbatas</div>
         <h2>Dashboard Nursan Care</h2>
       </div>
-      <button type="button" id="adminLogout" class="hidden">Keluar</button>
+      <button type="button" id="adminLogout" onclick="localStorage.clear();sessionStorage.clear();location.reload()">Keluar</button>
     </div>
 
     <div class="admin-warning" id="adminConfigNotice">
