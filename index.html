@@ -1938,5 +1938,46 @@ document.querySelectorAll('*').forEach(function(el){
   select.addEventListener('change',renderPayment); renderPayment();
 })();
 </script>
+
+  
+  
+</<section id="rencana" style="max-width:1100px;margin:30px auto;padding:0 16px">
+  <h2>Perencanaan Keperawatan - SDKI / SLKI / SIKI</h2>
+  <p>Cari diagnosa, Tujuan & Intervensi terisi otomatis dari referensi SDKI.</p>
+
+  <label>Nama Pasien</label>
+  <input id="rk-nama" placeholder="Nama pasien" style="width:100%;padding:10px;margin:6px 0 12px">
+
+  <label>Cari Diagnosa Keperawatan (SDKI)</label>
+  <input id="rk-cari" placeholder="Ketik: nyeri, hipertermia, infeksi, konstipasi..." autocomplete="off" style="width:100%;padding:10px">
+  <div id="rk-saran" style="border:1px solid #dcebe6;border-radius:10px;display:none;max-height:220px;overflow:auto;background:#fff"></div>
+
+  <label style="display:block;margin-top:12px">Diagnosa Keperawatan Terpilih</label>
+  <textarea id="rk-diagnosa" rows="2" style="width:100%;padding:10px"></textarea>
+
+  <label>Tujuan (SLKI) - Otomatis 3x24 jam</label>
+  <textarea id="rk-tujuan" rows="5" style="width:100%;padding:10px"></textarea>
+
+  <label>Intervensi Utama (SIKI)</label>
+  <input id="rk-intervensi" style="width:100%;padding:10px" placeholder="Misal: Manajemen Nyeri (I.08238)">
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px">
+    <div><label>Observasi :</label><textarea id="rk-observasi" rows="5" style="width:100%;padding:10px"></textarea></div>
+    <div><label>Terapeutik :</label><textarea id="rk-terapeutik" rows="5" style="width:100%;padding:10px"></textarea></div>
+    <div><label>Edukasi :</label><textarea id="rk-edukasi" rows="5" style="width:100%;padding:10px"></textarea></div>
+    <div><label>Kolaborasi :</label><textarea id="rk-kolaborasi" rows="5" style="width:100%;padding:10px"></textarea></div>
+  </div>
+
+  <button id="rk-tambah" style="margin-top:14px;padding:12px 20px;background:#0e7c6b;color:#fff;border:none;border-radius:999px;font-weight:800">+ Tambah ke Tabel</button>
+  <button id="rk-simpan" style="margin-top:14px;padding:12px 20px;background:#0b2b26;color:#fff;border:none;border-radius:999px;font-weight:800">Simpan ke Supabase + Spreadsheet</button>
+  <p id="rk-pesan"></p>
+
+  <div style="overflow:auto;margin-top:16px">
+  <table border="1" cellpadding="8" cellspacing="0" style="width:100%;border-collapse:collapse;background:#fff;font-size:13px">
+    <thead><tr><th>No</th><th>Diagnosa Keperawatan</th><th>Tujuan</th><th>Intervensi</th><th>Aksi</th></tr></thead>
+    <tbody id="rk-tbody"></tbody>
+  </table>
+  </div>
+</section>
 </body>
 </html>
