@@ -2201,25 +2201,6 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 #rencana table td{vertical-align:top;word-wrap:break-word}
 </style>
 <script>
-<script>
-// PERENCANAAN - ANTI KEDIP
-(function(){
-  var sec = document.getElementById('rencana');
-  if(!sec) return;
-  var terakhir = null;
-  function cek(){
-    var keluar = Array.from(document.querySelectorAll('button, a')).find(function(el){
-      return el.textContent.trim() === 'Keluar';
-    });
-    var harusTampil = !!keluar;
-    if(harusTampil === terakhir) return;
-    terakhir = harusTampil;
-    if(harusTampil) sec.style.setProperty('display','block','important');
-    else sec.style.setProperty('display','none','important');
-  }
-  setInterval(cek, 1000);
-  cek();
-})();
 </script>
   <script>
 // === ADMIN PAKAI LOGIN SUPABASE, BUKAN PIN DI KODE ===
