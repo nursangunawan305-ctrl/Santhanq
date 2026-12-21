@@ -2116,7 +2116,12 @@ const DB_3S = [
 let selected = null;
 const cariEl = document.getElementById("rk-cari");
 const saranEl = document.getElementById("rk-saran");
-
+function buatCentang(id, items){
+  document.getElementById(id).innerHTML = items.map(x => `<label style="display:block;margin:6px 0;font-weight:400"><input type="checkbox" checked> ${x}</label>`).join("");
+}
+function ambilCentang(id){
+  return [...document.querySelectorAll("#"+id+" input:checked")].map((c,i)=>(i+1)+". "+c.parentElement.textContent.trim()).join("\n");
+}
 function isiForm(d){
   selected = d;
   document.getElementById("rk-diagnosa").value = d.kode + " - " + d.nama;
@@ -2125,10 +2130,10 @@ function isiForm(d){
   document.getElementById("rk-tujuan").value =
     "Setelah dilakukan tindakan keperawatan 3x24 jam diharapkan membaik dengan kriteria hasil:\n" +
     "SLKI: " + d.slki + "\n- " + d.kriteria.join("\n- ");
-  document.getElementById("rk-observasi").value = d.observasi.map((x,i)=>(i+1)+". "+x).join("\n");
-  document.getElementById("rk-terapeutik").value = d.terapeutik.map((x,i)=>(i+1)+". "+x).join("\n");
-  document.getElementById("rk-edukasi").value = d.edukasi.map((x,i)=>(i+1)+". "+x).join("\n");
-  document.getElementById("rk-kolaborasi").value = d.kolaborasi.map((x,i)=>(i+1)+". "+x).join("\n");
+    buatCentang("rk-observasi", d.observasi);
+  buatCentang("rk-terapeutik", d.terapeutik);
+  buatCentang("rk-edukasi", d.edukasi);
+  buatCentang("rk-kolaborasi", d.kolaborasi);
   saranEl.style.display = "none";
 }
 
