@@ -2281,7 +2281,7 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
   function cek(){
     var ev = cariEvaluasi();
     if(ev && ev.offsetHeight > 0){
-      if(ev.parentNode) ev.parentNode.insertBefore(sec, ev.nextSibling);
+      if(ev.parentNode) ev.parentNode.insertBefore(sec, ev);
       sec.classList.add('tampil-admin');
       sec.style.display = 'block';
     } else {
