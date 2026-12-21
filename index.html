@@ -1180,8 +1180,8 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
           <tbody id="adminTable"></tbody>
         </table>
       </div>
-
-      <section id="rencana">
+      
+<section id="rencana">
   <h2>Perencanaan Keperawatan - SDKI / SLKI / SIKI</h2>
   <p>Cari diagnosa, Tujuan & Intervensi terisi otomatis dari referensi SDKI.</p>
   <label>Nama Pasien</label>
@@ -1211,7 +1211,8 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
   </table>
   </div>
 </section>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // === 1. KONFIGURASI - GANTI DI SINI ===
 const SUPABASE_URL = "https://murnvhgqonmjffazoipf.supabase.co;"
@@ -1221,7 +1222,8 @@ const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 // === 2. DATABASE SDKI - SLKI - SIKI (dari snars.web.id/sdki + buku PPNI) ===
 // Format Tujuan selalu: Setelah dilakukan tindakan keperawatan 3x24 jam diharapkan ... dengan kriteria hasil SLKI
 const DB_3S = [
-{kode:"D.0077", nama:"Nyeri Akut b.d agen pencedera fisiologis / fisik",
+{
+  kode:"D.0077", nama:"Nyeri Akut b.d agen pencedera fisiologis / fisik",
   slki:"Tingkat Nyeri (L.08066) - Ekspektasi: Menurun",
   kriteria:["Keluhan nyeri menurun","Meringis menurun","Sikap protektif menurun","Gelisah menurun","Kesulitan tidur menurun","Frekuensi nadi membaik"],
   intervensi:"Manajemen Nyeri (I.08238)",
@@ -1230,7 +1232,8 @@ const DB_3S = [
   edukasi:["Jelaskan penyebab, periode, dan pemicu nyeri","Jelaskan strategi meredakan nyeri","Anjurkan memonitor nyeri secara mandiri","Anjurkan menggunakan analgesik secara tepat"],
   kolaborasi:["Kolaborasi pemberian analgesik, jika perlu","Kolaborasi pemberian terapi komplementer, jika perlu"]
 },
-{kode:"D.0130", nama:"Hipertermia b.d proses penyakit (infeksi)",
+{
+  kode:"D.0130", nama:"Hipertermia b.d proses penyakit (infeksi)",
   slki:"Termoregulasi (L.14134) - Ekspektasi: Membaik",
   kriteria:["Suhu tubuh membaik (36,5-37,5°C)","Suhu kulit membaik","Menggigil menurun","Kulit merah menurun","Takikardi menurun","Takipnea menurun","Kejang menurun"],
   intervensi:"Manajemen Hipertermia (I.15506)",
@@ -1239,7 +1242,8 @@ const DB_3S = [
   edukasi:["Anjurkan tirah baring","Anjurkan banyak minum","Jelaskan tanda bahaya demam yang harus segera lapor"],
   kolaborasi:["Kolaborasi pemberian cairan dan elektrolit IV, jika perlu","Kolaborasi pemberian antipiretik, jika perlu"]
 },
-{kode:"D.0001", nama:"Bersihan Jalan Napas Tidak Efektif b.d sekresi tertahan",
+{
+  kode:"D.0001", nama:"Bersihan Jalan Napas Tidak Efektif b.d sekresi tertahan",
   slki:"Bersihan Jalan Napas (L.01001) - Ekspektasi: Membaik",
   kriteria:["Batuk efektif meningkat","Sputum berkurang","Bunyi napas tambahan menurun","Frekuensi napas membaik","Dispnea menurun"],
   intervensi:"Manajemen Jalan Napas (I.01011)",
@@ -1248,7 +1252,8 @@ const DB_3S = [
   edukasi:["Ajarkan batuk efektif","Anjurkan minum hangat","Ajarkan teknik napas dalam"],
   kolaborasi:["Kolaborasi pemberian mukolitik / bronkodilator, jika perlu","Kolaborasi penentuan dosis oksigen"]
 },
-{kode:"D.0005", nama:"Pola Napas Tidak Efektif b.d kelelahan otot pernapasan",
+{
+  kode:"D.0005", nama:"Pola Napas Tidak Efektif b.d kelelahan otot pernapasan",
   slki:"Pola Napas (L.01004) - Ekspektasi: Membaik",
   kriteria:["Frekuensi napas membaik","Kedalaman napas membaik","Dispnea menurun","Penggunaan otot bantu napas menurun"],
   intervensi:"Pemantauan Respirasi (I.01014) + Manajemen Jalan Napas",
@@ -1257,7 +1262,8 @@ const DB_3S = [
   edukasi:["Ajarkan napas pursed-lip / napas diafragma","Anjurkan istirahat cukup"],
   kolaborasi:["Kolaborasi pemberian oksigen / nebulizer, jika perlu"]
 },
-{ kode:"D.0014", nama:"Risiko Infeksi d.d prosedur invasif / pertahanan tubuh tidak adekuat",
+{ 
+  kode:"D.0014", nama:"Risiko Infeksi d.d prosedur invasif / pertahanan tubuh tidak adekuat",
   slki:"Tingkat Infeksi (L.14127) - Ekspektasi: Menurun",
   kriteria:["Tanda infeksi (demam, kemerahan, bengkak) menurun","Leukosit membaik","Luka membaik, tidak ada pus","Suhu tubuh membaik"],
   intervensi:"Pencegahan Infeksi (I.14571)",
@@ -1266,7 +1272,8 @@ const DB_3S = [
   edukasi:["Jelaskan tanda infeksi dan cara mencegahnya","Ajarkan cuci tangan yang benar","Anjurkan nutrisi cukup untuk penyembuhan"],
   kolaborasi:["Kolaborasi pemberian antibiotik, jika perlu","Kolaborasi pemeriksaan kultur / lab, jika perlu"]
 },
-{kode:"D.0022", nama:"Risiko Defisit Nutrisi b.d ketidakmampuan mencerna makanan",
+{
+  kode:"D.0022", nama:"Risiko Defisit Nutrisi b.d ketidakmampuan mencerna makanan",
   slki:"Status Nutrisi (L.03021) - Ekspektasi: Membaik",
   kriteria:["Porsi makan yang dihabiskan meningkat","Berat badan membaik","Mual muntah menurun","Nafsu makan meningkat"],
   intervensi:"Manajemen Nutrisi (I.03119)",
@@ -1275,7 +1282,8 @@ const DB_3S = [
   edukasi:["Jelaskan pentingnya nutrisi untuk penyembuhan","Anjurkan diet tinggi protein / kalori sesuai anjuran","Libatkan keluarga dalam pemenuhan nutrisi"],
   kolaborasi:["Kolaborasi dengan ahli gizi","Kolaborasi pemberian suplemen / vitamin, jika perlu"]
 },
-{kode:"D.0054", nama:"Gangguan Mobilitas Fisik b.d kelemahan / nyeri",
+{
+  kode:"D.0054", nama:"Gangguan Mobilitas Fisik b.d kelemahan / nyeri",
   slki:"Mobilitas Fisik (L.05042) - Ekspektasi: Meningkat",
   kriteria:["Pergerakan ekstremitas meningkat","Kekuatan otot meningkat","Rentang gerak (ROM) meningkat","Nyeri saat bergerak menurun","Kecemasan menurun"],
   intervensi:"Dukungan Mobilisasi (I.05173)",
@@ -1284,7 +1292,8 @@ const DB_3S = [
   edukasi:["Ajarkan latihan ROM mandiri","Ajarkan cara bangun / berjalan yang aman","Anjurkan aktivitas sesuai toleransi"],
   kolaborasi:["Kolaborasi fisioterapi","Kolaborasi pemberian analgesik sebelum latihan, jika perlu"]
 },
-{kode:"D.0045", nama:"Konstipasi b.d kurang aktivitas / kurang serat",
+{
+  kode:"D.0045", nama:"Konstipasi b.d kurang aktivitas / kurang serat",
   slki:"Eliminasi Fekal (L.04035) - Ekspektasi: Membaik",
   kriteria:["BAB lancar, frekuensi membaik","Konsistensi feses membaik","Nyeri abdomen menurun","Perut kembung menurun"],
   intervensi:"Manajemen Konstipasi (I.04146)",
@@ -1293,7 +1302,8 @@ const DB_3S = [
   edukasi:["Jelaskan pentingnya serat dan cairan","Anjurkan tidak menunda BAB","Ajarkan kebiasaan BAB teratur"],
   kolaborasi:["Kolaborasi pemberian laksatif / enema, jika perlu"]
 },
-{kode:"D.0087", nama:"Ansietas b.d kurang terpapar informasi / krisis situasional",
+{
+  kode:"D.0087", nama:"Ansietas b.d kurang terpapar informasi / krisis situasional",
   slki:"Tingkat Ansietas (L.09093) - Ekspektasi: Menurun",
   kriteria:["Gelisah menurun","Kecemasan verbal menurun","Frekuensi nadi membaik","Frekuensi napas membaik","Pola tidur membaik","Konsentrasi membaik"],
   intervensi:"Reduksi Ansietas (I.09134)",
@@ -1302,7 +1312,8 @@ const DB_3S = [
   edukasi:["Jelaskan prosedur / penyakit dengan bahasa sederhana","Ajarkan teknik relaksasi napas dalam","Anjurkan dukungan keluarga"],
   kolaborasi:["Kolaborasi pemberian ansiolitik, jika perlu","Kolaborasi konseling / psikolog, jika perlu"]
 },
-{kode:"D.0109", nama:"Defisit Perawatan Diri b.d kelemahan / nyeri",
+{
+  kode:"D.0109", nama:"Defisit Perawatan Diri b.d kelemahan / nyeri",
   slki:"Perawatan Diri (L.11103) - Ekspektasi: Meningkat",
   kriteria:["Kemampuan mandi meningkat","Kemampuan berpakaian meningkat","Kemampuan makan/minum meningkat","Kemampuan BAB/BAK meningkat"],
   intervensi:"Dukungan Perawatan Diri (I.11348)",
@@ -1311,7 +1322,8 @@ const DB_3S = [
   edukasi:["Ajarkan perawatan diri bertahap dan mandiri","Libatkan keluarga dalam pendampingan"],
   kolaborasi:["Kolaborasi fisioterapi / okupasi terapi, jika perlu"]
 },
-{kode:"D.0027", nama:"Ketidakstabilan Kadar Glukosa Darah b.d resistensi insulin",
+{
+  kode:"D.0027", nama:"Ketidakstabilan Kadar Glukosa Darah b.d resistensi insulin",
   slki:"Kadar Glukosa Darah (L.03022) - Ekspektasi: Membaik",
   kriteria:["Kadar glukosa darah membaik (70-180 mg/dL)","Gejala hiperglikemia menurun","Gejala hipoglikemia menurun","Nafsu makan membaik"],
   intervensi:"Manajemen Hiperglikemia (I.03115)",
@@ -1320,7 +1332,8 @@ const DB_3S = [
   edukasi:["Ajarkan cara cek gula darah mandiri","Jelaskan tanda hipoglikemia dan penanganannya","Jelaskan diet diabetes"],
   kolaborasi:["Kolaborasi pemberian insulin / obat antidiabetes","Kolaborasi dengan ahli gizi"]
 },
-{ kode:"D.0032", nama:"Defisit Nutrisi b.d ketidakmampuan menelan / mencerna makanan",
+{ 
+  kode:"D.0032", nama:"Defisit Nutrisi b.d ketidakmampuan menelan / mencerna makanan",
   slki:"Status Nutrisi (L.03019) - Ekspektasi: Membaik",
   kriteria:["Porsi makan meningkat","Berat badan membaik","Mual muntah menurun","Membran mukosa membaik"],
   intervensi:"Manajemen Nutrisi (I.03119)",
@@ -1329,6 +1342,7 @@ const DB_3S = [
   edukasi:["Ajarkan teknik makan yang aman","Anjurkan makan sedikit tapi sering"],
   kolaborasi:["Kolaborasi ahli gizi dan dokter untuk diet / NGT, jika perlu"]
 }
+  
 ];
 // === 3. LOGIKA PENCARIAN OTOMATIS ===
 let selected = null;
@@ -1348,7 +1362,7 @@ function isiForm(d){
   document.getElementById("rk-tujuan").value =
     "Setelah dilakukan tindakan keperawatan 3x24 jam diharapkan membaik dengan kriteria hasil:\n" +
     "SLKI: " + d.slki + "\n- " + d.kriteria.join("\n- ");
-    buatCentang("rk-observasi", d.observasi);
+  buatCentang("rk-observasi", d.observasi);
   buatCentang("rk-terapeutik", d.terapeutik);
   buatCentang("rk-edukasi", d.edukasi);
   buatCentang("rk-kolaborasi", d.kolaborasi);
@@ -1362,6 +1376,7 @@ cariEl.addEventListener("input", function(){
   saranEl.innerHTML = hasil.map((d,i)=>`<div onclick="pilih3S(${DB_3S.indexOf(d)})" style="padding:10px;cursor:pointer;border-bottom:1px solid #eee"><b>${d.kode}</b> - ${d.nama}<br><small>${d.intervensi}</small></div>`).join("");
   saranEl.style.display="block";
 });
+  
 function pilih3S(idx){ isiForm(DB_3S[idx]); cariEl.value = DB_3S[idx].nama; }
 // === 4. TABEL DI LAYAR ===
 let rows = [];
@@ -1430,26 +1445,6 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
   #rencana div[style*="grid-template-columns"]{grid-template-columns:1fr !important}
 }
 </style>
-<script>
-// PERENCANAAN MASUK KE DALAM ADMIN - PATOKAN TOMBOL KELUAR
-(function(){
-  var sec = document.getElementById('rencana');
-  if(!sec) return;
-  function cek(){
-    var keluar = Array.from(document.querySelectorAll('button, a')).find(function(el){
-      return el.textContent.trim() === 'Keluar';
-    });
-    if(keluar){
-      sec.style.setProperty('display','block','important');
-      sec.style.setProperty('pointer-events','auto','important');
-    } else {
-      sec.style.setProperty('display','none','important');
-    }
-  }
-  setInterval(cek, 1000);
-  cek();
-})();
-</script>
     
       <section class="booking-card" id="cpptPanel" style="margin-top:24px">
         <h3>Evaluasi Keperawatan(SOAP)</h3>
