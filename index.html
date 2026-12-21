@@ -2265,23 +2265,16 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 }
 </style>
 <script>
-// PERENCANAAN DI BAWAH DASHBOARD, DI ATAS SOAP
+// PERENCANAAN MUNCUL KALAU DASHBOARD ADMIN KELIHATAN
 (function(){
   var sec = document.getElementById('rencana');
   if(!sec) return;
-  function cariEvaluasi(){
-    var judul = Array.from(document.querySelectorAll('h2,h3,h4')).find(function(el){
-      return el.textContent.indexOf('Evaluasi Keperawatan') !== -1;
-    });
-    if(!judul) return null;
-    var s = judul.closest('section');
-    if(s && s.querySelector('textarea')) return s;
-    return judul.closest('div');
-  }
   function cek(){
-    var ev = cariEvaluasi();
-    if(ev && ev.offsetHeight > 0){
-      if(ev.parentNode) ev.parentNode.insertBefore(sec, ev);
+    var isAdmin = window.location.hash.indexOf('admin') !== -1;
+    var adaDashboard = Array.from(document.querySelectorAll('h1,h2,h3')).some(function(el){
+      return el.textContent.indexOf('Dashboard Nursan Care') !== -1 && el.offsetHeight > 0;
+    });
+    if(isAdmin || adaDashboard){
       sec.style.display = 'block';
     } else {
       sec.style.display = 'none';
