@@ -1982,8 +1982,8 @@ document.querySelectorAll('*').forEach(function(el){
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // === 1. KONFIGURASI - GANTI DI SINI ===
-const SUPABASE_URL = "https://XXXX.supabase.co";
-const SUPABASE_KEY = "PASTE_ANON_KEY_KAMU";
+const SUPABASE_URL = "https://https://murnvhgqonmjffazoipf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_ma0E9qOykRIk0I";
 const SHEET_URL = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbw0QbBQETqaNLaRsm4y7HzfBDVYMLZZUodYeQZAWrJMRcC_dl8ZyF-UyktHw5aktGcn/exec"; // link Apps Script Spreadsheet kamu
 const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
@@ -2162,10 +2162,10 @@ document.getElementById("rk-tambah").addEventListener("click", function(){
     diagnosa: document.getElementById("rk-diagnosa").value,
     tujuan: document.getElementById("rk-tujuan").value,
     intervensi: document.getElementById("rk-intervensi").value,
-    observasi: document.getElementById("rk-observasi").value,
-    terapeutik: document.getElementById("rk-terapeutik").value,
-    edukasi: document.getElementById("rk-edukasi").value,
-    kolaborasi: document.getElementById("rk-kolaborasi").value
+    observasi: ambilCentang("rk-observasi"),
+    terapeutik: ambilCentang("rk-terapeutik"),
+    edukasi: ambilCentang("rk-edukasi"),
+    kolaborasi: ambilCentang("rk-kolaborasi")
   };
   if(!r.diagnosa || !r.tujuan){ alert("Isi dulu Diagnosa dan Tujuan"); return; }
   rows.push(r); renderTabel();
