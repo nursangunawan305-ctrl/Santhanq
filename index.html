@@ -2200,38 +2200,6 @@ document.getElementById("rk-simpan").addEventListener("click", async function(){
 #rencana table th:nth-child(4){width:280px}
 #rencana table td{vertical-align:top;word-wrap:break-word}
 </style>
-<script>
-</script>
-  <script>
-// === ADMIN PAKAI LOGIN SUPABASE, BUKAN PIN DI KODE ===
-(function(){
-  var sec = document.getElementById('rencana');
-  if(!sec) return;
-  sec.style.display = 'none'; // sembunyi dari pengunjung
-
-  // Pindahkan ke dalam Dashboard Admin kalau ketemu
-  var adminBox = document.getElementById('adminDashboard')
-    || document.getElementById('dashboardAdmin')
-    || document.getElementById('adminPanel')
-    || document.getElementById('dashboard');
-  if(adminBox) adminBox.appendChild(sec);
-
-  // Cek tiap 1 detik: sudah login Supabase belum?
-  async function cekLogin(){
-    try{
-      var s = await sb.auth.getSession();
-      if(s.data.session){
-        // Sudah login pakai email admin kamu, baru tampilkan
-        sec.style.display = 'block';
-      } else {
-        sec.style.display = 'none';
-      }
-    }catch(e){ sec.style.display = 'none'; }
-  }
-  setInterval(cekLogin, 1000);
-  cekLogin();
-})();
-</script>
   <style>
 #rencana{display:none !important}
 #rencana.tampil-admin{display:block !important}
