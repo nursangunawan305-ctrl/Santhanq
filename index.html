@@ -1181,7 +1181,7 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
         </table>
       </div>
       
-<section id="rencana">
+      <section id="rencana">
   <h2>Perencanaan Keperawatan - SDKI / SLKI / SIKI</h2>
   <p>Cari diagnosa, Tujuan & Intervensi terisi otomatis dari referensi SDKI.</p>
   <label>Nama Pasien</label>
@@ -1211,7 +1211,6 @@ footer{background:white;border-top:1px solid var(--line);padding:33px 0}
   </table>
   </div>
 </section>
-    
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 // === 1. KONFIGURASI - GANTI DI SINI ===
@@ -1374,8 +1373,7 @@ cariEl.addEventListener("input", function(){
   if(!hasil.length){ saranEl.innerHTML="<div style='padding:10px'>Tidak ditemukan. Ketik manual di Diagnosa, atau tambah diagnosa baru di DB_3S.</div>"; saranEl.style.display="block"; return; }
   saranEl.innerHTML = hasil.map((d,i)=>`<div onclick="pilih3S(${DB_3S.indexOf(d)})" style="padding:10px;cursor:pointer;border-bottom:1px solid #eee"><b>${d.kode}</b> - ${d.nama}<br><small>${d.intervensi}</small></div>`).join("");
   saranEl.style.display="block";
-});
-  
+}); 
 function pilih3S(idx){ isiForm(DB_3S[idx]); cariEl.value = DB_3S[idx].nama; }
 // === 4. TABEL DI LAYAR ===
 let rows = [];
