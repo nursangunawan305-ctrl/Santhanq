@@ -1979,5 +1979,215 @@ document.querySelectorAll('*').forEach(function(el){
   </table>
   </div>
 </section>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// === 1. KONFIGURASI - GANTI DI SINI ===
+const SUPABASE_URL = "https://XXXX.supabase.co";
+const SUPABASE_KEY = "PASTE_ANON_KEY_KAMU";
+const SHEET_URL = "https://script.google.com/macros/s/XXXX/exec"; // link Apps Script Spreadsheet kamu
+const sb = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// === 2. DATABASE SDKI - SLKI - SIKI (dari snars.web.id/sdki + buku PPNI) ===
+// Format Tujuan selalu: Setelah dilakukan tindakan keperawatan 3x24 jam diharapkan ... dengan kriteria hasil SLKI
+const DB_3S = [
+{
+  kode:"D.0077", nama:"Nyeri Akut b.d agen pencedera fisiologis / fisik",
+  slki:"Tingkat Nyeri (L.08066) - Ekspektasi: Menurun",
+  kriteria:["Keluhan nyeri menurun","Meringis menurun","Sikap protektif menurun","Gelisah menurun","Kesulitan tidur menurun","Frekuensi nadi membaik"],
+  intervensi:"Manajemen Nyeri (I.08238)",
+  observasi:["Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri (PQRST)","Identifikasi skala nyeri","Identifikasi respons nyeri non verbal","Identifikasi faktor yang memperberat dan memperingan nyeri","Monitor efek samping penggunaan analgetik"],
+  terapeutik:["Berikan teknik non farmakologi untuk mengurangi nyeri (mis. relaksasi, distraksi, kompres hangat/dingin)","Kontrol lingkungan yang memperberat nyeri","Fasilitasi istirahat tidur"],
+  edukasi:["Jelaskan penyebab, periode, dan pemicu nyeri","Jelaskan strategi meredakan nyeri","Anjurkan memonitor nyeri secara mandiri","Anjurkan menggunakan analgesik secara tepat"],
+  kolaborasi:["Kolaborasi pemberian analgesik, jika perlu","Kolaborasi pemberian terapi komplementer, jika perlu"]
+},
+{
+  kode:"D.0130", nama:"Hipertermia b.d proses penyakit (infeksi)",
+  slki:"Termoregulasi (L.14134) - Ekspektasi: Membaik",
+  kriteria:["Suhu tubuh membaik (36,5-37,5°C)","Suhu kulit membaik","Menggigil menurun","Kulit merah menurun","Takikardi menurun","Takipnea menurun","Kejang menurun"],
+  intervensi:"Manajemen Hipertermia (I.15506)",
+  observasi:["Identifikasi penyebab hipertermia (dehidrasi, terpapar panas, infeksi)","Monitor suhu tubuh","Monitor kadar elektrolit","Monitor haluaran urine","Monitor komplikasi akibat hipertermia"],
+  terapeutik:["Sediakan lingkungan yang dingin","Longgarkan atau lepaskan pakaian","Basahi dan kipasi permukaan tubuh","Berikan cairan oral","Ganti linen jika basah karena keringat"],
+  edukasi:["Anjurkan tirah baring","Anjurkan banyak minum","Jelaskan tanda bahaya demam yang harus segera lapor"],
+  kolaborasi:["Kolaborasi pemberian cairan dan elektrolit IV, jika perlu","Kolaborasi pemberian antipiretik, jika perlu"]
+},
+{
+  kode:"D.0001", nama:"Bersihan Jalan Napas Tidak Efektif b.d sekresi tertahan",
+  slki:"Bersihan Jalan Napas (L.01001) - Ekspektasi: Membaik",
+  kriteria:["Batuk efektif meningkat","Sputum berkurang","Bunyi napas tambahan menurun","Frekuensi napas membaik","Dispnea menurun"],
+  intervensi:"Manajemen Jalan Napas (I.01011)",
+  observasi:["Monitor pola napas (frekuensi, kedalaman, usaha napas)","Monitor bunyi napas tambahan (ronkhi, mengi)","Monitor sputum (jumlah, warna, aroma)","Monitor saturasi oksigen"],
+  terapeutik:["Lakukan suction, jika perlu","Posisikan semi-Fowler","Lakukan fisioterapi dada / postural drainase","Berikan oksigen, jika perlu"],
+  edukasi:["Ajarkan batuk efektif","Anjurkan minum hangat","Ajarkan teknik napas dalam"],
+  kolaborasi:["Kolaborasi pemberian mukolitik / bronkodilator, jika perlu","Kolaborasi penentuan dosis oksigen"]
+},
+{
+  kode:"D.0005", nama:"Pola Napas Tidak Efektif b.d kelelahan otot pernapasan",
+  slki:"Pola Napas (L.01004) - Ekspektasi: Membaik",
+  kriteria:["Frekuensi napas membaik","Kedalaman napas membaik","Dispnea menurun","Penggunaan otot bantu napas menurun"],
+  intervensi:"Pemantauan Respirasi (I.01014) + Manajemen Jalan Napas",
+  observasi:["Monitor frekuensi, irama, kedalaman napas","Monitor saturasi oksigen","Monitor tanda hipoksia"],
+  terapeutik:["Posisikan semi-Fowler / Fowler","Berikan oksigen sesuai kebutuhan","Bantu aktivitas secara bertahap"],
+  edukasi:["Ajarkan napas pursed-lip / napas diafragma","Anjurkan istirahat cukup"],
+  kolaborasi:["Kolaborasi pemberian oksigen / nebulizer, jika perlu"]
+},
+{
+  kode:"D.0014", nama:"Risiko Infeksi d.d prosedur invasif / pertahanan tubuh tidak adekuat",
+  slki:"Tingkat Infeksi (L.14127) - Ekspektasi: Menurun",
+  kriteria:["Tanda infeksi (demam, kemerahan, bengkak) menurun","Leukosit membaik","Luka membaik, tidak ada pus","Suhu tubuh membaik"],
+  intervensi:"Pencegahan Infeksi (I.14571)",
+  observasi:["Monitor tanda dan gejala infeksi lokal dan sistemik","Monitor suhu tubuh dan leukosit","Monitor kondisi luka / area insersi infus"],
+  terapeutik:["Lakukan hand hygiene sebelum dan sesudah tindakan","Lakukan perawatan luka aseptik","Ganti balutan jika kotor / basah","Pertahankan teknik steril pada prosedur invasif"],
+  edukasi:["Jelaskan tanda infeksi dan cara mencegahnya","Ajarkan cuci tangan yang benar","Anjurkan nutrisi cukup untuk penyembuhan"],
+  kolaborasi:["Kolaborasi pemberian antibiotik, jika perlu","Kolaborasi pemeriksaan kultur / lab, jika perlu"]
+},
+{
+  kode:"D.0022", nama:"Risiko Defisit Nutrisi b.d ketidakmampuan mencerna makanan",
+  slki:"Status Nutrisi (L.03021) - Ekspektasi: Membaik",
+  kriteria:["Porsi makan yang dihabiskan meningkat","Berat badan membaik","Mual muntah menurun","Nafsu makan meningkat"],
+  intervensi:"Manajemen Nutrisi (I.03119)",
+  observasi:["Monitor berat badan","Monitor asupan makan / cairan","Monitor mual, muntah, nafsu makan","Monitor albumin / lab terkait"],
+  terapeutik:["Sajikan makanan dalam porsi kecil tapi sering","Ciptakan lingkungan makan yang nyaman","Bantu posisi makan yang nyaman"],
+  edukasi:["Jelaskan pentingnya nutrisi untuk penyembuhan","Anjurkan diet tinggi protein / kalori sesuai anjuran","Libatkan keluarga dalam pemenuhan nutrisi"],
+  kolaborasi:["Kolaborasi dengan ahli gizi","Kolaborasi pemberian suplemen / vitamin, jika perlu"]
+},
+{
+  kode:"D.0054", nama:"Gangguan Mobilitas Fisik b.d kelemahan / nyeri",
+  slki:"Mobilitas Fisik (L.05042) - Ekspektasi: Meningkat",
+  kriteria:["Pergerakan ekstremitas meningkat","Kekuatan otot meningkat","Rentang gerak (ROM) meningkat","Nyeri saat bergerak menurun","Kecemasan menurun"],
+  intervensi:"Dukungan Mobilisasi (I.05173)",
+  observasi:["Monitor kekuatan otot dan ROM","Monitor nyeri saat bergerak","Monitor tanda vital sebelum dan sesudah mobilisasi","Monitor risiko jatuh"],
+  terapeutik:["Fasilitasi ambulasi dengan alat bantu (tongkat, walker)","Lakukan ROM pasif / aktif","Bantu pindah posisi secara bertahap","Cegah jatuh, pasang pengaman tempat tidur"],
+  edukasi:["Ajarkan latihan ROM mandiri","Ajarkan cara bangun / berjalan yang aman","Anjurkan aktivitas sesuai toleransi"],
+  kolaborasi:["Kolaborasi fisioterapi","Kolaborasi pemberian analgesik sebelum latihan, jika perlu"]
+},
+{
+  kode:"D.0045", nama:"Konstipasi b.d kurang aktivitas / kurang serat",
+  slki:"Eliminasi Fekal (L.04035) - Ekspektasi: Membaik",
+  kriteria:["BAB lancar, frekuensi membaik","Konsistensi feses membaik","Nyeri abdomen menurun","Perut kembung menurun"],
+  intervensi:"Manajemen Konstipasi (I.04146)",
+  observasi:["Identifikasi faktor risiko konstipasi","Monitor frekuensi, konsistensi, warna feses","Monitor bising usus","Monitor keluhan nyeri abdomen / kembung"],
+  terapeutik:["Berikan cairan cukup jika tidak ada kontraindikasi","Anjurkan aktivitas / mobilisasi","Fasilitasi posisi BAB yang nyaman"],
+  edukasi:["Jelaskan pentingnya serat dan cairan","Anjurkan tidak menunda BAB","Ajarkan kebiasaan BAB teratur"],
+  kolaborasi:["Kolaborasi pemberian laksatif / enema, jika perlu"]
+},
+{
+  kode:"D.0087", nama:"Ansietas b.d kurang terpapar informasi / krisis situasional",
+  slki:"Tingkat Ansietas (L.09093) - Ekspektasi: Menurun",
+  kriteria:["Gelisah menurun","Kecemasan verbal menurun","Frekuensi nadi membaik","Frekuensi napas membaik","Pola tidur membaik","Konsentrasi membaik"],
+  intervensi:"Reduksi Ansietas (I.09134)",
+  observasi:["Monitor tanda-tanda ansietas (verbal dan non verbal)","Monitor tanda vital","Identifikasi situasi yang membuat cemas"],
+  terapeutik:["Ciptakan suasana terapeutik dan tenang","Temani pasien, dengarkan keluhan","Gunakan teknik relaksasi / distraksi"],
+  edukasi:["Jelaskan prosedur / penyakit dengan bahasa sederhana","Ajarkan teknik relaksasi napas dalam","Anjurkan dukungan keluarga"],
+  kolaborasi:["Kolaborasi pemberian ansiolitik, jika perlu","Kolaborasi konseling / psikolog, jika perlu"]
+},
+{
+  kode:"D.0109", nama:"Defisit Perawatan Diri b.d kelemahan / nyeri",
+  slki:"Perawatan Diri (L.11103) - Ekspektasi: Meningkat",
+  kriteria:["Kemampuan mandi meningkat","Kemampuan berpakaian meningkat","Kemampuan makan/minum meningkat","Kemampuan BAB/BAK meningkat"],
+  intervensi:"Dukungan Perawatan Diri (I.11348)",
+  observasi:["Monitor kemampuan perawatan diri (mandi, berpakaian, makan, toileting)","Monitor kekuatan dan motivasi pasien"],
+  terapeutik:["Bantu perawatan diri sesuai kebutuhan, beri privasi","Sediakan alat bantu (pegangan, kursi mandi)","Jadwalkan perawatan diri rutin"],
+  edukasi:["Ajarkan perawatan diri bertahap dan mandiri","Libatkan keluarga dalam pendampingan"],
+  kolaborasi:["Kolaborasi fisioterapi / okupasi terapi, jika perlu"]
+},
+{
+  kode:"D.0027", nama:"Ketidakstabilan Kadar Glukosa Darah b.d resistensi insulin",
+  slki:"Kadar Glukosa Darah (L.03022) - Ekspektasi: Membaik",
+  kriteria:["Kadar glukosa darah membaik (70-180 mg/dL)","Gejala hiperglikemia menurun","Gejala hipoglikemia menurun","Nafsu makan membaik"],
+  intervensi:"Manajemen Hiperglikemia (I.03115)",
+  observasi:["Monitor kadar glukosa darah","Monitor tanda hiper / hipoglikemia","Monitor asupan makan dan aktivitas"],
+  terapeutik:["Berikan diet sesuai anjuran","Pantau hidrasi","Atur jadwal makan dan obat"],
+  edukasi:["Ajarkan cara cek gula darah mandiri","Jelaskan tanda hipoglikemia dan penanganannya","Jelaskan diet diabetes"],
+  kolaborasi:["Kolaborasi pemberian insulin / obat antidiabetes","Kolaborasi dengan ahli gizi"]
+},
+{
+  kode:"D.0032", nama:"Defisit Nutrisi b.d ketidakmampuan menelan / mencerna makanan",
+  slki:"Status Nutrisi (L.03019) - Ekspektasi: Membaik",
+  kriteria:["Porsi makan meningkat","Berat badan membaik","Mual muntah menurun","Membran mukosa membaik"],
+  intervensi:"Manajemen Nutrisi (I.03119)",
+  observasi:["Monitor porsi makan yang dihabiskan","Monitor berat badan dan tanda malnutrisi","Monitor mual, muntah, kesulitan menelan"],
+  terapeutik:["Berikan makanan lunak / saring sesuai toleransi","Posisikan tegak saat makan","Pantau risiko aspirasi"],
+  edukasi:["Ajarkan teknik makan yang aman","Anjurkan makan sedikit tapi sering"],
+  kolaborasi:["Kolaborasi ahli gizi dan dokter untuk diet / NGT, jika perlu"]
+}
+];
+
+// === 3. LOGIKA PENCARIAN OTOMATIS ===
+let selected = null;
+const cariEl = document.getElementById("rk-cari");
+const saranEl = document.getElementById("rk-saran");
+
+function isiForm(d){
+  selected = d;
+  document.getElementById("rk-diagnosa").value = d.kode + " - " + d.nama;
+  document.getElementById("rk-intervensi").value = d.intervensi;
+  // Tujuan format persis permintaan kamu
+  document.getElementById("rk-tujuan").value =
+    "Setelah dilakukan tindakan keperawatan 3x24 jam diharapkan membaik dengan kriteria hasil:\n" +
+    "SLKI: " + d.slki + "\n- " + d.kriteria.join("\n- ");
+  document.getElementById("rk-observasi").value = d.observasi.map((x,i)=>(i+1)+". "+x).join("\n");
+  document.getElementById("rk-terapeutik").value = d.terapeutik.map((x,i)=>(i+1)+". "+x).join("\n");
+  document.getElementById("rk-edukasi").value = d.edukasi.map((x,i)=>(i+1)+". "+x).join("\n");
+  document.getElementById("rk-kolaborasi").value = d.kolaborasi.map((x,i)=>(i+1)+". "+x).join("\n");
+  saranEl.style.display = "none";
+}
+
+cariEl.addEventListener("input", function(){
+  const q = this.value.toLowerCase().trim();
+  if(q.length < 2){ saranEl.style.display="none"; return; }
+  const hasil = DB_3S.filter(d => (d.nama+" "+d.kode+" "+d.intervensi).toLowerCase().includes(q));
+  if(!hasil.length){ saranEl.innerHTML="<div style='padding:10px'>Tidak ditemukan. Ketik manual di Diagnosa, atau tambah diagnosa baru di DB_3S.</div>"; saranEl.style.display="block"; return; }
+  saranEl.innerHTML = hasil.map((d,i)=>`<div onclick="pilih3S(${DB_3S.indexOf(d)})" style="padding:10px;cursor:pointer;border-bottom:1px solid #eee"><b>${d.kode}</b> - ${d.nama}<br><small>${d.intervensi}</small></div>`).join("");
+  saranEl.style.display="block";
+});
+function pilih3S(idx){ isiForm(DB_3S[idx]); cariEl.value = DB_3S[idx].nama; }
+
+// === 4. TABEL DI LAYAR ===
+let rows = [];
+function renderTabel(){
+  document.getElementById("rk-tbody").innerHTML = rows.map((r,i)=>`
+    <tr><td>${i+1}</td><td>${r.diagnosa}</td><td style="white-space:pre-line">${r.tujuan}</td>
+    <td style="white-space:pre-line"><b>${r.intervensi}</b><br><br><b>Observasi:</b><br>${r.observasi}<br><br><b>Terapeutik:</b><br>${r.terapeutik}<br><br><b>Edukasi:</b><br>${r.edukasi}<br><br><b>Kolaborasi:</b><br>${r.kolaborasi}</td>
+    <td><button onclick="hapusRow(${i})">Hapus</button></td></tr>`).join("");
+}
+function hapusRow(i){ rows.splice(i,1); renderTabel(); }
+
+document.getElementById("rk-tambah").addEventListener("click", function(){
+  const r = {
+    diagnosa: document.getElementById("rk-diagnosa").value,
+    tujuan: document.getElementById("rk-tujuan").value,
+    intervensi: document.getElementById("rk-intervensi").value,
+    observasi: document.getElementById("rk-observasi").value,
+    terapeutik: document.getElementById("rk-terapeutik").value,
+    edukasi: document.getElementById("rk-edukasi").value,
+    kolaborasi: document.getElementById("rk-kolaborasi").value
+  };
+  if(!r.diagnosa || !r.tujuan){ alert("Isi dulu Diagnosa dan Tujuan"); return; }
+  rows.push(r); renderTabel();
+  document.getElementById("rk-pesan").textContent = "Ditambahkan ke tabel. Tinggal klik Simpan.";
+});
+
+// === 5. SIMPAN KE SUPABASE + SPREADSHEET ===
+document.getElementById("rk-simpan").addEventListener("click", async function(){
+  const nama = document.getElementById("rk-nama").value.trim();
+  if(!nama){ alert("Isi Nama Pasien dulu"); return; }
+  if(!rows.length){ alert("Klik + Tambah ke Tabel dulu"); return; }
+  document.getElementById("rk-pesan").textContent = "Menyimpan...";
+  try{
+    // a) Supabase
+    const payload = rows.map((r,i)=>({ nama_pasien:nama, no:i+1, diagnosa_keperawatan:r.diagnosa, tujuan:r.tujuan, intervensi:r.intervensi, observasi:r.observasi, terapeutik:r.terapeutik, edukasi:r.edukasi, kolaborasi:r.kolaborasi }));
+    const { error } = await sb.from("Perencanaan keperawatan").insert(payload);
+    if(error) throw error;
+    // b) Spreadsheet via Apps Script (format sama, biar gampang rekap)
+    if(SHEET_URL.includes("script.google.com")){
+      for(const r of payload){
+        await fetch(SHEET_URL, { method:"POST", mode:"no-cors", body: JSON.stringify({ type:"rencana", nama_pasien:nama, no:r.no, diagnosa:r.diagnosa_keperawatan, tujuan:r.tujuan, intervensi:r.intervensi + "\nObservasi:\n"+r.observasi+"\nTerapeutik:\n"+r.terapeutik+"\nEdukasi:\n"+r.edukasi+"\nKolaborasi:\n"+r.kolaborasi }) });
+      }
+    }
+    document.getElementById("rk-pesan").textContent = "Berhasil! Tersimpan di Supabase + Spreadsheet.";
+    rows = []; renderTabel();
+  }catch(e){ document.getElementById("rk-pesan").textContent = "Gagal: " + e.message; }
+});
+</script>
 </body>
 </html>
