@@ -1,0 +1,2109 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nursan Care — Pendaftaran Pasien Online</title>
+<meta name="description" content="Pendaftaran online praktik mandiri Nursan, A.Md.Kep., S.Kep., Ns. Layanan home care dan keperawatan di Bekasi.">
+<meta name="theme-color" content="#0e7c6b">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --ink:#0b2b26;
+  --ink-soft:#274842;
+  --teal:#0e7c6b;
+  --teal-dark:#075e52;
+  --teal-light:#dff7ef;
+  --mint:#bdeee0;
+  --cream:#fbf8f2;
+  --sand:#f2ebdf;
+  --white:#ffffff;
+  --muted:#667a75;
+  --line:#dcebe6;
+  --gold:#d9a441;
+  --danger:#b83b3b;
+  --shadow:0 24px 70px rgba(7,94,82,.12);
+  --shadow-sm:0 10px 30px rgba(7,94,82,.08);
+  --radius:24px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Arial,sans-serif;
+  background:var(--cream);
+  color:var(--ink);
+  line-height:1.65;
+  overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer}
+::selection{background:var(--mint);color:var(--ink)}
+.container{width:min(1140px,92%);margin:auto}
+
+/* TOP BAR */
+.topbar{
+  background:var(--ink);
+  color:#d9f5ed;
+  font-size:12px;
+  text-align:center;
+  padding:8px 16px;
+  letter-spacing:.2px;
+}
+.topbar strong{color:white}
+
+/* NAV */
+header{
+  position:sticky;top:0;z-index:1000;
+  background:rgba(251,248,242,.9);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid rgba(220,235,230,.7);
+}
+.nav{
+  min-height:78px;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;
+}
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:46px;height:46px;border-radius:15px;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--teal),#16a58d);
+  color:white;font-weight:800;font-size:20px;
+  box-shadow:0 10px 24px rgba(14,124,107,.25);
+}
+.brand-name{font-weight:800;font-size:17px;line-height:1.15;letter-spacing:-.2px}
+.brand-sub{font-size:11px;color:var(--muted);font-weight:600}
+.nav-links{display:flex;align-items:center;gap:26px;font-size:13px;font-weight:700}
+.nav-links a{color:#39554f;transition:.2s}
+.nav-links a:hover{color:var(--teal)}
+.nav-btn{
+  background:var(--teal);color:white!important;
+  padding:12px 21px;border-radius:999px;
+  box-shadow:0 10px 24px rgba(14,124,107,.22);
+  transition:.25s;
+}
+.nav-btn:hover{background:var(--teal-dark);transform:translateY(-1px)}
+
+/* HERO */
+.hero{
+  position:relative;padding:76px 0 68px;
+  background:
+    radial-gradient(circle at 92% 14%, rgba(189,238,224,.72), transparent 29%),
+    radial-gradient(circle at 3% 92%, rgba(242,235,223,.9), transparent 30%);
+  overflow:hidden;
+}
+.hero:before{
+  content:"";position:absolute;width:420px;height:420px;
+  border:1px solid rgba(14,124,107,.12);border-radius:50%;
+  right:-190px;top:-160px;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.08fr .92fr;
+  gap:60px;align-items:center;position:relative;
+}
+.pill{
+  display:inline-flex;align-items:center;gap:9px;
+  background:rgba(255,255,255,.75);
+  border:1px solid var(--mint);
+  color:var(--teal-dark);
+  padding:8px 14px;border-radius:999px;
+  font-size:12px;font-weight:800;letter-spacing:.2px;
+  margin-bottom:21px;
+}
+.pill-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#16a58d;box-shadow:0 0 0 5px rgba(22,165,141,.12);
+}
+.hero h1{
+  font-size:clamp(36px,5.4vw,66px);
+  line-height:1.07;letter-spacing:-2.6px;
+  margin-bottom:20px;
+}
+.hero h1 em{
+  font-style:normal;color:var(--teal);
+  position:relative;white-space:nowrap;
+}
+.hero h1 em:after{
+  content:"";position:absolute;left:0;right:0;bottom:4px;
+  height:9px;background:var(--mint);z-index:-1;border-radius:4px;
+}
+.hero-copy p{
+  max-width:595px;color:var(--muted);
+  font-size:16px;margin-bottom:28px;
+}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:30px}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 24px;border-radius:999px;
+  font-size:14px;font-weight:800;
+  border:1px solid transparent;transition:.25s;
+}
+.btn-primary{
+  background:var(--teal);color:white;
+  box-shadow:0 14px 30px rgba(14,124,107,.24);
+}
+.btn-primary:hover{background:var(--teal-dark);transform:translateY(-2px)}
+.btn-secondary{
+  background:rgba(255,255,255,.8);color:var(--teal-dark);
+  border-color:var(--line);
+}
+.btn-secondary:hover{border-color:var(--teal);transform:translateY(-2px)}
+.hero-points{display:flex;flex-wrap:wrap;gap:18px}
+.hero-points span{
+  display:flex;align-items:center;gap:7px;
+  color:var(--muted);font-size:12px;font-weight:700;
+}
+.hero-points b{color:var(--teal)}
+
+/* HERO CARD */
+.hero-card-wrap{position:relative}
+.hero-card{
+  background:rgba(255,255,255,.9);
+  border:1px solid rgba(220,235,230,.9);
+  border-radius:30px;padding:30px;
+  box-shadow:var(--shadow);
+  position:relative;overflow:hidden;
+}
+.hero-card:before{
+  content:"";position:absolute;right:-55px;top:-55px;
+  width:150px;height:150px;border-radius:50%;
+  background:var(--teal-light);
+}
+.profile{
+  display:flex;align-items:center;gap:14px;
+  padding-bottom:20px;border-bottom:1px dashed var(--line);
+  position:relative;
+}
+.avatar{
+  width:62px;height:62px;border-radius:50%;flex-shrink:0;
+  display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--teal),#18ab91);
+  color:white;font-size:21px;font-weight:800;
+  box-shadow:0 10px 22px rgba(14,124,107,.2);
+}
+.profile h3{font-size:15px;line-height:1.35}
+.profile p{font-size:12px;color:var(--muted);margin-top:2px}
+.open-badge{
+  margin-left:auto;background:#e8faf4;color:var(--teal-dark);
+  font-size:10px;font-weight:800;
+  padding:6px 10px;border-radius:999px;
+  border:1px solid #c9f0e5;white-space:nowrap;
+}
+.mini-schedule{
+  margin-top:20px;display:grid;gap:10px;
+}
+.schedule-row{
+  display:flex;align-items:center;gap:12px;
+  background:#f8fcfa;border:1px solid #e4f1ed;
+  padding:12px 14px;border-radius:14px;
+  font-size:12px;font-weight:700;
+}
+.schedule-row .icon{
+  width:34px;height:34px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--teal-light);font-size:16px;
+}
+.schedule-row small{
+  display:block;color:var(--muted);
+  font-size:10px;font-weight:600;margin-top:1px;
+}
+.floating-chip{
+  position:absolute;background:var(--ink);color:white;
+  padding:12px 16px;border-radius:16px;
+  font-size:11px;font-weight:700;
+  box-shadow:0 14px 30px rgba(11,43,38,.22);
+  display:flex;align-items:center;gap:8px;
+}
+.chip-one{right:-14px;bottom:48px}
+.chip-two{left:-18px;top:82px;background:white;color:var(--teal-dark);border:1px solid var(--line)}
+.chip-dot{width:8px;height:8px;border-radius:50%;background:#3dd6b5}
+
+/* SECTION BASIC */
+section{padding:78px 0}
+.section-head{max-width:690px;margin:0 auto 42px;text-align:center}
+.eyebrow{
+  color:var(--teal);font-size:11px;font-weight:800;
+  letter-spacing:2px;text-transform:uppercase;margin-bottom:8px;
+}
+.section-head h2{
+  font-size:clamp(29px,4vw,43px);
+  line-height:1.18;letter-spacing:-1.2px;margin-bottom:12px;
+}
+.section-head p{color:var(--muted);font-size:14px}
+
+/* SERVICES */
+.services{background:white;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.service-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.service-card{
+  background:var(--cream);
+  border:1px solid #ebe4d8;
+  border-radius:20px;padding:25px;
+  transition:.3s;position:relative;overflow:hidden;
+}
+.service-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--mint);
+  box-shadow:var(--shadow-sm);
+}
+.service-icon{
+  width:50px;height:50px;border-radius:15px;
+  background:white;border:1px solid var(--line);
+  display:grid;place-items:center;font-size:22px;
+  margin-bottom:16px;
+}
+.service-card h3{font-size:16px;margin-bottom:7px;line-height:1.35}
+.service-card p{font-size:12px;color:var(--muted);line-height:1.6}
+.service-tag{
+  display:inline-block;margin-top:15px;
+  font-size:9px;font-weight:800;letter-spacing:.8px;
+  text-transform:uppercase;color:var(--teal);
+  background:var(--teal-light);padding:5px 9px;border-radius:999px;
+}
+
+.emergency-service{border-color:#f1caca;background:#fffafa}
+.emergency-service .service-icon{background:#fff0f0;border-color:#f4d1d1}
+.emergency-service .service-tag{color:#a52f2f;background:#fde8e8;text-decoration:none;letter-spacing:.3px}
+.emergency-service .emergency-link{transition:transform .2s,background .2s;}
+.emergency-service .emergency-link:hover{transform:translateY(-2px);background:#fbdada}
+.emergency-notice{margin-top:22px;padding:18px 20px;border:1px solid #f0cccc;border-left:4px solid #c74343;border-radius:14px;background:#fff8f8;color:#713333}
+.emergency-notice strong{display:block;font-size:13px;margin-bottom:6px}
+.emergency-notice p{font-size:12px;line-height:1.7;color:#754747}
+
+/* STEPS */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.step-card{
+  background:white;border:1px solid var(--line);
+  border-radius:22px;padding:28px;
+  box-shadow:0 7px 24px rgba(7,94,82,.04);
+  position:relative;
+}
+.step-number{
+  width:40px;height:40px;border-radius:12px;
+  display:grid;place-items:center;
+  background:var(--ink);color:white;
+  font-size:13px;font-weight:800;margin-bottom:17px;
+}
+.step-card:nth-child(2) .step-number{background:var(--teal)}
+.step-card:nth-child(3) .step-number{background:var(--gold)}
+.step-card h3{font-size:16px;margin-bottom:7px}
+.step-card p{font-size:12px;color:var(--muted)}
+
+/* BOOKING */
+.booking-section{
+  background:
+    radial-gradient(circle at 100% 0%, rgba(189,238,224,.48), transparent 28%),
+    var(--ink);
+  color:white;
+}
+.booking-grid{
+  display:grid;grid-template-columns:.8fr 1.2fr;
+  gap:42px;align-items:start;
+}
+.booking-info h2{
+  font-size:clamp(30px,4vw,45px);
+  line-height:1.12;letter-spacing:-1.4px;margin-bottom:15px;
+}
+.booking-info p{color:#bcd6d0;font-size:14px;margin-bottom:26px;max-width:390px}
+.contact-mini{display:grid;gap:11px}
+.contact-mini a{
+  display:flex;align-items:center;gap:13px;
+  padding:13px 15px;border-radius:15px;
+  background:rgba(255,255,255,.07);
+  border:1px solid rgba(255,255,255,.12);
+  transition:.2s;
+}
+.contact-mini a:hover{background:rgba(255,255,255,.12);transform:translateX(3px)}
+.contact-mini .icon{
+  width:38px;height:38px;border-radius:11px;
+  background:rgba(189,238,224,.15);
+  display:grid;place-items:center;font-size:17px;flex-shrink:0;
+}
+.contact-mini small{
+  display:block;font-size:9px;color:#9cc5bb;
+  text-transform:uppercase;letter-spacing:1px;font-weight:800;
+}
+.contact-mini strong{font-size:12px;font-weight:700}
+
+.booking-card{
+  background:white;color:var(--ink);
+  border-radius:26px;padding:30px;
+  box-shadow:0 30px 80px rgba(0,0,0,.22);
+}
+.booking-card h3{font-size:20px;letter-spacing:-.4px;margin-bottom:4px}
+.booking-card .sub{font-size:12px;color:var(--muted);margin-bottom:22px}
+
+/* STEPPER */
+.stepper{
+  display:flex;align-items:center;gap:8px;margin-bottom:24px;
+}
+.step-item{
+  display:flex;align-items:center;gap:7px;
+  font-size:10px;font-weight:800;color:#9aaba6;
+  white-space:nowrap;transition:.2s;
+}
+.step-item .dot{
+  width:25px;height:25px;border-radius:50%;
+  display:grid;place-items:center;
+  background:#edf3f1;color:#7e918c;
+  font-size:10px;font-weight:800;
+}
+.step-item.active{color:var(--teal-dark)}
+.step-item.active .dot{background:var(--teal);color:white}
+.step-line{
+  height:2px;background:#e8f0ee;border-radius:2px;
+  flex:1;position:relative;overflow:hidden;
+}
+.step-line i{
+  display:block;height:100%;width:0%;
+  background:var(--teal);transition:.35s;
+}
+
+/* FORM */
+.form-step{display:none}
+.form-step.active{display:block;animation:fadeUp .3s ease both}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(8px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.form-label{
+  display:block;font-size:11px;font-weight:800;
+  color:var(--ink-soft);margin-bottom:8px;
+}
+.service-list{display:grid;gap:9px;max-height:315px;overflow-y:auto;padding-right:3px}
+.service-option{
+  display:flex;align-items:center;gap:12px;
+  padding:12px 13px;border-radius:13px;
+  border:1px solid var(--line);cursor:pointer;
+  transition:.2s;position:relative;
+}
+.service-option:hover{border-color:var(--mint);background:#fbfffd}
+.service-option input{position:absolute;opacity:0;pointer-events:none}
+.service-option .opt-icon{
+  width:36px;height:36px;border-radius:10px;
+  display:grid;place-items:center;
+  background:var(--teal-light);font-size:16px;flex-shrink:0;
+}
+.service-option strong{display:block;font-size:11px;line-height:1.35}
+.service-option small{display:block;font-size:9px;color:var(--muted);margin-top:1px}
+.radio-dot{
+  width:17px;height:17px;border-radius:50%;
+  border:2px solid #c7d8d3;margin-left:auto;flex-shrink:0;
+  position:relative;
+}
+.service-option:has(input:checked){
+  border-color:var(--teal);background:#f4fdf9;
+  box-shadow:0 0 0 3px rgba(14,124,107,.06);
+}
+.service-option:has(input:checked) .radio-dot{border-color:var(--teal)}
+.service-option:has(input:checked) .radio-dot:after{
+  content:"";position:absolute;inset:3px;border-radius:50%;background:var(--teal);
+}
+
+.field{margin-bottom:15px}
+.field input,.field select,.field textarea{
+  width:100%;border:1px solid var(--line);
+  background:#fbfdfc;border-radius:12px;
+  padding:12px 14px;font-size:12px;color:var(--ink);
+  outline:none;transition:.2s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  border-color:var(--teal);background:white;
+  box-shadow:0 0 0 4px rgba(14,124,107,.07);
+}
+.field textarea{resize:vertical;min-height:82px}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+
+.visit-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.visit-option{
+  border:1px solid var(--line);border-radius:13px;
+  padding:13px;cursor:pointer;transition:.2s;position:relative;
+}
+.visit-option input{position:absolute;opacity:0}
+.visit-option strong{display:block;font-size:11px}
+.visit-option small{display:block;font-size:9px;color:var(--muted);margin-top:2px}
+.visit-option:has(input:checked){
+  border-color:var(--teal);background:#f4fdf9;
+  box-shadow:0 0 0 3px rgba(14,124,107,.06);
+}
+.time-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-top:7px}
+.time-chip{position:relative;cursor:pointer}
+.time-chip input{position:absolute;opacity:0}
+.time-chip span{
+  display:block;text-align:center;
+  padding:9px 5px;border:1px solid var(--line);
+  border-radius:9px;font-size:10px;font-weight:700;
+  color:var(--ink-soft);transition:.2s;
+}
+.time-chip:has(input:checked) span{
+  background:var(--teal);color:white;border-color:var(--teal);
+}
+.consent{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:10px;color:var(--muted);line-height:1.55;
+  margin:5px 0 3px;
+}
+.consent input{margin-top:2px;accent-color:var(--teal)}
+.form-nav{display:flex;gap:9px;margin-top:20px}
+.form-nav button{flex:1;border:none;border-radius:12px;padding:13px;font-size:12px;font-weight:800}
+.btn-back{background:#edf3f1;color:var(--ink-soft)}
+.btn-next{background:var(--teal);color:white}
+.btn-next:hover{background:var(--teal-dark)}
+.btn-submit{background:var(--gold);color:#2d220b}
+.btn-submit:hover{filter:brightness(1.04)}
+.form-alert{
+  display:none;background:#fff2f2;color:var(--danger);
+  border:1px solid #f4cccc;border-radius:10px;
+  padding:9px 12px;font-size:10px;font-weight:700;margin-bottom:12px;
+}
+.form-alert.show{display:block}
+.hidden{display:none!important}
+
+/* ADMIN */
+.admin-section{display:none;background:#f3f8f5;border-top:1px solid var(--line)}
+.admin-section.open{display:block}
+.admin-head{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:16px;flex-wrap:wrap;margin-bottom:22px;
+}
+.admin-head h2{font-size:28px;letter-spacing:-.8px}
+.admin-warning{
+  background:#fff8e6;border:1px solid #f0dcae;color:#72551a;
+  font-size:10px;padding:10px 13px;border-radius:10px;margin-bottom:18px;
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:18px}
+.stat{
+  background:white;border:1px solid var(--line);
+  border-radius:16px;padding:18px;
+}
+.stat small{display:block;font-size:9px;color:var(--muted);font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.stat strong{display:block;font-size:25px;letter-spacing:-1px;margin-top:3px}
+.stat:nth-child(1) strong{color:var(--ink)}
+.stat:nth-child(2) strong{color:var(--gold)}
+.stat:nth-child(3) strong{color:#2476b2}
+.stat:nth-child(4) strong{color:var(--teal)}
+.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.admin-tools input{
+  flex:1;min-width:180px;border:1px solid var(--line);
+  border-radius:10px;padding:10px 12px;font-size:11px;outline:none;
+}
+.admin-tools button{
+  border:1px solid var(--line);background:white;
+  padding:10px 14px;border-radius:10px;font-size:10px;font-weight:800;
+}
+.table-wrap{background:white;border:1px solid var(--line);border-radius:16px;overflow:auto}
+table{width:100%;border-collapse:collapse;min-width:850px}
+thead{background:#f7fbf9}
+th{
+  text-align:left;padding:12px 14px;font-size:9px;
+  text-transform:uppercase;letter-spacing:.9px;color:var(--muted);
+  border-bottom:1px solid var(--line);white-space:nowrap;
+}
+td{padding:13px 14px;border-bottom:1px solid #edf5f2;font-size:11px;vertical-align:top}
+tr:last-child td{border-bottom:none}
+.badge{
+  display:inline-flex;padding:4px 8px;border-radius:999px;
+  font-size:8px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+}
+.badge.wait{background:#fff6db;color:#876614}
+.badge.confirm{background:#e5f0fb;color:#216aa0}
+.badge.done{background:#e2f8ef;color:#0a715d}
+.badge.cancel{background:#fdeaea;color:#a43535}
+.status-select{
+  border:1px solid var(--line);border-radius:8px;
+  padding:7px 8px;font-size:9px;background:white;outline:none;
+}
+.empty-row{text-align:center;color:var(--muted);padding:35px!important}
+.admin-link{
+  font-size:10px;color:#99aaa5;font-weight:700;
+  border-bottom:1px dotted #b8c8c3;
+}
+
+/* FOOTER */
+footer{background:white;border-top:1px solid var(--line);padding:33px 0}
+.footer-grid{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.footer-left strong{display:block;font-size:13px}
+.footer-left span{font-size:10px;color:var(--muted)}
+.footer-right{font-size:10px;color:var(--muted);display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+
+/* MODAL */
+.modal{
+  position:fixed;inset:0;z-index:2000;
+  background:rgba(7,35,30,.62);
+  backdrop-filter:blur(7px);
+  display:none;place-items:center;padding:18px;
+}
+.modal.open{display:grid}
+.modal-card{
+  width:min(470px,100%);background:white;
+  border-radius:26px;padding:32px;
+  text-align:center;box-shadow:0 35px 100px rgba(0,0,0,.3);
+  animation:pop .3s ease both;
+}
+@keyframes pop{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
+.success-icon{
+  width:64px;height:64px;border-radius:50%;
+  display:grid;place-items:center;margin:0 auto 16px;
+  background:var(--teal-light);color:var(--teal);
+  font-size:27px;font-weight:900;
+}
+.modal-card h3{font-size:22px;letter-spacing:-.6px;margin-bottom:5px}
+.modal-card p{font-size:12px;color:var(--muted);margin-bottom:19px}
+.ticket{
+  background:#f8fcfa;border:1px dashed #cfe5de;
+  border-radius:15px;padding:17px;text-align:left;margin-bottom:18px;
+}
+.ticket-row{
+  display:flex;justify-content:space-between;gap:15px;
+  font-size:11px;padding:6px 0;
+}
+.ticket-row span{color:var(--muted)}
+.ticket-row strong{text-align:right}
+.queue-number{
+  font-size:29px;letter-spacing:-1px;color:var(--teal);
+  text-align:center;margin-bottom:5px;
+}
+.queue-label{
+  text-align:center;font-size:9px;text-transform:uppercase;
+  letter-spacing:1.6px;color:var(--muted);font-weight:800;margin-bottom:13px;
+}
+.modal-actions{display:grid;gap:8px}
+.modal-actions .btn{width:100%}
+.modal-close{
+  border:none;background:transparent;color:var(--muted);
+  font-size:10px;font-weight:700;margin-top:12px;
+}
+
+/* MOBILE STICKY */
+.mobile-cta{
+  display:none;position:fixed;left:12px;right:12px;bottom:12px;
+  z-index:900;background:var(--teal);color:white;
+  text-align:center;padding:13px;border-radius:15px;
+  font-size:12px;font-weight:800;
+  box-shadow:0 16px 35px rgba(7,94,82,.3);
+}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(22px);transition:.7s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+
+/* RESPONSIVE */
+@media(max-width:940px){
+  .hero-grid,.booking-grid{grid-template-columns:1fr}
+  .hero-card-wrap{max-width:520px}
+  .service-grid{grid-template-columns:repeat(2,1fr)}
+  .nav-links a:not(.nav-btn){display:none}
+  .stats{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:640px){
+  .hero{padding:52px 0 48px}
+  .hero h1{letter-spacing:-1.7px}
+  .hero-actions .btn{width:100%}
+  .service-grid,.steps-grid{grid-template-columns:1fr}
+  section{padding:58px 0}
+  .booking-card{padding:22px;border-radius:20px}
+  .field-row,.visit-options{grid-template-columns:1fr}
+  .time-grid{grid-template-columns:repeat(3,1fr)}
+  .step-item span{display:none}
+  .floating-chip{display:none}
+  .mobile-cta{display:block}
+  footer{padding-bottom:80px}
+  .admin-head h2{font-size:23px}
+  .stats{grid-template-columns:1fr 1fr}
+  .modal-card{padding:24px}
+}
+
+
+/* ==============================
+   ANIMASI MODERN — NURSAN CARE
+============================== */
+:root{
+  --motion-ease:cubic-bezier(.22,1,.36,1);
+}
+
+/* Progress bar saat halaman digulir */
+.scroll-progress{
+  position:fixed;top:0;left:0;width:100%;height:3px;
+  z-index:3000;pointer-events:none;
+  background:rgba(14,124,107,.10);
+}
+.scroll-progress span{
+  display:block;width:0;height:100%;
+  background:linear-gradient(90deg,#16a58d,#bdeee0);
+  box-shadow:0 0 12px rgba(22,165,141,.45);
+  transform-origin:left;
+}
+
+/* Hero tampil lebih hidup */
+.hero-copy .pill{animation:fadeSlideIn .8s var(--motion-ease) both}
+.hero-copy h1{animation:fadeSlideIn .9s .10s var(--motion-ease) both}
+.hero-copy > p{animation:fadeSlideIn .9s .20s var(--motion-ease) both}
+.hero-actions{animation:fadeSlideIn .9s .30s var(--motion-ease) both}
+.hero-points{animation:fadeSlideIn .9s .40s var(--motion-ease) both}
+.hero-card-wrap{animation:heroCardIn 1.1s .18s var(--motion-ease) both}
+
+@keyframes fadeSlideIn{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+@keyframes heroCardIn{
+  from{opacity:0;transform:translate(24px,22px) scale(.96)}
+  to{opacity:1;transform:translate(0,0) scale(1)}
+}
+
+/* Kartu profil dan chip bergerak perlahan */
+.hero-card{
+  animation:cardFloat 6s ease-in-out infinite;
+  transform-origin:center;
+}
+@keyframes cardFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-8px)}
+}
+.chip-one{animation:chipFloat 4.5s ease-in-out infinite}
+.chip-two{animation:chipFloat 5.2s 0.4s ease-in-out infinite}
+@keyframes chipFloat{
+  0%,100%{transform:translateY(0) rotate(0)}
+  50%{transform:translateY(-9px) rotate(-1deg)}
+}
+.pill-dot,.chip-dot{
+  animation:softPulse 2s ease-in-out infinite;
+}
+@keyframes softPulse{
+  0%,100%{box-shadow:0 0 0 4px rgba(22,165,141,.10)}
+  50%{box-shadow:0 0 0 8px rgba(22,165,141,.02)}
+}
+
+/* Hover interaktif pada kartu */
+.service-card,.step-card,.booking-card,.stat{
+  transition:transform .35s var(--motion-ease),box-shadow .35s ease,border-color .35s ease;
+}
+.service-card:hover,.step-card:hover{
+  transform:translateY(-8px);
+}
+.service-icon{
+  transition:transform .45s var(--motion-ease),background .3s ease;
+}
+.service-card:hover .service-icon{
+  transform:translateY(-3px) rotate(-7deg) scale(1.08);
+  background:var(--teal-light);
+}
+.step-number{
+  transition:transform .35s var(--motion-ease);
+}
+.step-card:hover .step-number{transform:rotate(-8deg) scale(1.1)}
+
+/* Kilau lembut pada tombol */
+.btn,.nav-btn,.mobile-cta,.form-nav button{
+  position:relative;overflow:hidden;
+  transition:transform .28s var(--motion-ease),box-shadow .28s ease,background .28s ease;
+}
+.btn::after,.nav-btn::after{
+  content:"";position:absolute;top:-80%;left:-60%;
+  width:35%;height:260%;
+  background:rgba(255,255,255,.22);
+  transform:rotate(25deg) translateX(-220%);
+  transition:transform .7s ease;
+  pointer-events:none;
+}
+.btn:hover::after,.nav-btn:hover::after{
+  transform:rotate(25deg) translateX(650%);
+}
+.btn:active,.form-nav button:active{transform:scale(.97)}
+
+/* Reveal saat elemen masuk viewport */
+.reveal{
+  opacity:0;
+  transform:translateY(28px) scale(.985);
+  transition:opacity .8s var(--motion-ease),transform .8s var(--motion-ease);
+  will-change:opacity,transform;
+}
+.reveal.visible{
+  opacity:1;
+  transform:translateY(0) scale(1);
+}
+.service-card.reveal:nth-child(2),
+.step-card.reveal:nth-child(2){transition-delay:.10s}
+.service-card.reveal:nth-child(3),
+.step-card.reveal:nth-child(3){transition-delay:.18s}
+.service-card.reveal:nth-child(4){transition-delay:.08s}
+.service-card.reveal:nth-child(5){transition-delay:.16s}
+.service-card.reveal:nth-child(6){transition-delay:.24s}
+
+/* Pilihan layanan dan jadwal */
+.service-option,.visit-option,.time-chip span{
+  transition:transform .25s var(--motion-ease),border-color .25s ease,
+             background .25s ease,box-shadow .25s ease;
+}
+.service-option:hover,.visit-option:hover{transform:translateX(3px)}
+.time-chip:hover span{transform:translateY(-2px);border-color:var(--teal)}
+
+/* Pergantian langkah form lebih lembut */
+.form-step.active{animation:stepEnter .42s var(--motion-ease) both}
+@keyframes stepEnter{
+  from{opacity:0;transform:translateX(16px)}
+  to{opacity:1;transform:translateX(0)}
+}
+.step-item .dot{transition:background .3s ease,transform .3s var(--motion-ease)}
+.step-item.active .dot{transform:scale(1.08)}
+.step-line i{transition:width .55s var(--motion-ease)}
+
+/* Modal sukses */
+.modal.open .modal-card{animation:modalEnter .45s var(--motion-ease) both}
+.success-icon{animation:successPop .55s .12s var(--motion-ease) both}
+@keyframes modalEnter{
+  from{opacity:0;transform:translateY(22px) scale(.94)}
+  to{opacity:1;transform:translateY(0) scale(1)}
+}
+@keyframes successPop{
+  0%{opacity:0;transform:scale(.35) rotate(-25deg)}
+  70%{opacity:1;transform:scale(1.12) rotate(5deg)}
+  100%{transform:scale(1) rotate(0)}
+}
+
+/* Data dashboard muncul halus */
+.admin-section.open{animation:fadeSlideIn .45s var(--motion-ease) both}
+.stat:hover{transform:translateY(-4px);box-shadow:var(--shadow-sm)}
+
+/* Hormati pengaturan pengurangan animasi perangkat */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation-duration:.01ms!important;
+    animation-iteration-count:1!important;
+    transition-duration:.01ms!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+
+
+.admin-login{max-width:520px;margin:24px auto}
+.hidden{display:none!important}
+#adminLoginForm .btn-submit{width:100%;margin-top:8px}
+#adminLoginAlert.show{display:block}
+
+</style>
+
+<style>
+.admin-head-actions .btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none}
+#cpptPanel textarea{min-height:78px;width:100%;box-sizing:border-box}
+#cpptPanel select{width:100%;min-height:44px}
+#cpptPanel table{min-width:900px}
+#cpptPanel td{vertical-align:top;max-width:260px;white-space:pre-wrap}
+.status-select{max-width:145px;padding:7px;border-radius:8px}
+</style>
+
+</head>
+
+<body>
+<div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+<div class="topbar">
+  <strong>Pendaftaran online dibuka</strong> — konfirmasi jadwal melalui WhatsApp
+</div>
+
+<!-- NAVBAR -->
+<header>
+  <div class="container nav">
+    <a href="#beranda" class="brand" aria-label="Nursan Care">
+      <div class="brand-mark">N</div>
+      <div>
+        <div class="brand-name">Nursan Care</div>
+        <div class="brand-sub">Praktik Mandiri • Home Care</div>
+      </div>
+    </a>
+
+    <nav class="nav-links" aria-label="Navigasi utama">
+      <a href="#layanan">Layanan</a>
+      <a href="#alur">Cara Daftar</a>
+      <a href="#daftar">Pendaftaran</a>
+      <a class="nav-btn" href="#daftar">Daftar Sekarang</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<!-- HERO -->
+<section class="hero" id="beranda">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <div class="pill"><span class="pill-dot"></span> Praktik Mandiri • Bekasi</div>
+
+      <h1>Daftar layanan kesehatan <em>tanpa antre.</em></h1>
+
+      <p>
+        Pendaftaran pasien online untuk layanan keperawatan di rumah dan praktik mandiri
+        <strong>Nursan, A.Md.Kep., S.Kep., Ns.</strong>
+        Pilih layanan, tentukan jadwal, lalu konfirmasi melalui WhatsApp.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#daftar" class="btn btn-primary">Mulai Pendaftaran →</a>
+        <a href="https://wa.me/6289518375141?text=Halo%20Nursan%2C%20saya%20ingin%20bertanya%20mengenai%20layanan."
+           target="_blank" rel="noopener" class="btn btn-secondary">Tanya via WhatsApp</a>
+      </div>
+
+      <div class="hero-points">
+        <span><b>✓</b> 3 langkah mudah</span>
+        <span><b>✓</b> Nomor antrean otomatis</span>
+        <span><b>✓</b> Konfirmasi cepat</span>
+      </div>
+    </div>
+
+    <div class="hero-card-wrap reveal">
+      <div class="hero-card">
+        <div class="profile">
+          <div class="avatar">N</div>
+          <div>
+            <h3>Nursan, A.Md.Kep., S.Kep., Ns.</h3>
+            <p>Perawat • Praktik Mandiri</p>
+          </div>
+          <div class="open-badge">Online</div>
+        </div>
+
+        <div class="mini-schedule">
+          <div class="schedule-row">
+            <div class="icon">📅</div>
+            <div>Jadwal fleksibel<small>Pilih tanggal dan jam kunjungan</small></div>
+          </div>
+          <div class="schedule-row">
+            <div class="icon">🏠</div>
+            <div>Home visit<small>Layanan datang ke rumah pasien</small></div>
+          </div>
+          <div class="schedule-row">
+            <div class="icon">🩺</div>
+            <div>Praktik mandiri<small>Datang sesuai jadwal yang dipilih</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="floating-chip chip-one"><span class="chip-dot"></span> Pendaftaran cepat</div>
+      <div class="floating-chip chip-two">🔒 Data pendaftaran terjaga</div>
+    </div>
+  </div>
+</section>
+
+<!-- LAYANAN -->
+<section class="services" id="layanan">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Layanan Tersedia</div>
+      <h2>Pilih layanan yang Anda butuhkan</h2>
+      <p>Layanan diberikan sesuai kondisi pasien dan hasil konsultasi awal.</p>
+    </div>
+
+    <div class="service-grid">
+      <article class="service-card reveal">
+        <div class="service-icon">💉</div>
+        <h3>Suntik Neuro Booster Imun</h3>
+        <p>Membantu menjaga imunitas, memulihkan energi, dan mendukung pemulihan tubuh.</p>
+        <span class="service-tag">Home Visit</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🩺</div>
+        <h3>Pemeriksaan Keluhan Umum</h3>
+        <p>Demam, batuk, pilek, tenggorokan serak, kembung, nyeri ulu hati, dan keluhan ringan lainnya.</p>
+        <span class="service-tag">Konsultasi</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🩹</div>
+        <h3>Perawatan Luka</h3>
+        <p>Perawatan luka terbuka dan luka diabetes dengan teknik yang higienis.</p>
+        <span class="service-tag">Tindakan</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">💧</div>
+        <h3>Kateter Urine</h3>
+        <p>Pemasangan dan pelepasan kateter urine sesuai prosedur keperawatan.</p>
+        <span class="service-tag">Tindakan</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🫁</div>
+        <h3>Selang NGT / Tube</h3>
+        <p>Pemasangan dan pelepasan selang NGT dengan pemantauan kondisi pasien.</p>
+        <span class="service-tag">Tindakan</span>
+      </article>
+
+      <article class="service-card reveal">
+        <div class="service-icon">🧪</div>
+        <h3>Cek Tanda Vital & Lab</h3>
+        <p>Tensi, nadi, pernapasan, suhu, oksigen, asam urat, gula darah, dan kolesterol.</p>
+        <span class="service-tag">Pemeriksaan</span>
+      </article>
+
+      <article class="service-card reveal emergency-service">
+        <div class="service-icon">🚑</div>
+        <h3>Layanan Gawat Darurat — Home Visit On Call</h3>
+        <p>Permintaan kunjungan perawat untuk kondisi mendesak, berdasarkan konfirmasi ketersediaan tenaga, jarak, dan jenis kebutuhan pasien.</p>
+        <a class="service-tag emergency-link" href="https://wa.me/6289518375141?text=Halo%20Nursan%20Care%2C%20saya%20membutuhkan%20layanan%20Home%20Visit%20On%20Call.%20Mohon%20informasi%20ketersediaan%20dan%20arahan%20selanjutnya." target="_blank" rel="noopener">Hubungi On Call via WhatsApp →</a>
+      </article>
+    </div>
+
+    <div class="emergency-notice reveal" role="note">
+      <strong>⚠️ Perhatian untuk kondisi yang mengancam nyawa</strong>
+      <p>Layanan Home Visit On Call bukan pengganti ambulans atau Instalasi Gawat Darurat (IGD). Jika pasien mengalami sesak napas berat, nyeri dada hebat, penurunan kesadaran, perdarahan banyak, kejang berkepanjangan, atau kondisi yang mengancam nyawa, segera menuju IGD atau hubungi layanan darurat medis 119. Jangan menunggu konfirmasi home visit.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ALUR -->
+<section id="alur">
+  <div class="container">
+    <div class="section-head reveal">
+      <div class="eyebrow">Alur Pendaftaran</div>
+      <h2>Tiga langkah, langsung terhubung</h2>
+      <p>Tanpa perlu membuat akun. Isi data, dapatkan nomor antrean, lalu konfirmasi.</p>
+    </div>
+
+    <div class="steps-grid">
+      <article class="step-card reveal">
+        <div class="step-number">01</div>
+        <h3>Pilih layanan</h3>
+        <p>Tentukan jenis layanan yang sesuai dengan kebutuhan pasien.</p>
+      </article>
+      <article class="step-card reveal">
+        <div class="step-number">02</div>
+        <h3>Atur jadwal</h3>
+        <p>Pilih tanggal, jam, dan jenis kunjungan yang diinginkan.</p>
+      </article>
+      <article class="step-card reveal">
+        <div class="step-number">03</div>
+        <h3>Konfirmasi</h3>
+        <p>Dapatkan kode pendaftaran dan konfirmasi melalui WhatsApp.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- PENDAFTARAN -->
+<section class="booking-section" id="daftar">
+  <div class="container booking-grid">
+    <div class="booking-info reveal">
+      <div class="eyebrow" style="color:#8edac9">Pendaftaran Online</div>
+      <h2>Mulai jadwalkan kunjungan Anda.</h2>
+      <p>
+        Isi formulir singkat di samping. Nomor antrean dan kode pendaftaran
+        akan dibuat otomatis setelah data dikirim.
+      </p>
+
+      <div class="contact-mini">
+        <a href="https://wa.me/6289518375141" target="_blank" rel="noopener">
+          <div class="icon">💬</div>
+          <div><small>WhatsApp</small><strong>0895-1837-5141</strong></div>
+        </a>
+        <a href="tel:+6289518375141">
+          <div class="icon">📞</div>
+          <div><small>Telepon</small><strong>0895-1837-5141</strong></div>
+        </a>
+        <a href="mailto:nursangunawan305@gmail.com">
+          <div class="icon">✉️</div>
+          <div><small>Email</small><strong>nursangunawan305@gmail.com</strong></div>
+        </a>
+        <a href="https://www.google.com/maps/search/?api=1&query=Jln.%20Sukalaksana%2C%20Sukakarya%2C%20Bekasi"
+           target="_blank" rel="noopener">
+          <div class="icon">📍</div>
+          <div><small>Alamat</small><strong>Jln. Sukalaksana, Sukakarya, Bekasi</strong></div>
+        </a>
+      </div>
+    </div>
+
+    <div class="booking-card reveal">
+      <h3>Formulir Pendaftaran</h3>
+      <p class="sub">Data digunakan untuk keperluan pendaftaran dan koordinasi layanan.</p>
+
+      <div class="stepper" aria-label="Langkah pendaftaran">
+        <div class="step-item active" data-step-indicator="1"><span class="dot">1</span><span>Layanan</span></div>
+        <div class="step-line"><i id="stepProgress"></i></div>
+        <div class="step-item" data-step-indicator="2"><span class="dot">2</span><span>Jadwal</span></div>
+        <div class="step-line"><i></i></div>
+        <div class="step-item" data-step-indicator="3"><span class="dot">3</span><span>Data</span></div>
+      </div>
+
+      <form id="bookingForm" novalidate>
+        <div class="form-alert" id="formAlert" role="alert"></div>
+
+        <!-- STEP 1 -->
+        <div class="form-step active" data-step="1">
+          <label class="form-label">Pilih layanan</label>
+          <div class="service-list" id="serviceList"></div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="form-step" data-step="2">
+          <div class="field">
+            <label class="form-label" for="visitDate">Tanggal kunjungan</label>
+            <input type="date" id="visitDate" required>
+          </div>
+
+          <div class="field">
+            <label class="form-label">Jenis kunjungan</label>
+            <div class="visit-options">
+              <label class="visit-option">
+                <input type="radio" name="visitType" value="Home Visit" checked>
+                <strong>Home Visit</strong>
+                <small>Perawat datang ke rumah</small>
+              </label>
+              <label class="visit-option">
+                <input type="radio" name="visitType" value="Praktik Mandiri">
+                <strong>Praktik Mandiri</strong>
+                <small>Datang ke lokasi praktik</small>
+              </label>
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="form-label">Pilih jam</label>
+            <div class="time-grid" id="timeGrid"></div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="form-step" data-step="3">
+          <div class="field-row">
+            <div class="field">
+              <label class="form-label" for="patientName">Nama pasien</label>
+              <input type="text" id="patientName" placeholder="Nama lengkap" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label class="form-label" for="patientAge">Usia</label>
+              <input type="number" id="patientAge" placeholder="Contoh: 35" min="1" max="120">
+            </div>
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="patientPhone">Nomor WhatsApp</label>
+            <input type="tel" id="patientPhone" placeholder="08xxxxxxxxxx" autocomplete="tel" required>
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="patientAddress">Alamat kunjungan</label>
+            <input type="text" id="patientAddress" placeholder="Alamat lengkap" autocomplete="street-address" required>
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="complaint">Keluhan atau catatan</label>
+            <textarea id="complaint" placeholder="Tuliskan keluhan utama atau kebutuhan layanan" required></textarea>
+          </div>
+
+          <div class="field">
+            <label class="form-label" for="paymentMethod">Metode pembayaran</label>
+            <select id="paymentMethod">
+              <option value="Bayar di Tempat">Bayar di Tempat</option>
+              <option value="Transfer Bank">Transfer Bank</option>
+              <option value="QRIS">QRIS</option>
+            </select>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" id="consent" required>
+            <span>Saya menyetujui data ini digunakan untuk pendaftaran, konfirmasi jadwal, dan koordinasi layanan kesehatan.</span>
+          </label>
+        </div>
+
+        <div class="form-nav">
+          <button type="button" class="btn-back hidden" id="prevBtn">Kembali</button>
+          <button type="button" class="btn-next" id="nextBtn">Lanjut</button>
+          <button type="submit" class="btn-submit hidden" id="submitBtn">Konfirmasi Pendaftaran</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ADMIN -->
+<section class="admin-section" id="admin">
+  <div class="container">
+    <div class="admin-head">
+      <div>
+        <div class="eyebrow">Area Terbatas</div>
+        <h2>Dashboard Nursan Care</h2>
+      </div>
+      <div class="admin-head-actions" style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+        <a class="btn btn-secondary" href="#beranda" id="backHomeFromAdmin">← Kembali ke Beranda</a>
+        <button type="button" id="adminLogout" class="btn btn-secondary">Keluar</button>
+      </div>
+    </div>
+
+    <div class="admin-warning" id="adminConfigNotice">
+      Hubungkan proyek Supabase dan jalankan SQL keamanan sebelum website digunakan.
+      Jangan masukkan service-role key ke file ini.
+    </div>
+
+    <div class="booking-card admin-login" id="adminLoginPanel">
+      <h3>Login Admin</h3>
+      <p class="sub">Masuk menggunakan akun admin yang telah dibuat oleh pengelola.</p>
+      <form id="adminLoginForm">
+        <div class="field">
+          <label class="form-label" for="adminEmail">Email admin</label>
+          <input type="email" id="adminEmail" autocomplete="username" required placeholder="admin@domain.com">
+        </div>
+        <div class="field">
+          <label class="form-label" for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" autocomplete="current-password" required placeholder="Password admin">
+        </div>
+        <div class="form-alert" id="adminLoginAlert" role="alert"></div>
+        <button class="btn-submit" type="submit" id="adminLoginButton">Masuk ke Dashboard</button>
+      </form>
+    </div>
+
+    <div id="adminDashboard" class="hidden">
+      <div class="admin-tools">
+        <button type="button" onclick="downloadCSV()">Unduh CSV</button>
+        <button type="button" id="refreshAdmin">Muat ulang data</button>
+        <a class="btn btn-secondary" href="#beranda">Kembali ke Halaman Depan</a>
+      </div>
+      <div class="stats">
+        <div class="stat"><small>Total Pendaftaran</small><strong id="statTotal">0</strong></div>
+        <div class="stat"><small>Menunggu</small><strong id="statWait">0</strong></div>
+        <div class="stat"><small>Dikonfirmasi</small><strong id="statConfirm">0</strong></div>
+        <div class="stat"><small>Selesai</small><strong id="statDone">0</strong></div>
+      </div>
+      <div class="admin-tools">
+        <input type="search" id="adminSearch" placeholder="Cari nama, kode, atau layanan...">
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr>
+            <th>Kode</th><th>Pasien</th><th>Layanan</th><th>Jadwal</th><th>Kontak</th><th>Keluhan Pasien</th><th>Status</th>
+          </tr></thead>
+          <tbody id="adminTable"></tbody>
+        </table>
+      </div>
+      <section class="booking-card" id="cpptPanel" style="margin-top:24px">
+        
+    <section id="rencana">
+      <h2>Perencanaan Keperawatan - SDKI / SLKI / SIKI</h2>
+      <p>Cari diagnosa, Tujuan & Intervensi terisi otomatis dari referensi SDKI.</p>
+      <label>Nama Pasien</label>
+      <input id="rk-nama" placeholder="Nama pasien">
+      <label style="display:block;margin-top:12px">Cari Diagnosa Keperawatan (SDKI)</label>
+      <input id="rk-cari" placeholder="Ketik: nyeri, hipertermia, infeksi, konstipasi..." autocomplete="off">
+      <div id="rk-saran"></div>
+      <label style="display:block;margin-top:12px">Diagnosa Keperawatan Terpilih</label>
+      <textarea id="rk-diagnosa" rows="2"></textarea>
+      <label>Tujuan (SLKI) - Otomatis 3x24 jam</label>
+      <textarea id="rk-tujuan" rows="5"></textarea>
+      <label>Intervensi Utama (SIKI)</label>
+      <input id="rk-intervensi" placeholder="Misal: Manajemen Nyeri (I.08238)">
+      <div style="display:grid;grid-template-columns:1fr;gap:12px;margin-top:12px">
+        <div><label>Observasi :</label><div id="rk-observasi"></div></div>
+        <div><label>Terapeutik :</label><div id="rk-terapeutik"></div></div>
+        <div><label>Edukasi :</label><div id="rk-edukasi"></div></div>
+        <div><label>Kolaborasi :</label><div id="rk-kolaborasi"></div></div>
+      </div>
+      <button id="rk-tambah" style="margin-top:14px;background:#0e7c6b;color:#fff">+ Tambah ke Tabel</button>
+      <button id="rk-simpan" style="margin-top:14px;background:#0b2b26;color:#fff">Simpan ke Supabase + Spreadsheet</button>
+      <p id="rk-pesan"></p>
+      <div style="overflow:auto;margin-top:16px">
+        <table>
+          <thead><tr><th>No</th><th>Diagnosa Keperawatan</th><th>Tujuan</th><th>Intervensi</th><th>Aksi</th></tr></thead>
+          <tbody id="rk-tbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// === LOGIN ADMIN ===
+function loginAdmin(){
+  var p = document.getElementById('passAdmin').value;
+  if(p === 'Nursan12345'){
+    document.getElementById('loginBox').classList.add('hidden');
+    document.getElementById('adminDashboard').classList.remove('hidden');
+    document.getElementById('loginPesan').textContent = '';
+    window.scrollTo(0,0);
+  } else {
+    document.getElementById('loginPesan').textContent = 'Password salah';
+  }
+}
+function logoutAdmin(){
+  document.getElementById('adminDashboard').classList.add('hidden');
+  document.getElementById('loginBox').classList.remove('hidden');
+}
+document.getElementById('btnAdmin').addEventListener('click', function(){
+  document.getElementById('loginBox').scrollIntoView({behavior:'smooth'});
+});
+function downloadCSV(){ alert('Fungsi Unduh CSV - hubungkan lagi ke data lamamu'); }
+
+// === DATABASE SEDERHANA - TAMBAH DIAGNOSA LAIN DI SINI ===
+const DB_3S = [
+  {kode:"D.0077", nama:"Nyeri Akut b.d agen pencedera fisiologis / fisik", slki:"Tingkat Nyeri (L.08066) - Ekspektasi: Menurun", kriteria:["Keluhan nyeri menurun","Meringis menurun","Sikap protektif menurun","Gelisah menurun","Kesulitan tidur menurun","Frekuensi nadi membaik"], intervensi:"Manajemen Nyeri (I.08238)", observasi:["Identifikasi lokasi, karakteristik, durasi, frekuensi, kualitas, intensitas nyeri (PQRST)","Identifikasi skala nyeri","Identifikasi respons nyeri non verbal","Identifikasi faktor yang memperberat dan memperingan nyeri","Monitor efek samping penggunaan analgetik"], terapeutik:["Berikan teknik non farmakologi untuk mengurangi nyeri (mis. relaksasi, distraksi, kompres hangat/dingin)","Kontrol lingkungan yang memperberat nyeri","Fasilitasi istirahat tidur"], edukasi:["Jelaskan penyebab, periode, dan pemicu nyeri","Jelaskan strategi meredakan nyeri","Anjurkan memonitor nyeri secara mandiri","Anjurkan menggunakan analgesik secara tepat"], kolaborasi:["Kolaborasi pemberian analgesik, jika perlu","Kolaborasi pemberian terapi komplementer, jika perlu"]},
+  {kode:"D.0130", nama:"Hipertermia b.d proses penyakit (infeksi)", slki:"Termoregulasi (L.14134) - Ekspektasi: Membaik", kriteria:["Suhu tubuh membaik (36,5-37,5°C)","Suhu kulit membaik","Menggigil menurun","Kulit merah menurun","Takikardi menurun"], intervensi:"Manajemen Hipertermia (I.15506)", observasi:["Identifikasi penyebab hipertermia","Monitor suhu tubuh","Monitor tanda vital"], terapeutik:["Berikan kompres hangat","Berikan cairan cukup","Atur suhu ruangan"], edukasi:["Jelaskan penyebab demam","Anjurkan istirahat cukup","Anjurkan minum cukup"], kolaborasi:["Kolaborasi pemberian antipiretik, jika perlu"]}
+];
+
+let selected = null;
+const cariEl = document.getElementById("rk-cari");
+const saranEl = document.getElementById("rk-saran");
+function buatCentang(id, items){ document.getElementById(id).innerHTML = items.map(x => `<label style="display:block;margin:6px 0;font-weight:400"><input type="checkbox" checked> ${x}</label>`).join(""); }
+function ambilCentang(id){ return [...document.querySelectorAll("#"+id+" input:checked")].map((c,i)=>(i+1)+". "+c.parentElement.textContent.trim()).join("\n"); }
+function isiForm(d){
+  selected = d;
+  document.getElementById("rk-diagnosa").value = d.kode + " - " + d.nama;
+  document.getElementById("rk-intervensi").value = d.intervensi;
+  document.getElementById("rk-tujuan").value = "Setelah dilakukan tindakan keperawatan 3x24 jam diharapkan membaik dengan kriteria hasil:\n" + "SLKI: " + d.slki + "\n- " + d.kriteria.join("\n- ");
+  buatCentang("rk-observasi", d.observasi);
+  buatCentang("rk-terapeutik", d.terapeutik);
+  buatCentang("rk-edukasi", d.edukasi);
+  buatCentang("rk-kolaborasi", d.kolaborasi);
+  saranEl.style.display = "none";
+}
+cariEl.addEventListener("input", function(){
+  const q = this.value.toLowerCase().trim();
+  if(q.length < 2){ saranEl.style.display="none"; return; }
+  const hasil = DB_3S.filter(d => (d.nama+" "+d.kode+" "+d.intervensi).toLowerCase().includes(q));
+  if(!hasil.length){ saranEl.innerHTML="<div style='padding:10px'>Tidak ditemukan.</div>"; saranEl.style.display="block"; return; }
+  saranEl.innerHTML = hasil.map((d,i)=>`<div onclick="pilih3S(${DB_3S.indexOf(d)})" style="padding:10px;cursor:pointer;border-bottom:1px solid #eee"><b>${d.kode}</b> - ${d.nama}<br><small>${d.intervensi}</small></div>`).join("");
+  saranEl.style.display="block";
+});
+function pilih3S(idx){ isiForm(DB_3S[idx]); cariEl.value = DB_3S[idx].nama; }
+
+let rows = [];
+function renderTabel(){
+  document.getElementById("rk-tbody").innerHTML = rows.map((r,i)=>`<tr><td>${i+1}</td><td>${r.diagnosa}</td><td style="white-space:pre-line">${r.tujuan}</td><td style="white-space:pre-line"><b>${r.intervensi}</b><br><br><b>Observasi:</b><br>${r.observasi}<br><br><b>Terapeutik:</b><br>${r.terapeutik}<br><br><b>Edukasi:</b><br>${r.edukasi}<br><br><b>Kolaborasi:</b><br>${r.kolaborasi}</td><td><button onclick="hapusRow(${i})">Hapus</button></td></tr>`).join("");
+}
+function hapusRow(i){ rows.splice(i,1); renderTabel(); }
+document.getElementById("rk-tambah").addEventListener("click", function(){
+  const r = { diagnosa: document.getElementById("rk-diagnosa").value, tujuan: document.getElementById("rk-tujuan").value, intervensi: document.getElementById("rk-intervensi").value, observasi: ambilCentang("rk-observasi"), terapeutik: ambilCentang("rk-terapeutik"), edukasi: ambilCentang("rk-edukasi"), kolaborasi: ambilCentang("rk-kolaborasi") };
+  if(!r.diagnosa || !r.tujuan){ alert("Isi dulu Diagnosa dan Tujuan"); return; }
+  rows.push(r); renderTabel();
+  document.getElementById("rk-pesan").textContent = "Ditambahkan ke tabel. Tinggal klik Simpan.";
+});
+document.getElementById("rk-simpan").addEventListener("click", function(){
+  const nama = document.getElementById("rk-nama").value.trim();
+  if(!nama){ alert("Isi Nama Pasien dulu"); return; }
+  if(!rows.length){ alert("Klik + Tambah ke Tabel dulu"); return; }
+  document.getElementById("rk-pesan").textContent = "Tersimpan di tabel (hubungkan Supabase / Spreadsheet lamamu di sini).";
+});
+</script>
+  
+        <h3>Evaluasi Keperawatan(SOAP)</h3>
+        <p class="sub">Diisi oleh perawat yang sudah login. Waktu pencatatan dibuat otomatis oleh server.</p>
+        <form id="cpptForm">
+          <div class="field">
+            <label class="form-label" for="cpptPatient">Pilih pasien</label>
+            <select id="cpptPatient" required><option value="">Pilih pasien dari daftar pendaftaran</option></select>
+          </div>
+          <div class="field">
+            <label class="form-label" for="cpptSubjective">Subjektif (S)</label>
+            <textarea id="cpptSubjective" required placeholder="Keluhan atau pernyataan pasien/keluarga"></textarea>
+          </div>
+          <div class="field">
+            <label class="form-label" for="cpptObjective">Objektif (O)</label>
+            <textarea id="cpptObjective" required placeholder="Hasil observasi, pemeriksaan, dan tanda vital"></textarea>
+          </div>
+          <div class="field">
+            <label class="form-label" for="cpptAssessment">Asesmen (A)</label>
+            <textarea id="cpptAssessment" required placeholder="Analisis/masalah keperawatan berdasarkan data"></textarea>
+          </div>
+          <div class="field">
+            <label class="form-label" for="cpptPlanning">Planning (P)</label>
+            <textarea id="cpptPlanning" required placeholder="Rencana/intervensi dan tindak lanjut"></textarea>
+          </div>
+          <button class="btn-submit" id="saveCpptButton" type="submit">Simpan SOAP</button>
+          <p id="cpptMessage" class="sub" role="status" aria-live="polite"></p>
+        </form>
+        <div class="table-wrap" style="margin-top:18px">
+          <table>
+            <thead><tr><th>Tanggal & Jam</th><th>Pasien</th><th>Perawat</th><th>S</th><th>O</th><th>A</th><th>P</th></tr></thead>
+            <tbody id="cpptTable"><tr><td colspan="7" class="empty-row">Pilih pasien untuk melihat catatan CPPT.</td></tr></tbody>
+          </table>
+        </div>
+      </section>
+      <section class="booking-card" id="suratRawatInapPanel" style="margin-top:24px">
+        <h3>Surat Keterangan Rawat Inap</h3>
+        <p class="sub">Buat surat administratif berdasarkan data rawat inap yang telah diverifikasi. Isi dan periksa seluruh data sebelum mencetak.</p>
+        <form id="suratRawatInapForm">
+          <div class="field"><label class="form-label" for="sriPatient">Pilih pasien dari pendaftaran (opsional)</label><select id="sriPatient"><option value="">Pilih pasien atau isi manual</option></select></div>
+          <div class="field"><label class="form-label" for="sriName">Nama lengkap pasien</label><input id="sriName" required placeholder="Nama sesuai identitas"></div>
+          <div class="field"><label class="form-label" for="sriIdentity">NIK / nomor identitas</label><input id="sriIdentity" placeholder="Nomor identitas pasien"></div>
+          <div class="field"><label class="form-label" for="sriAddress">Alamat pasien</label><textarea id="sriAddress" rows="2" placeholder="Alamat pasien"></textarea></div>
+          <div class="field"><label class="form-label" for="sriAdmission">Tanggal masuk rawat inap</label><input type="date" id="sriAdmission" required></div>
+          <div class="field"><label class="form-label" for="sriDischarge">Tanggal keluar / selesai rawat inap</label><input type="date" id="sriDischarge"></div>
+          <div class="field"><label class="form-label" for="sriRoom">Ruang / unit perawatan</label><input id="sriRoom" placeholder="Contoh: Ruang Perawatan"></div>
+          <div class="field"><label class="form-label" for="sriPurpose">Keperluan surat</label><textarea id="sriPurpose" rows="2" placeholder="Contoh: administrasi pekerjaan / sekolah"></textarea></div>
+          <div class="field"><label class="form-label" for="sriSigner">Nama petugas yang membuat / memverifikasi</label><input id="sriSigner" required placeholder="Nama dan gelar petugas"></div>
+          <div class="field"><label class="form-label" for="sriVerifier">Dokter / penanggung jawab (bila diperlukan)</label><input id="sriVerifier" placeholder="Nama dokter / penanggung jawab"></div>
+          <div class="field"><label class="form-label" for="sriNotes">Catatan</label><textarea id="sriNotes" rows="2" placeholder="Catatan tambahan"></textarea></div>
+          <button class="btn-submit" type="submit" id="sriSave">Simpan Surat</button>
+          <button class="btn btn-secondary" type="button" id="sriPrint" disabled>Cetak / Print Surat</button>
+          <p id="sriMessage" class="sub" role="status" aria-live="polite"></p>
+        </form>
+      </section>
+      <p class="sub" style="margin-top:14px">Data pasien hanya dapat diakses oleh akun petugas yang berwenang.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div class="footer-left">
+      <strong>Nursan Care — Praktik Mandiri</strong>
+      <span>Nursan, A.Md.Kep., S.Kep., Ns. • Bekasi, Jawa Barat</span>
+    </div>
+    <div class="footer-right">
+      <span>© <span id="year"></span> Nursan Care</span>
+      <a class="admin-link" href="#admin">Area Admin</a>
+    </div>
+  </div>
+</footer>
+
+<a href="#daftar" class="mobile-cta">Daftar Online Sekarang →</a>
+
+<!-- MODAL SUKSES -->
+<div class="modal" id="successModal" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="successTitle">
+    <div class="success-icon">✓</div>
+    <h3 id="successTitle">Pendaftaran berhasil</h3>
+    <p>Simpan kode dan nomor antrean berikut.</p>
+
+    <div class="queue-number" id="successQueue">001</div>
+    <div class="queue-label">Nomor Antrean</div>
+
+    <div class="ticket">
+      <div class="ticket-row"><span>Kode pendaftaran</span><strong id="successCode">HC-000000-000</strong></div>
+      <div class="ticket-row"><span>Layanan</span><strong id="successService">-</strong></div>
+      <div class="ticket-row"><span>Jadwal</span><strong id="successSchedule">-</strong></div>
+      <div class="ticket-row"><span>Kunjungan</span><strong id="successVisit">-</strong></div>
+    </div>
+
+    <div class="modal-actions">
+      <a id="successWA" class="btn btn-primary" href="#" target="_blank" rel="noopener">Konfirmasi via WhatsApp</a>
+      <button type="button" class="btn btn-secondary" id="closeSuccess">Tutup</button>
+    </div>
+
+    <button type="button" class="modal-close" id="closeSuccessBottom">Kembali ke halaman</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+/* ==============================
+   DATA LAYANAN
+============================== */
+const services = [
+  { id:"neuro", icon:"💉", name:"Suntik Neuro Booster Imun", desc:"Mendukung imunitas dan pemulihan tubuh" },
+  { id:"umum", icon:"🩺", name:"Pemeriksaan Keluhan Umum", desc:"Demam, batuk, pilek, kembung, nyeri ulu hati" },
+  { id:"luka", icon:"🩹", name:"Perawatan Luka", desc:"Luka terbuka dan luka diabetes" },
+  { id:"kateter", icon:"💧", name:"Pemasangan / Pelepasan Kateter", desc:"Kateter urine sesuai prosedur" },
+  { id:"ngt", icon:"🫁", name:"Pemasangan / Pelepasan NGT", desc:"Selang tube / NGT" },
+  { id:"vital", icon:"❤️", name:"Pemeriksaan Tanda Vital", desc:"Tensi, nadi, pernapasan, suhu, oksigen" },
+  { id:"lab", icon:"🧪", name:"Cek Laboratorium", desc:"Asam urat, gula darah, kolesterol" },
+  { id:"oncall", icon:"🚑", name:"Gawat Darurat — Home Visit On Call", desc:"Permintaan kunjungan segera; wajib konfirmasi ketersediaan melalui WhatsApp" }
+];
+
+const times = ["08:00","09:00","10:00","11:00","13:00","14:00","15:00","16:00","17:00"];
+// Isi dua nilai ini dari Supabase > Project Settings > API.
+// Gunakan Project URL dan publishable/anon key saja. JANGAN gunakan service_role key.
+const SUPABASE_URL = "https://murnvhgqonmjffazoipf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_ma0E9qOyYQkRIk0lXyD87Q_gXxqAafM";
+const supabaseReady = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("ISI_") && !SUPABASE_ANON_KEY.includes("ISI_");
+const supabaseClient = supabaseReady
+  ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    })
+  : null;
+
+/* ==============================
+   STATE
+============================== */
+let bookings = [];
+let currentStep = 1;
+let currentAdminSession = null;
+
+/* ==============================
+   ELEMENT
+============================== */
+const serviceList = document.getElementById("serviceList");
+const timeGrid = document.getElementById("timeGrid");
+const form = document.getElementById("bookingForm");
+const alertBox = document.getElementById("formAlert");
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const submitBtn = document.getElementById("submitBtn");
+const stepProgress = document.getElementById("stepProgress");
+const successModal = document.getElementById("successModal");
+
+/* ==============================
+   INIT
+============================== */
+function init(){
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  serviceList.innerHTML = services.map((s, i) => `
+    <label class="service-option">
+      <input type="radio" name="service" value="${s.id}" ${i === 0 ? "checked" : ""}>
+      <span class="opt-icon">${s.icon}</span>
+      <span>
+        <strong>${s.name}</strong>
+        <small>${s.desc}</small>
+      </span>
+      <span class="radio-dot"></span>
+    </label>
+  `).join("");
+
+  timeGrid.innerHTML = times.map((t, i) => `
+    <label class="time-chip">
+      <input type="radio" name="time" value="${t}" ${i === 0 ? "checked" : ""}>
+      <span>${t}</span>
+    </label>
+  `).join("");
+
+  const now = new Date();
+  const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+    .toISOString().split("T")[0];
+  document.getElementById("visitDate").min = localToday;
+  document.getElementById("visitDate").value = localToday;
+
+  updateStepUI();
+  initReveal();
+  initScrollProgress();
+  toggleAdmin();
+}
+
+/* ==============================
+   STEP NAVIGATION
+============================== */
+function showAlert(message){
+  alertBox.textContent = message;
+  alertBox.classList.add("show");
+  alertBox.scrollIntoView({ behavior:"smooth", block:"nearest" });
+}
+
+function clearAlert(){
+  alertBox.classList.remove("show");
+  alertBox.textContent = "";
+}
+
+function validateStep(step){
+  clearAlert();
+
+  if(step === 1){
+    if(!document.querySelector('input[name="service"]:checked')){
+      showAlert("Silakan pilih salah satu layanan.");
+      return false;
+    }
+  }
+
+  if(step === 2){
+    const date = document.getElementById("visitDate").value;
+    if(!date){
+      showAlert("Silakan pilih tanggal kunjungan.");
+      return false;
+    }
+    if(!document.querySelector('input[name="time"]:checked')){
+      showAlert("Silakan pilih jam kunjungan.");
+      return false;
+    }
+  }
+
+  if(step === 3){
+    const name = document.getElementById("patientName").value.trim();
+    const phone = document.getElementById("patientPhone").value.trim();
+    const address = document.getElementById("patientAddress").value.trim();
+    const complaint = document.getElementById("complaint").value.trim();
+    const consent = document.getElementById("consent").checked;
+
+    if(!name || !phone || !address || !complaint){
+      showAlert("Lengkapi nama, WhatsApp, alamat, dan keluhan.");
+      return false;
+    }
+
+    if(!/^[0-9+\-\s()]{9,18}$/.test(phone)){
+      showAlert("Nomor WhatsApp tidak valid.");
+      return false;
+    }
+
+    if(!consent){
+      showAlert("Centang persetujuan penggunaan data terlebih dahulu.");
+      return false;
+    }
+  }
+
+  return true;
+}
+
+function updateStepUI(){
+  document.querySelectorAll(".form-step").forEach(el => {
+    el.classList.toggle("active", Number(el.dataset.step) === currentStep);
+  });
+
+  document.querySelectorAll("[data-step-indicator]").forEach(el => {
+    el.classList.toggle("active", Number(el.dataset.stepIndicator) <= currentStep);
+  });
+
+  stepProgress.style.width = ((currentStep - 1) / 2) * 100 + "%";
+
+  prevBtn.classList.toggle("hidden", currentStep === 1);
+  nextBtn.classList.toggle("hidden", currentStep === 3);
+  submitBtn.classList.toggle("hidden", currentStep !== 3);
+}
+
+nextBtn.addEventListener("click", () => {
+  if(!validateStep(currentStep)) return;
+  if(currentStep < 3){
+    currentStep++;
+    updateStepUI();
+  }
+});
+
+prevBtn.addEventListener("click", () => {
+  clearAlert();
+  if(currentStep > 1){
+    currentStep--;
+    updateStepUI();
+  }
+});
+
+/* ==============================
+   SUBMIT — DATABASE SUPABASE
+============================== */
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+
+  for (let step = 1; step <= 3; step++) {
+    if (!validateStep(step)) {
+      currentStep = step;
+      updateStepUI();
+      return;
+    }
+  }
+
+  if (!supabaseReady || !supabaseClient) {
+    showAlert("Pendaftaran online belum terhubung ke server. Silakan hubungi Nursan Care melalui WhatsApp.");
+    return;
+  }
+
+  const serviceId = document.querySelector('input[name="service"]:checked').value;
+  const service = services.find(s => s.id === serviceId);
+  const payload = {
+    p_service_id: serviceId,
+    p_service_name: service.name,
+    p_appointment_date: document.getElementById("visitDate").value,
+    p_time_slot: document.querySelector('input[name="time"]:checked').value,
+    p_visit_type: document.querySelector('input[name="visitType"]:checked').value,
+    p_patient_name: document.getElementById("patientName").value.trim(),
+    p_patient_age: document.getElementById("patientAge").value
+      ? Number(document.getElementById("patientAge").value) : null,
+    p_phone: document.getElementById("patientPhone").value.trim(),
+    p_address: document.getElementById("patientAddress").value.trim(),
+    p_complaint: document.getElementById("complaint").value.trim(),
+    p_payment_method: document.getElementById("paymentMethod").value
+  };
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = "Mengirim...";
+  try {
+   const { data, error } = await supabaseClient.from("bookings").insert([{
+  nama_pasien: payload.p_patient_name,
+  usia: payload.p_patient_age,
+  nomor_whatsapp: payload.p_phone,
+  no_hp: payload.p_phone,
+  alamat_kunjungan: payload.p_address,
+  tanggal_kunjungan: payload.p_appointment_date,
+  jam_kunjungan: payload.p_time_slot,
+  jenis_kunjungan: payload.p_visit_type,
+  keluhan: payload.p_complaint,
+  metode_pembayaran: payload.p_payment_method,
+  status: "Menunggu"
+}]).select().single();
+if (error) throw error;
+
+    const booking = {
+      code: "NC-" + String(data.id).padStart(4, "0"),
+      queue: data.id,
+      serviceId,
+      service: service.name,
+      date: payload.p_appointment_date,
+      time: payload.p_time_slot,
+      visit: payload.p_visit_type,
+      name: payload.p_patient_name,
+      age: payload.p_patient_age ?? "",
+      phone: payload.p_phone,
+      address: payload.p_address,
+      complaint: payload.p_complaint,
+      payment: payload.p_payment_method,
+      status: "Menunggu",
+      createdAt: new Date().toISOString()
+    };
+
+    openSuccess(booking);
+    form.reset();
+    const now = new Date();
+    const localToday = new Date(now.getTime() - now.getTimezoneOffset() * 60000)
+      .toISOString().split("T")[0];
+    document.getElementById("visitDate").value = localToday;
+    currentStep = 1;
+    clearAlert();
+    updateStepUI();
+  } catch (error) {
+    console.error("Pendaftaran gagal:", error);
+    showAlert("ERROR ASLI: " + (error ? error.message : "tidak ada error") + " | KODE: " + (error ? error.code : "-"))
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Konfirmasi Pendaftaran";
+  }
+});
+
+/* ==============================
+   SUCCESS MODAL
+============================== */
+function openSuccess(b){
+  document.getElementById("successQueue").textContent = String(b.queue).padStart(3, "0");
+  document.getElementById("successCode").textContent = b.code;
+  document.getElementById("successService").textContent = b.service;
+  document.getElementById("successSchedule").textContent = `${formatDate(b.date)} • ${b.time}`;
+  document.getElementById("successVisit").textContent = b.visit;
+
+  const message =
+`Halo Nursan, saya sudah mendaftar online.
+
+Kode: ${b.code}
+No. Antrean: ${String(b.queue).padStart(3, "0")}
+Nama: ${b.name}
+Layanan: ${b.service}
+Jadwal: ${formatDate(b.date)} pukul ${b.time}
+Kunjungan: ${b.visit}
+
+Mohon konfirmasi jadwal saya. Terima kasih.`;
+
+  document.getElementById("successWA").href =
+    "https://wa.me/6289518375141?text=" + encodeURIComponent(message);
+
+  successModal.classList.add("open");
+  successModal.setAttribute("aria-hidden", "false");
+}
+
+function closeSuccess(){
+  successModal.classList.remove("open");
+  successModal.setAttribute("aria-hidden", "true");
+}
+
+document.getElementById("closeSuccess").addEventListener("click", closeSuccess);
+document.getElementById("closeSuccessBottom").addEventListener("click", closeSuccess);
+
+successModal.addEventListener("click", (e) => {
+  if(e.target === successModal) closeSuccess();
+});
+
+document.addEventListener("keydown", (e) => {
+  if(e.key === "Escape") closeSuccess();
+});
+
+/* ==============================
+   FORMAT
+============================== */
+function formatDate(dateStr){
+  return new Date(dateStr + "T00:00:00").toLocaleDateString("id-ID", {
+    weekday:"long", day:"numeric", month:"long", year:"numeric"
+  });
+}
+function escapeHtml(value){
+  return String(value ?? "").replace(/[&<>"']/g, (char) => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[char]));
+}
+
+/* ==============================
+   ADMIN AUTH + DATABASE
+============================== */
+function showAdminLoginMessage(message){
+  const box = document.getElementById("adminLoginAlert");
+  box.textContent = message;
+  box.classList.add("show");
+}
+function clearAdminLoginMessage(){
+  const box = document.getElementById("adminLoginAlert");
+  box.textContent = "";
+  box.classList.remove("show");
+}
+
+async function toggleAdmin(){
+  const section = document.getElementById("admin");
+  const isAdmin = location.hash === "#admin";
+  section.classList.toggle("open", isAdmin);
+  if (!isAdmin) return;
+
+  setTimeout(() => section.scrollIntoView({ behavior:"smooth" }), 80);
+  if (!supabaseReady || !supabaseClient) {
+    document.getElementById("adminConfigNotice").classList.remove("hidden");
+    document.getElementById("adminLoginPanel").classList.remove("hidden");
+    document.getElementById("adminDashboard").classList.add("hidden");
+    return;
+  }
+  document.getElementById("adminConfigNotice").classList.add("hidden");
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  currentAdminSession = session;
+  await updateAdminView();
+}
+
+function hasAdminRole(session) {
+  if (!session || !session.user) return false;
+  const email = String(session.user.email || "").toLowerCase();
+  const role = session.user.app_metadata && session.user.app_metadata.role;
+  return email === "nursangunawan305@gmail.com" || role === "admin" || role === "perawat";
+}
+  
+async function updateAdminView(){
+  const loggedIn = hasAdminRole(currentAdminSession);
+  document.getElementById("adminLoginPanel").classList.toggle("hidden", loggedIn);
+  document.getElementById("adminDashboard").classList.toggle("hidden", !loggedIn);
+  document.getElementById("adminLogout").classList.toggle("hidden", !loggedIn);
+  if (currentAdminSession && !loggedIn){
+    currentAdminSession = null;
+    bookings = [];
+    showAdminLoginMessage("Akun berhasil masuk, tetapi belum memiliki peran admin. Hubungi pemilik Nursan Care.");
+    await supabaseClient.auth.signOut();
+    return;
+  }
+  if (loggedIn) await loadAdminBookings();
+}
+
+document.getElementById("adminLoginForm").addEventListener("submit", async (event) => {
+  event.preventDefault();
+  if (!supabaseClient) {
+    showAdminLoginMessage("Konfigurasi Supabase belum diisi.");
+    return;
+  }
+  clearAdminLoginMessage();
+  const button = document.getElementById("adminLoginButton");
+  button.disabled = true;
+  button.textContent = "Memeriksa...";
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPassword").value;
+  try {
+    const { data, error } = await supabaseClient.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    if (!hasAdminRole(data.session)){
+      await supabaseClient.auth.signOut();
+      throw new Error("Akun ini belum memiliki peran admin.");
+    }
+    currentAdminSession = data.session;
+    await updateAdminView();
+  } catch (error) {
+    showAdminLoginMessage("Login gagal. Periksa email, password, atau hak akses admin.");
+  } finally {
+    button.disabled = false;
+    button.textContent = "Masuk ke Dashboard";
+  }
+});
+
+document.getElementById("adminLogout").addEventListener("click", async () => {
+  if (!supabaseClient) return;
+  await supabaseClient.auth.signOut();
+  currentAdminSession = null;
+  bookings = [];
+  await updateAdminView();
+  location.hash = "#beranda";
+});
+
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    currentAdminSession = session;
+    if (location.hash === "#admin") updateAdminView();
+  });
+}
+
+window.addEventListener("hashchange", toggleAdmin);
+document.getElementById("adminSearch").addEventListener("input", renderAdmin);
+document.getElementById("refreshAdmin").addEventListener("click", loadAdminBookings);
+
+async function loadAdminBookings(){
+  if (!currentAdminSession || !supabaseClient) return;
+  const tbody = document.getElementById("adminTable");
+  tbody.innerHTML = `<tr><td colspan="7" class="empty-row">Memuat data...</td></tr>`;
+  const { data, error } = await supabaseClient.from("bookings").select("*").order("created_at", {ascending:false}).limit(500);
+  if (error) {
+    console.error(error);
+    tbody.innerHTML = `<tr><td colspan="7" class="empty-row">Tidak dapat memuat data. Periksa hak akses petugas dan kebijakan database.</td></tr>`;
+    return;
+  }
+  bookings = (data || []).map(row => ({
+    id: row.id,
+    code: row.booking_code || row.kode_pendaftaran || row.id,
+    queue: row.nomor_antrean || row.booking_code || row.kode_pendaftaran || "-",
+    service: row.service_name || row.nama_layanan || "-",
+    serviceId: row.service_id,
+    date: row.tanggal_kunjungan || row.appointment_date || row.visit_date || row.date,
+    time: row.jam_kunjungan || row.time_slot || row.visit_time || row.time,
+    visit: row.jenis_kunjungan || row.visit_type || row.visit || "-",
+    name: row.nama_pasien || row.patient_name || row.name || "-",
+    age: row.usia || row.patient_age || row.age,
+    phone: row.nomor_whatsapp || row.phone || row.no_hp || row.kontak || "-",
+    address: row.alamat_kunjungan || row.address || row.alamat || "-",
+    complaint: row.keluhan || row.complaint || "-",
+    payment: row.metode_pembayaran || row.payment_method || "-",
+    status: row.status || "Menunggu",
+    createdAt: row.created_at
+  }));
+  renderAdmin();
+  populateCpptPatients();
+  populateRawatInapPatients();
+}
+
+function renderAdmin(){
+  document.getElementById("statTotal").textContent = bookings.length;
+  document.getElementById("statWait").textContent = bookings.filter(b=>b.status==="Menunggu").length;
+  document.getElementById("statConfirm").textContent = bookings.filter(b=>b.status==="Dikonfirmasi").length;
+  document.getElementById("statDone").textContent = bookings.filter(b=>b.status==="Selesai").length;
+  const keyword = document.getElementById("adminSearch").value.toLowerCase().trim();
+  const filtered = bookings.filter(b => !keyword || [b.code,b.name,b.service,b.phone,b.complaint,b.status].join(" ").toLowerCase().includes(keyword));
+  const tbody = document.getElementById("adminTable");
+  if(!filtered.length){tbody.innerHTML=`<tr><td colspan="7" class="empty-row">Belum ada pendaftaran.</td></tr>`;return;}
+  tbody.innerHTML = filtered.map(b => {
+    const id = String(b.id);
+    const cls = b.status==="Menunggu"?"wait":b.status==="Dikonfirmasi"?"confirm":b.status==="Selesai"?"done":"cancel";
+    return `<tr>
+      <td><strong>${escapeHtml(b.code)}</strong><br><small>${escapeHtml(b.queue)}</small></td>
+      <td><strong>${escapeHtml(b.name)}</strong><br><small>${escapeHtml(b.age||"-")} th</small></td>
+      <td>${escapeHtml(b.service)}<br><small>${escapeHtml(b.visit)}</small></td>
+      <td>${escapeHtml(b.date||"-")}<br><small>${escapeHtml(b.time||"-")}</small></td>
+      <td>${escapeHtml(b.phone)}<br><small>${escapeHtml(b.payment)}</small></td>
+      <td>${escapeHtml(b.complaint)}</td>
+      <td><span class="badge ${cls}">${escapeHtml(b.status)}</span><br><br>
+        <select class="status-select" aria-label="Ubah status ${escapeHtml(b.code)}" onchange="changeStatusById('${encodeURIComponent(id)}',this.value)">
+          ${["Menunggu","Dikonfirmasi","Selesai","Batal"].map(st=>`<option value="${st}" ${st===b.status?"selected":""}>${st}</option>`).join("")}
+        </select>
+      </td></tr>`;
+  }).join("");
+}
+
+window.changeStatusById = async function(encodedId,status){
+  if(!currentAdminSession||!supabaseClient||!["Menunggu","Dikonfirmasi","Selesai","Batal"].includes(status))return;
+  const id=decodeURIComponent(encodedId);
+  const item=bookings.find(b=>String(b.id)===id);
+  if(!item)return;
+  const previous=item.status; item.status=status; renderAdmin();
+  const {error}=await supabaseClient.from("bookings").update({status}).eq("id",id);
+  if(error){item.status=previous;renderAdmin();alert("Status gagal diperbarui: "+error.message);return;}
+  await loadAdminBookings();
+};
+
+function populateCpptPatients(){
+  const sel=document.getElementById("cpptPatient"); if(!sel)return;
+  const previous=sel.value;
+  sel.innerHTML='<option value="">Pilih pasien dari daftar pendaftaran</option>'+bookings.map(b=>`<option value="${escapeHtml(b.id)}">${escapeHtml(b.name)} — ${escapeHtml(b.code)}</option>`).join("");
+  if(bookings.some(b=>String(b.id)===previous))sel.value=previous;
+}
+
+// SURAT KETERANGAN RAWAT INAP — akses hanya untuk sesi admin/user yang lolos RLS.
+let lastRawatInapLetter = null;
+function populateRawatInapPatients(){
+  const select=document.getElementById("sriPatient"); if(!select)return;
+  const keep=select.value;
+  select.innerHTML='<option value="">Pilih pasien atau isi manual</option>'+bookings.map(b=>`<option value="${String(b.id).replace(/"/g,'&quot;')}">${escapeHtml(b.name)} — ${escapeHtml(b.code)}</option>`).join('');
+  if(keep) select.value=keep;
+}
+document.getElementById("sriPatient").addEventListener("change",function(){
+  const b=bookings.find(x=>String(x.id)===this.value); if(!b)return;
+  document.getElementById("sriName").value=b.name||'';
+  document.getElementById("sriAddress").value=b.address||'';
+});
+document.getElementById("suratRawatInapForm").addEventListener("submit",async function(e){
+  e.preventDefault();
+  const msg=document.getElementById("sriMessage");
+  if(!currentAdminSession||!supabaseClient){msg.textContent='Silakan login sebagai petugas terlebih dahulu.';return;}
+  const admission=document.getElementById('sriAdmission').value;
+  const discharge=document.getElementById('sriDischarge').value||null;
+  if(discharge && discharge<admission){msg.textContent='Tanggal keluar tidak boleh lebih awal dari tanggal masuk.';return;}
+  const record={booking_id:document.getElementById('sriPatient').value||null,nama_pasien:document.getElementById('sriName').value.trim(),nomor_identitas:document.getElementById('sriIdentity').value.trim()||null,alamat:document.getElementById('sriAddress').value.trim()||null,tanggal_masuk:admission,tanggal_keluar:discharge,ruang_perawatan:document.getElementById('sriRoom').value.trim()||null,keperluan:document.getElementById('sriPurpose').value.trim()||null,nama_petugas:document.getElementById('sriSigner').value.trim(),penanggung_jawab:document.getElementById('sriVerifier').value.trim()||null,catatan:document.getElementById('sriNotes').value.trim()||null,created_by:currentAdminSession.user.id};
+  if(!record.nama_pasien||!record.nama_petugas){msg.textContent='Nama pasien dan petugas wajib diisi.';return;}
+  const btn=document.getElementById('sriSave');btn.disabled=true;msg.textContent='Menyimpan surat...';
+  const {data,error}=await supabaseClient.from('surat_keterangan_rawat_inap').insert(record).select().single();
+  btn.disabled=false;
+  if(error){msg.textContent='Gagal menyimpan: '+error.message+' Pastikan SQL tabel dan RLS sudah dijalankan.';return;}
+  lastRawatInapLetter={...record,id:data.id,nomor_surat:data.nomor_surat,created_at:data.created_at};
+  document.getElementById('sriPrint').disabled=false;
+  msg.textContent='Surat berhasil disimpan. Periksa kembali lalu klik Cetak / Print Surat.';
+});
+document.getElementById('sriPrint').addEventListener('click',function(){
+  if(!lastRawatInapLetter)return;
+  const r=lastRawatInapLetter;
+  const esc=v=>escapeHtml(v||'-');
+  const date=v=>v?new Date(v+'T00:00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'}):'Belum diisi';
+  const w=window.open('','_blank','width=850,height=950');
+  if(!w){document.getElementById('sriMessage').textContent='Izinkan pop-up browser untuk mencetak surat.';return;}
+  w.document.write(`<!doctype html><html lang="id"><head><meta charset="utf-8"><title>Surat Keterangan Rawat Inap</title><style>@page{size:A4;margin:22mm}body{font:12pt Arial,sans-serif;color:#111;line-height:1.6}.kop{text-align:center;border-bottom:3px double #111;padding-bottom:12px}.kop h2,.kop p{margin:3px}.judul{text-align:center;text-decoration:underline;margin:28px 0 4px}.nomor{text-align:center;margin:0 0 24px}.isi{text-align:justify}.data{margin:18px 0 18px 32px}.data td{padding:4px 12px 4px 0;vertical-align:top}.ttd{margin:50px 0 0 auto;width:260px;text-align:center}.nama{margin-top:70px;text-decoration:underline;font-weight:bold}.catatan{font-size:10pt;margin-top:32px}@media print{button{display:none}}</style></head><body><div class="kop"><h2>NURSAN CARE</h2><p>Praktik Mandiri • Home Care</p><p>Jln. Sukalaksana, Sukakarya, Bekasi</p></div><h3 class="judul">SURAT KETERANGAN RAWAT INAP</h3><p class="nomor">Nomor: ${esc(r.nomor_surat)}</p><p>Yang bertanda tangan di bawah ini menerangkan bahwa:</p><table class="data"><tr><td>Nama</td><td>:</td><td>${esc(r.nama_pasien)}</td></tr><tr><td>NIK / Identitas</td><td>:</td><td>${esc(r.nomor_identitas)}</td></tr><tr><td>Alamat</td><td>:</td><td>${esc(r.alamat)}</td></tr></table><p class="isi">Berdasarkan catatan pelayanan yang telah diverifikasi, pasien tersebut tercatat menjalani perawatan di ${esc(r.ruang_perawatan||'Nursan Care')} dengan keterangan:</p><table class="data"><tr><td>Tanggal masuk</td><td>:</td><td>${date(r.tanggal_masuk)}</td></tr><tr><td>Tanggal keluar</td><td>:</td><td>${date(r.tanggal_keluar)}</td></tr><tr><td>Keperluan</td><td>:</td><td>${esc(r.keperluan)}</td></tr></table><p class="isi">Surat keterangan ini dibuat berdasarkan catatan administrasi pelayanan untuk dipergunakan sebagaimana mestinya. Surat ini bukan pengganti resume medis atau surat keterangan diagnosis dari dokter.</p>${r.catatan?`<p><b>Catatan:</b> ${esc(r.catatan)}</p>`:''}<div class="ttd"><p>Bekasi, ${new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'})}<br>Petugas yang membuat / memverifikasi,</p><p class="nama">${esc(r.nama_petugas)}</p><p>Penanggung jawab: ${esc(r.penanggung_jawab)}</p></div><p class="catatan">Dokumen administratif. Keabsahan isi wajib diverifikasi oleh fasilitas dan petugas yang berwenang.</p><script>window.onload=()=>window.print();<\/script></body></html>`);
+  w.document.close();
+});
+
+async function loadCppt(){
+  const patientId=document.getElementById("cpptPatient").value;
+  const body=document.getElementById("cpptTable");
+  if(!patientId){body.innerHTML='<tr><td colspan="7" class="empty-row">Pilih pasien untuk melihat catatan CPPT.</td></tr>';return;}
+  const {data,error}=await supabaseClient.from("catatan_cppt").select("*").eq("booking_id",patientId).order("created_at",{ascending:false}).limit(100);
+  if(error){body.innerHTML=`<tr><td colspan="7" class="empty-row">Catatan CPPT belum dapat dimuat: ${escapeHtml(error.message)}</td></tr>`;return;}
+  body.innerHTML=(data||[]).map(n=>`<tr>
+    <td>${new Date(n.created_at).toLocaleString("id-ID",{dateStyle:"medium",timeStyle:"short"})}</td>
+    <td>${escapeHtml(bookings.find(b=>String(b.id)===String(n.booking_id))?.name||"-")}</td>
+    <td>${escapeHtml(n.author_email||"-" )}</td><td>${escapeHtml(n.subjektif)}</td><td>${escapeHtml(n.objektif)}</td><td>${escapeHtml(n.asesmen)}</td><td>${escapeHtml(n.planning)}</td>
+  </tr>`).join("")||'<tr><td colspan="7" class="empty-row">Belum ada catatan perkembangan pasien.</td></tr>';
+}
+
+document.getElementById("cpptPatient").addEventListener("change",loadCppt);
+document.getElementById("cpptForm").addEventListener("submit",async e=>{
+  e.preventDefault();
+  if(!currentAdminSession||!supabaseClient)return;
+  const button=document.getElementById("saveCpptButton"), msg=document.getElementById("cpptMessage");
+  const payload={booking_id:document.getElementById("cpptPatient").value,author_email:currentAdminSession.user.email,subjektif:document.getElementById("cpptSubjective").value.trim(),objektif:document.getElementById("cpptObjective").value.trim(),asesmen:document.getElementById("cpptAssessment").value.trim(),planning:document.getElementById("cpptPlanning").value.trim()};
+  if(!payload.booking_id||!payload.subjektif||!payload.objektif||!payload.asesmen||!payload.planning){msg.textContent="Lengkapi pasien dan seluruh bagian S-O-A-P.";return;}
+  button.disabled=true;msg.textContent="Menyimpan catatan...";
+  const {error}=await supabaseClient.from("catatan_cppt").insert(payload);
+  button.disabled=false;
+  if(error){msg.textContent="Gagal menyimpan CPPT: "+error.message;return;}
+  document.getElementById("cpptForm").reset();
+  msg.textContent="CPPT berhasil disimpan. Tanggal dan jam tercatat otomatis dari server.";
+  await loadCppt();
+});
+// REALTIME - Dashboard dengarkan perubahan bookings
+function startRealtimeAdmin() {
+  if (!supabaseClient) return;
+  supabaseClient
+    .channel('bookings-realtime')
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'bookings' }, () => loadAdminBookings())
+    .on('postgres_changes', { event: '*', schema: 'public', table: 'catatan_cppt' }, () => loadCppt())
+    .subscribe();
+}
+  startRealtimeAdmin();
+window.downloadCSV = function(){
+  if (!currentAdminSession || !bookings.length) {
+    showAlert("Tidak ada data untuk diunduh.");
+    return;
+  }
+  const headers = ["Kode","Antrean","Nama","Usia","WhatsApp","Alamat","Layanan","Tanggal","Jam","Kunjungan","Keluhan","Pembayaran","Status"];
+  const rows = bookings.map(b => [b.code,b.queue,b.name,b.age,b.phone,b.address,b.service,b.date,b.time,b.visit,b.complaint,b.payment,b.status]);
+  const csv = [headers,...rows].map(row => row.map(cell =>
+    `"${String(cell ?? "").replace(/"/g,'""')}"`
+  ).join(",")).join("\n");
+  const blob = new Blob(["\uFEFF"+csv], {type:"text/csv;charset=utf-8;"});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `pendaftaran-nursan-${new Date().toISOString().slice(0,10)}.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+};
+
+/* ==============================
+   REVEAL ANIMATION
+============================== */
+function initReveal(){
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const revealItems = document.querySelectorAll(".reveal");
+
+  if(reduceMotion || !("IntersectionObserver" in window)){
+    revealItems.forEach(el => el.classList.add("visible"));
+    return;
+  }
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        const siblings = [...entry.target.parentElement.children]
+          .filter(el => el.classList.contains("reveal"));
+        const index = Math.max(0, siblings.indexOf(entry.target));
+        entry.target.style.transitionDelay = `${Math.min(index * 90, 360)}ms`;
+        entry.target.classList.add("visible");
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold:.12, rootMargin:"0px 0px -35px 0px" });
+
+  revealItems.forEach(el => observer.observe(el));
+}
+
+/* Progress bar mengikuti posisi scroll halaman */
+function initScrollProgress(){
+  const bar = document.getElementById("scrollProgress");
+  if(!bar) return;
+
+  let ticking = false;
+  const update = () => {
+    const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+    bar.style.width = `${Math.min(100, Math.max(0, progress))}%`;
+    ticking = false;
+  };
+
+  window.addEventListener("scroll", () => {
+    if(!ticking){
+      window.requestAnimationFrame(update);
+      ticking = true;
+    }
+  }, { passive:true });
+
+  update();
+}
+
+/* ==============================
+   START
+============================== */
+init();
+</script>
+<!-- VIDEO DEPAN OTOMATIS -->
+<script>
+var v = document.createElement('section');
+v.innerHTML = '<div style="position:relative;width:100%;height:auto;overflow:hidden;background:#000;line-height:0;"><video autoplay muted loop playsinline style="width:100%;height:auto;display:block;object-fit:cover;"><source src="WhatsApp%20Video%202026-12-18%20at%2007.13.40.mp4" type="video/mp4"></video><div style="position:absolute;inset:0;background:rgba(0,0,0,0.45);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px;line-height:1.4;"><h1 style="color:#fff;font-size:32px;margin:0;">Layanan Home Care</h1><p style="color:#fff;font-size:16px;margin:10px 0 20px;">Perawat Profesional Datang ke Rumah Anda</p><a href="#booking" style="background:#14b8a6;color:#fff;padding:12px 24px;border-radius:999px;text-decoration:none;font-weight:bold;">Kesehatan anda No. 1</a></div></div>';
+document.body.prepend(v);
+</script>
+<!-- AKHIR VIDEO -->
+  <!-- LOGO EMBLEM -->
+<script>
+var logoImg = document.createElement('img');
+logoImg.src = 'WhatsApp%20Image%202026-12-19%20at%2022.56.58.jpeg';
+logoImg.style.cssText = 'width:52px;height:52px;object-fit:contain;border-radius:50%;background:#fff;padding:2px;';
+var header = document.querySelector('header');
+if (header) {
+  header.insertBefore(logoImg, header.firstChild);
+  header.style.display = 'flex';
+  header.style.alignItems = 'center';
+  header.style.gap = '10px';
+}
+</script>
+<!-- AKHIR LOGO -->
+
+<!-- Script lama yang menimpa isi tabel dashboard dihapus agar data tidak rusak. -->
+  <script>
+// Hapus kotak hijau N, sisakan emblem saja
+document.querySelectorAll('*').forEach(function(el){
+  if(el.textContent.trim() === 'N' && el.children.length === 0){
+    // Cek kalau kotak ini warnanya hijau / dekat tulisan Nursan Care
+    if(el.offsetWidth < 70 && el.offsetHeight < 70){
+      el.style.display = 'none';
+    }
+  }
+});
+</script>
+<script>
+// Tampilan pembayaran tetap dipertahankan: gambar QRIS dan detail transfer BNI.
+(function(){
+  const select=document.getElementById('paymentMethod');
+  if(!select || document.getElementById('kotak-bayar-betul'))return;
+  const box=document.createElement('div'); box.id='kotak-bayar-betul'; box.style.marginTop='12px';
+  select.closest('.field').appendChild(box);
+  function renderPayment(){
+    const value=String(select.value||'').toLowerCase();
+    if(value.includes('transfer')){
+      box.innerHTML='<div style="background:#fffbe6;padding:14px;border-radius:12px;border:1px solid #f59e0b;text-align:left"><b>Transfer Bank BNI</b><br>Nama: <b>Nursan Gunawan</b><br>No Rek: <b>1930705427</b></div>';
+    }else if(value.includes('qris')){
+      box.innerHTML='<div style="background:#fff;padding:14px;border-radius:12px;border:1px solid #e2e8f0;text-align:center"><b>Scan QRIS Untuk Bayar</b><br><img src="Qris%20Nursan%20Care.jpeg" alt="QRIS Nursan Care" style="width:100%;max-width:280px;border-radius:10px;margin-top:10px"><p style="font-size:13px;color:#666">Atas Nama: Nursan Care</p></div>';
+    }else{box.innerHTML='';}
+  }
+  select.addEventListener('change',renderPayment); renderPayment();
+})();
+</script>
+</body>
+</html>
