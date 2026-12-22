@@ -2054,5 +2054,103 @@ document.querySelectorAll('*').forEach(function(el){
   select.addEventListener('change',renderPayment); renderPayment();
 })();
 </script>
+  <script>
+/* ===== TAMBAHAN: Surat Rawat Inap, Surat Rawat di Rumah, Tombol Cetak ===== */
+(function(){
+  const cat = clinicalCatalog.find(c => c.category === "Surat & Keterangan");
+  if (!cat) return;
+
+  const baru = [
+    {id:"ket_rawat_inap", name:"Surat keterangan rawat inap — draf/validasi dokter", restricted:true, fields:[
+      ["nama_pasien","Nama pasien","text",1],
+      ["umur","Umur","text"],
+      ["jenis_kelamin","Jenis kelamin","select",0,["Laki-laki","Perempuan"]],
+      ["alamat","Alamat","textarea"],
+      ["nomor_rm","Nomor rekam medis","text"],
+      ["tanggal_masuk","Tanggal mulai rawat inap","date",1],
+      ["tanggal_keluar","Tanggal keluar / perkiraan keluar","date"],
+      ["ruang","Ruang / fasilitas perawatan","text"],
+      ["diagnosis","Diagnosis dari dokter","textarea",1],
+      ["dokter","Nama dokter / DPJP","text",1],
+      ["status","Status dokumen","select",1,["Draf — belum diterbitkan","Menunggu validasi dokter","Tervalidasi dan ditandatangani dokter"]]
+    ]},
+    {id:"ket_rawat_rumah", name:"Surat keterangan rawat di rumah (home care)", restricted:true, fields:[
+      ["nama_pasien","Nama pasien","text",1],
+      ["umur","Umur","text"],
+      ["jenis_kelamin","Jenis kelamin","select",0,["Laki-laki","Perempuan"]],
+      ["alamat","Alamat tempat perawatan","textarea",1],
+      ["tanggal_mulai","Tanggal mulai perawatan di rumah","date",1],
+      ["tanggal_selesai","Perkiraan tanggal selesai","date"],
+      ["diagnosis","Diagnosis / kondisi pasien","textarea",1],
+      ["perawatan","Perawatan yang diberikan di rumah","textarea",1],
+      ["petugas","Nama perawat / tenaga pelaksana","text",1],
+      ["dokter","Dokter penanggung jawab (jika ada)","text"],
+      ["status","Status dokumen","select",1,["Draf — belum diterbitkan","Menunggu validasi","Tervalidasi dan ditandatangani"]]
+    ]}
+  ];
+  baru.forEach(f => { if (!cat.forms.some(x => x.id === f.id)) cat.forms.push(f); });
+
+  if (typeof renderClinicalCategories === "function") renderClinicalCategories();
+
+  function tgl(v){
+    if (!v) return "";
+    const d = new Date(v.length === 10 ? v + "T00:00:00" : v);
+    return isNaN(d) ? v : d.toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+  }
+
+  function cetakFormulir(){
+    const f = selectedClinicalForm();
+    if (!f) return;
+    const rows = f.fields.map(([id,label,type]) => {
+      const el = document.getElementById("cf_" + id);
+      let val = el ? el.value : "";
+      if (type === "date" || type === "datetime-local") val = tgl(val);
+      return `<tr><td class="l">${clinicalEscape(label)}</td><td class="c">:</td><td>${clinicalEscape(val) || "-"}</td></tr>`;
+    }).join("");
+    const st = document.getElementById("cf_status");
+    const draf = st && /draf|menunggu/i.test(st.value);
+    const kota = "Bekasi, " + new Date().toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+    const w = window.open("", "_blank");
+    if (!w) { alert("Izinkan pop-up untuk mencetak dokumen."); return; }
+    w.document.write(`<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><title>${clinicalEscape(f.name)}</title>
+<style>
+@page{size:A4;margin:18mm}
+body{font-family:"Times New Roman",serif;font-size:13px;color:#000;line-height:1.5}
+.kop{text-align:center;border-bottom:3px double #000;padding-bottom:8px;margin-bottom:16px}
+.kop h1{font-size:20px;margin:0}.kop p{margin:2px 0;font-size:12px}
+h2{text-align:center;font-size:15px;text-decoration:underline;margin:14px 0 4px}
+.sub{text-align:center;margin-bottom:14px;font-size:12px}
+table{width:100%;border-collapse:collapse}
+td{padding:4px 3px;vertical-align:top}.l{width:34%}.c{width:3%}
+td:last-child{white-space:pre-wrap}
+.ttd{margin-top:36px;width:45%;margin-left:55%;text-align:center}
+.ttd .sp{height:70px}
+.draf{color:#b00;text-align:center;font-weight:bold;border:2px dashed #b00;padding:4px;margin-bottom:10px}
+</style></head><body>
+<div class="kop"><h1>NURSAN CARE</h1><p>Praktik Mandiri Keperawatan &amp; Home Care</p>
+<p>Jln. Sukalaksana, Sukakarya, Bekasi, Jawa Barat • WA 0895-1837-5141</p></div>
+${draf ? '<div class="draf">DRAF — BELUM SAH SEBELUM DIVALIDASI &amp; DITANDATANGANI</div>' : ""}
+<h2>${clinicalEscape(f.name.split(" — ")[0].toUpperCase())}</h2>
+<div class="sub">Yang bertanda tangan di bawah ini menerangkan bahwa:</div>
+<table>${rows}</table>
+<p style="margin-top:14px">Demikian surat keterangan ini dibuat dengan sebenarnya untuk dipergunakan sebagaimana mestinya.</p>
+<div class="ttd">${kota}<br>Yang menerangkan,<div class="sp"></div><strong>( ........................................ )</strong></div>
+<script>window.onload=function(){window.print()}<\/script>
+</body></html>`);
+    w.document.close();
+  }
+
+  const actions = document.querySelector("#clinicalWorkspace .clinical-actions");
+  if (actions && !document.getElementById("printClinicalRecord")) {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.id = "printClinicalRecord";
+    btn.className = "btn btn-secondary";
+    btn.textContent = "🖨️ Cetak / Print";
+    btn.addEventListener("click", cetakFormulir);
+    actions.appendChild(btn);
+  }
+})();
+</script>
 </body>
 </html>
