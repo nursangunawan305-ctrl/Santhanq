@@ -2486,5 +2486,39 @@ ${draf ? '<div class="draf">DRAF — BELUM SAH SEBELUM DIVALIDASI &amp; DITANDAT
   }
 })();
 </script>
+  <script src="https://app.sandbox.midtrans.com/snap/snap.js" data-client-key="Mid-client-OGK0PrWuONUoJnw0"></script>
+<script>
+const HARGA_LAYANAN = {
+  "Cek Gula + Tensi": 20000, "Cek Asam Urat + Tensi": 25000, "Paket Lengkap Cek Darah": 75000,
+  "Pasang Selang Kateter": 125000, "AFF Kateter (Pelepasan)": 55000,
+  "Pasang Selang NGT": 120000, "Pelepasan Selang NGT": 55000,
+  "Pemasangan Infus Dewasa": 120000, "Pemasangan Infus Anak": 180000, "Pemasangan Infus Bayi": 220000,
+  "Jahit Luka Robek / Luka Terbuka": 450000,
+  "Perawatan Luka (per kunjungan)": 55000, "Paket Perawatan Luka 3x Kunjungan": 212000,
+  "Paket Perawatan Luka 5x Kunjungan": 325000, "Paket Perawatan Luka 10x Kunjungan": 650000,
+  "Suntik Mual & Muntah": 110000, "Suntik Nyeri Asam Lambung": 80000, "Suntik Radang": 80000,
+  "Suntik Nyeri": 110000, "Suntik Neuro Booster Imun": 99000,
+  "Infus Demam": 200000, "Infus Demam + Sakit Kepala": 250000, "Infus Mual Muntah + Diare": 200000,
+  "Infus Asam Lambung + Demam + Mual dan Diare": 345000,
+  "Paket Pasang Infus 1x": 100000, "Paket Infus + Obat / Vitamin 1x": 180000,
+  "Paket Hemat Infus 3x Kunjungan": 270000, "Paket Hemat Infus 5x Kunjungan": 425000
+};
+async function bayarDanDaftar() {
+  const nama = document.getElementById("namaPasien").value;
+  const layanan = document.getElementById("layanan").value;
+  const harga = HARGA_LAYANAN[layanan];
+  if(!nama || !layanan){ alert("Isi nama & pilih layanan dulu"); return; }
+  const res = await fetch("https://santhanq-bayar.nursan.workers.dev/buat-bayar", {
+    method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ nama, layanan, harga, order_id: "SANTHANQ-" + Date.now() })
+  });
+  const data = await res.json();
+  window.snap.pay(data.token, {
+    onSuccess: function(){ document.getElementById("hasil").innerHTML = "✅ Pendaftaran Berhasil<br>Nomor Antrean: 015<br>Status: LUNAS - " + layanan; },
+    onPending: function(){ alert("Menunggu Pembayaran... Scan QRIS sampai lunas"); },
+    onClose: function(){ alert("Kamu belum bayar, pendaftaran BELUM berhasil"); }
+  });
+}
+</script>
 </body>
 </html>
