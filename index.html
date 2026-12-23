@@ -2520,5 +2520,22 @@ async function bayarDanDaftar() {
   });
 }
 </script>
+  <script>
+(function(){
+  var select=document.getElementById('paymentMethod');
+  if(!select) return;
+  function gantiBank(){
+    setTimeout(function(){
+      var box=document.getElementById('kotak-bayar-betul');
+      if(!box) return;
+      if(String(select.value||'').toLowerCase().includes('transfer')){
+        box.innerHTML='<div style="background:#fffbe6;padding:14px;border-radius:12px;border:1px solid #f59e0b;text-align:left"><b>Transfer ke salah satu:</b><br><br><b>BNI</b> - Sdr. Nursan Gunawan<br><b>1930705427</b><br><br><b>BRI / BRImo</b> - Nursan Gunawan<br><b>0116-01-184973-508</b><br><br><b>SeaBank</b> - Nursan Gunawan<br><b>901106062073</b><br><br><b>DANA</b> - Nursan Gunawan<br><b>089518375141</b><br><br><a href="https://bayar.nursangunawan305.workers.dev" target="_blank" style="display:block;text-align:center;background:#2563eb;color:#fff;padding:12px;border-radius:999px;text-decoration:none;font-weight:bold">Lihat Semua Rekening & QRIS</a></div>';
+      }
+    },50);
+  }
+  select.addEventListener('change',gantiBank);
+  gantiBank();
+})();
+</script>
 </body>
 </html>
