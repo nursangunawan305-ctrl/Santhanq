@@ -2565,6 +2565,8 @@ async function bayarDanDaftar() {
 
 <script>
 function ncBuat(){
+  if(window.ncSudah){alert('Sudah terkirim, tidak perlu klik lagi');return;}
+window.ncSudah=true;
  let nama=document.getElementById('nc-nama').value||'-';
  let alamat=document.getElementById('nc-alamat').value||'-';
  let layanan=document.getElementById('nc-layanan').value;
