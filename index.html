@@ -2608,6 +2608,21 @@ function ncBuat(){
  x.fillStyle='#c8102e';x.fillText('24/7',590,525);
  c.style.display='block';
  document.getElementById('nc-unduh').style.display='block';
+  fetch('https://script.google.com/macros/s/AKfycbw1ouqpTKCQPPU58RyIow6dGW1S8uOmH_lc51eQjrxFBpo4Qcc-37XzKOD8MM_Abl67Kg/exec', {
+  method: 'POST',
+  mode: 'no-cors',
+  headers: { 'Content-Type': 'text/plain' },
+  body: JSON.stringify({
+    noKartu: noKartu,
+    noRm: noRm,
+    nama: nama,
+    nik: nik,
+    tglLahir: tglLahir,
+    jenisKelamin: jk,
+    alamat: alamat,
+    noHp: noHp
+  })
+});
 }
 function ncDownload(){
  let a=document.createElement('a');
