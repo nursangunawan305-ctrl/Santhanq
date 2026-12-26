@@ -2596,60 +2596,52 @@ window.ncSudah=true;
  let terbit=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
  let c=document.getElementById('nc-kartu'),x=c.getContext('2d');
 
- // latar biru ke merah seperti kartu contoh
- let g=x.createLinearGradient(0,0,1000,560);
- g.addColorStop(0,'#050f4d');g.addColorStop(.5,'#162a7a');g.addColorStop(1,'#c8102e');
- x.fillStyle=g;x.fillRect(0,0,1000,560);
+// latar biru ke merah seperti kartu contoh
+let g=x.createLinearGradient(0,0,1000,0);
+g.addColorStop(0,'#050f4d');g.addColorStop(.55,'#1b2f7d');g.addColorStop(1,'#c8102e');
+x.fillStyle=g;x.fillRect(0,0,1000,563);
 
- // corak lengkung putih dan merah
- x.lineWidth=26;x.strokeStyle='rgba(255,255,255,.9)';
- x.beginPath();x.moveTo(-20,120);x.bezierCurveTo(300,40,650,190,1020,70);x.stroke();
- x.lineWidth=10;x.strokeStyle='rgba(255,80,80,.85)';
- x.beginPath();x.moveTo(-20,145);x.bezierCurveTo(300,65,650,215,1020,95);x.stroke();
- x.lineWidth=22;x.strokeStyle='rgba(255,255,255,.9)';
- x.beginPath();x.moveTo(-20,470);x.bezierCurveTo(320,390,680,510,1020,420);x.stroke();
+// corak lengkung
+x.lineWidth=3;x.strokeStyle='rgba(255,255,255,.55)';
+x.beginPath();x.moveTo(0,112);x.bezierCurveTo(300,72,650,142,1000,82);x.stroke();
+x.beginPath();x.moveTo(0,482);x.bezierCurveTo(320,432,680,502,1000,452);x.stroke();
 
- // logo hati + tanda plus
- x.fillStyle='#e11d2e';
- x.beginPath();
- x.moveTo(70,78);
- x.bezierCurveTo(30,45,38,8,62,8);
- x.bezierCurveTo(76,8,84,18,88,26);
- x.bezierCurveTo(92,18,100,8,114,8);
- x.bezierCurveTo(138,8,146,45,106,78);
- x.lineTo(88,92);x.closePath();x.fill();
- x.fillStyle='#fff';x.fillRect(82,28,12,34);x.fillRect(71,39,34,12);
+// judul
+x.fillStyle='#fff';x.textAlign='left';
+x.font='bold 42px sans-serif';x.fillText('NURSAN CARE',45,58);
+x.font='20px sans-serif';x.fillText('H O M E C A R E',47,88);
+x.font='italic bold 64px sans-serif';x.fillText('KHC',815,72);
 
- x.fillStyle='#fff';
- x.font='bold 40px sans-serif';x.fillText('NURSAN CARE',160,58);
- x.font='20px sans-serif';x.fillText('H O M E C A R E',163,88);
- x.font='italic bold 62px sans-serif';x.fillText('KHC',800,80);
- x.font='italic 17px sans-serif';x.fillText('Kartu Homecare',802,104);
+// data pasien
+x.font='29px sans-serif';
+x.fillText('No.Kartu   :  '+no,120,180);
+x.fillText('Nama        :  '+nama,120,227);
+x.fillText('Tgl Lahir   :  '+tgl,120,274);
+x.fillText('Alamat      :  '+alamat,120,321);
+x.fillText('Layanan    :  '+layanan,120,368);
 
- x.font='29px sans-serif';
- x.fillText('No.Kartu   :  '+no,120,180);
- x.fillText('Nama        :  '+nama,120,227);
- x.fillText('Tgl Lahir   :  '+tgl,120,274);
- x.fillText('Alamat      :  '+alamat,120,321);
- x.fillText('Layanan    :  '+layanan,120,368);
+// kotak putih
+x.fillStyle='#fff';
+x.beginPath();x.roundRect(300,392,330,36,18);x.fill();
+x.beginPath();x.roundRect(300,432,330,36,18);x.fill();
+x.beginPath();x.roundRect(650,392,300,36,18);x.fill();
 
- x.fillStyle='#fff';
- x.beginPath();x.roundRect(300,392,330,36,18);x.fill();
- x.beginPath();x.roundRect(300,432,330,36,18);x.fill();
- x.beginPath();x.roundRect(650,392,300,36,18);x.fill();
- x.fillStyle='#162a7a';x.font='bold 21px sans-serif';
- x.fillText('Berlaku: Setiap Tanggal 16',318,417);
- x.fillText('Tgl Terbit: '+terbit,318,457);
- x.fillStyle='#c8102e';x.fillText('Type:',675,417);
- x.fillStyle='#162a7a';x.fillText(type,745,417);
+x.textAlign='center';x.font='bold 21px sans-serif';x.fillStyle='#162a7a';
+x.fillText('Berlaku: Setiap Tanggal 16',465,417);
+x.fillText('Tgl Terbit: '+terbit,465,457);
+x.textAlign='left';x.fillStyle='#c8102e';
+x.fillText('Type:',675,417);
+x.fillStyle='#162a7a';x.fillText(type,770,417);
 
- x.fillStyle='#fff';x.fillRect(0,478,1000,82);
- x.fillStyle='#000';
- for(let i=0;i<45;i++){x.fillRect(45+i*5,492,(i%3)+1,38);}
- x.font='18px sans-serif';x.fillText(no.replaceAll(' ',''),45,550);
- x.font='bold 28px sans-serif';x.fillStyle='#162a7a';
- x.fillText('Home Care',430,525);
- x.fillStyle='#c8102e';x.fillText('24/7',590,525);
+// bagian bawah putih + barcode
+x.fillStyle='#fff';x.fillRect(0,478,1000,85);
+x.fillStyle='#000';
+for(let i=0;i<45;i++){x.fillRect(45+i*5,492,(i%3)+1,38);}
+x.font='18px sans-serif';x.fillText(no.replaceAll(' ',''),45,550);
+x.font='bold 28px sans-serif';x.fillStyle='#162a7a';
+x.fillText('Home Care',430,525);
+x.fillStyle='#c8102e';x.fillText('24/7',590,525);
+x.textAlign='left';
 
  c.style.display='block';
  document.getElementById('nc-unduh').style.display='block';
