@@ -1686,7 +1686,7 @@ function init(){
     <select id="serviceSelect" name="service" required style="width:100%;padding:13px 14px;border:1.5px solid var(--line);border-radius:14px;background:#fff;font-size:14px">
       <option value="">-- Pilih Layanan --</option>
       ${svcGroups.map(g => `<optgroup label="${g.replace(/&/g,"&amp;")}">${services.filter(x => x.group === g).map(x =>
-        `<option value="${x.id}">${x.name.replace(/&/g,"&amp;")} - ${x.price}</option>`).join("")}</optgroup>`).join("")}
+        `<option value="${x.id}">${x.name.replace(/&/g,"&amp;")}</option>`).join("")}</optgroup>`).join("")}
     </select>`;
 
   timeGrid.innerHTML = times.map((t, i) => `
