@@ -2664,5 +2664,54 @@ function ncDownload(){
  a.click();
 }
 </script>
+  <script>
+// Kunci tombol KONFIRMASI & UNDUH KARTU
+(function(){
+  const nama = document.getElementById('nc-nama');
+  const tgl = document.getElementById('nc-tgl');
+  const alamat = document.getElementById('nc-alamat');
+  const unduh = document.getElementById('nc-unduh');
+
+  // cari tombol KONFIRMASI
+  let konfirmasi = null;
+  document.querySelectorAll('button').forEach(function(b){
+    if(b.textContent.trim() === 'KONFIRMASI') konfirmasi = b;
+  });
+
+  function lengkap(){
+    return nama.value.trim() !== '' &&
+           tgl.value !== '' &&
+           alamat.value.trim() !== '';
+  }
+
+  function cek(){
+    const ok = lengkap();
+    konfirmasi.disabled = !ok;
+    konfirmasi.style.opacity = ok ? '1' : '0.4';
+    konfirmasi.style.cursor = ok ? 'pointer' : 'not-allowed';
+    if(!ok){
+      unduh.style.display = 'none';
+      document.getElementById('nc-kartu').style.display = 'none';
+      window.ncSudah = false;
+    }
+  }
+
+  [nama, tgl, alamat].forEach(function(el){
+    el.addEventListener('input', cek);
+    el.addEventListener('change', cek);
+  });
+
+  // pengaman terakhir kalau tombol tetap terklik
+  konfirmasi.addEventListener('click', function(e){
+    if(!lengkap()){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      alert('Lengkapi dulu Nama Pasien, Tanggal Lahir, dan Alamat');
+    }
+  }, true);
+
+  cek();
+})();
+</script>
 </body>
 </html>
