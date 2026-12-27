@@ -2779,18 +2779,39 @@ function ncDownload(){
   cek();
 })();
 </script>
-  <script>
-document.addEventListener('click', function(e) {
-  var tombol = e.target.closest('button, input[type="submit"]');
-  if (!tombol) return;
-  if (!tombol.textContent.toUpperCase().includes('KONFIRMASI')) return;
+ <script>
+function belumCentang() {
+  var semua = document.querySelectorAll('input[type="checkbox"]');
+  for (var i = 0; i < semua.length; i++) {
+    var teks = semua[i].parentElement ? semua[i].parentElement.textContent : '';
+    if (teks.toLowerCase().includes('menyetujui') && !semua[i].checked) {
+      return semua[i];
+    }
+  }
+  return null;
+}
 
-  var centang = document.querySelector('input[type="checkbox"]');
-  if (centang && !centang.checked) {
+document.addEventListener('click', function(e) {
+  var tombol = e.target.closest('button, input[type="submit"], a');
+  if (!tombol) return;
+  var label = (tombol.textContent || tombol.value || '').toUpperCase();
+  if (!label.includes('KONFIRMASI')) return;
+
+  var centang = belumCentang();
+  if (centang) {
     e.preventDefault();
     e.stopImmediatePropagation();
     alert('Centang dulu: Saya sudah membaca dan menyetujui peraturan daftar Kartu Homecare');
-    centang.focus();
+    centang.scrollIntoView({behavior:'smooth', block:'center'});
+  }
+}, true);
+
+document.addEventListener('submit', function(e) {
+  var centang = belumCentang();
+  if (centang) {
+    e.preventDefault();
+    e.stopImmediatePropagation();
+    alert('Centang dulu: Saya sudah membaca dan menyetujui peraturan daftar Kartu Homecare');
     centang.scrollIntoView({behavior:'smooth', block:'center'});
   }
 }, true);
