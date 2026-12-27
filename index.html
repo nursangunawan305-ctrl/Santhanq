@@ -2730,7 +2730,7 @@ function ncDownload(){
  a.click();
 }
 </script>
-  <script>
+ <script>
 // Kunci tombol KONFIRMASI & UNDUH KARTU
 (function(){
   const nama = document.getElementById('nc-nama');
@@ -2738,11 +2738,13 @@ function ncDownload(){
   const alamat = document.getElementById('nc-alamat');
   const unduh = document.getElementById('nc-unduh');
 
-  // cari tombol KONFIRMASI
   let konfirmasi = null;
   document.querySelectorAll('button').forEach(function(b){
     if(b.textContent.trim() === 'KONFIRMASI') konfirmasi = b;
   });
+
+  const semuaCentang = document.querySelectorAll('input[type="checkbox"]');
+  const centang = semuaCentang[semuaCentang.length - 1];
 
   function lengkap(){
     return nama.value.trim() !== '' &&
@@ -2750,8 +2752,12 @@ function ncDownload(){
            alamat.value.trim() !== '';
   }
 
+  function setuju(){
+    return centang && centang.checked;
+  }
+
   function cek(){
-    const ok = lengkap();
+    const ok = lengkap() && setuju();
     konfirmasi.disabled = !ok;
     konfirmasi.style.opacity = ok ? '1' : '0.4';
     konfirmasi.style.cursor = ok ? 'pointer' : 'not-allowed';
@@ -2767,38 +2773,21 @@ function ncDownload(){
     el.addEventListener('change', cek);
   });
 
-  // pengaman terakhir kalau tombol tetap terklik
+  if(centang) centang.addEventListener('change', cek);
+
   konfirmasi.addEventListener('click', function(e){
     if(!lengkap()){
       e.preventDefault();
       e.stopImmediatePropagation();
       alert('Lengkapi dulu Nama Pasien, Tanggal Lahir, dan Alamat');
+    } else if(!setuju()){
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      alert('Centang dulu: Saya sudah membaca dan menyetujui peraturan daftar Kartu Homecare');
     }
   }, true);
 
   cek();
-})();
-</script>
-<script>
-(function() {
-  var tombol = null;
-  document.querySelectorAll('button, input[type="submit"]').forEach(function(b) {
-    if ((b.textContent || b.value || '').toUpperCase().includes('KONFIRMASI')) tombol = b;
-  });
-
-  var semuaCentang = document.querySelectorAll('input[type="checkbox"]');
-  var centang = semuaCentang[semuaCentang.length - 1];
-
-  if (!tombol || !centang) return;
-
-  function aturTombol() {
-    tombol.disabled = !centang.checked;
-    tombol.style.opacity = centang.checked ? '1' : '0.4';
-    tombol.style.cursor = centang.checked ? 'pointer' : 'not-allowed';
-  }
-
-  centang.addEventListener('change', aturTombol);
-  aturTombol();
 })();
 </script>
 </body>
